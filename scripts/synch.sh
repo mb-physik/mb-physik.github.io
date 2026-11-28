@@ -47,6 +47,10 @@ cp "$SOURCE/Bachelor/Theo V: Phänomenologische Thermodynamik/Zusammenfassung/Th
 cp "$SOURCE/Bachelor/Elektronik/Zusammenfassung/Elektronik Zusammenfassung.pdf" "$REPO/docs/zusammenfassungen/"
 cp "$SOURCE/Bachelor/Elektronik/Zusammenfassung/Elektronik Zusammenfassung.tex" "$REPO/docs/tex-files/"
 
+cp "$SOURCE/Bachelor/REL/Zusammenfassung/Spezielle Relativitätstheorie Zusammenfassung.pdf" "$REPO/docs/zusammenfassungen/"
+cp "$SOURCE/Bachelor/REL/Zusammenfassung/Spezielle Relativitätstheorie Zusammenfassung.tex" "$REPO/docs/tex-files/"
+
+
 cp "$SOURCE/Master/Theo VI: Statistische Physik/Zusammenfassung/Theo VI Zusammenfassung.pdf" "$REPO/docs/zusammenfassungen/"
 cp "$SOURCE/Master/Theo VI: Statistische Physik/Zusammenfassung/Theo VI Zusammenfassung.tex" "$REPO/docs/tex-files/"
 
