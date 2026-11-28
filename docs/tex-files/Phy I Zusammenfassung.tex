@@ -45,7 +45,7 @@
 \begin{document}
 
 \begin{center}
-	\Large{\textbf{Physik I: Mechanik und Wärmelehre}}\\
+	\Large{\textbf{Newton'sche Mechanik}}\\
 	\small{613348}\\
 	\small{\today}
 \end{center}
@@ -56,250 +56,141 @@
 \newpage
 
 
-\section{Grundlegende Postulate und Definitionen}
-\fbox{
-\begin{minipage}{\textwidth}
-Die 3 Newton'schen Axiome lauten
-	\begin{itemize}
-		\item \textbf{Axiom 1: Trägheitsgesetz}\\
-		Jeder Körper verharrt in seinem Zustand der Ruhe oder der gleichförmigen geradlinigen Bewegung, wenn er nicht durch einwirkende Kräfte gezwungen wird, seinen Zustand zu ändern.
-		
-		\item \textbf{Axiom 2: Bewegungsgleichung}
-			\begin{equation}
-				F = \frac{\diff}{\diff t}(mv) \stackrel{\commenttext{Massenpunkt}}{=} ma
-			\end{equation}
-
-		\textcolor{gruen}{Im Fall von Nicht-Inertialsystemen müssen  zusätzlich Scheinkräfte berücksichtigt werden.}
-		
-		\item \textbf{Axiom 3: \textit{actio} gleich \textit{reactio}}\\
-		Die Wirkungen zweier Körper aufeinander sind stets gleich groß und von entgegengesetzter Richtung.
-	\end{itemize}
-\end{minipage}
-}
-
-\vspace{0.5cm}
-
-Die momentane Geschwindigkeit bzw. Beschleunigung eines Massenpunktes ergibt sich durch die Grenzwertbildung der mittleren Geschwindigkeit bzw. Beschleunigung
-
-	\begin{align}
-		v(t) &= \lim_{\Delta t\to 0} \frac{x(t+\Delta t) - x(t)}{\Delta t} \equiv \frac{\diff x}{\diff t} \equiv \dot{x}(t) \\
-		a(t) &= \lim_{\Delta t\to 0} \frac{v(t+\Delta t) - v(t)}{\Delta t} \equiv \frac{\diff v}{\diff t} \equiv \frac{\diff^2 x}{\diff t^2} \equiv \ddot{x}(t) 
-	\end{align}
-
-In 3 Dimensionen gilt für Orts-, Geschwindigkeits- und Beschleunigungsvektor
-	\begin{align}
-		\vec{r}(t) &= x(t) \vec{e}_x + y(t) \vec{e}_y + z(t) \vec{e}_z = \sum_{i=1}^3 r_i(t) \vec{e}_i \\
-		\vec{v}(t) &= \lim_{\Delta t\to 0} \frac{\vec{r}(t + \Delta t) - \vec{r}(t)}{\Delta t} \equiv \dot{\vec{r}}(t) \\
-		\vec{a}(t) &= \lim_{\Delta t\to 0} \frac{\vec{v}(t + \Delta t) - \vec{v}(t)}{\Delta t} \equiv \dot{\vec{v}}(t) \equiv \ddot{\vec{r}}(t)
-	\end{align}
-
-
-\newpage
-
-
-Bewegungsgleichungen werden wie folgt aufgestellt und gelöst:
-\begin{enumerate}
-	\item \textbf{Formulieren der Kraft}\\
-	Addiere bzw. subtrahiere die im System auftretenden Kräfte, z.B. Gravitations-, Hooke- oder Stokes-Kraft
-		\begin{align}
-			F_{\text{G}} &= mg \\
-			F_{\text{Hooke}} &= k (x-x_0) \\
-			F_{\text{Stokes}} &= -\gamma \dot{x}
-		\end{align}
-	
-	zur Gesamtkraft $F$.
-
-	
-	\item \textbf{Einsetzen in die Bewegungsgleichung}
-		\begin{align*}
-			F = m\ddot{x}
-		\end{align*}
-
-
-	\item \textbf{Integrieren oder DGL Lösungsverfahren anwenden}
-		\begin{itemize}
-			\item Separation der Variablen
-			\item $e$-Ansatz
-			\item Variation der Konstanten
-			\item Lösungsverfahren für inhomogene DGLs\\
-			1) Lösen der homogenen DGL \\
-			2) Finden eine spezielle Lsg. der inhom. DGL, z.B. durch Raten oder Ansatz\\
-			3) Summe von homogener und partikulärer Lsg. ergbit die allg. Lsg.	
-		\end{itemize}
-
-
-	\item \textbf{Verwenden von Anfangsbedingungen}
-\end{enumerate}
-
-\vspace{0.5cm}
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	geg: Massenpunkt unter Stokes-Reibung
-		\begin{align*}
-			F &= -\gamma\dot{x} = m\ddot{x}\\
-			\Leftrightarrow 0 &= \ddot{x} + \frac{\gamma}{m}\dot{x}
-		\intertext{Verwende den $e$-Ansatz $x(t) = e^{\lambda t}$, $\dot{x}(t) = \lambda e^{\lambda t}$, $\ddot{x}(t) = \lambda^2 e^{\lambda t}$.}
-			\Rightarrow 0 &= \lambda^2 + \frac{\gamma}{m}\lambda \\
-			\Rightarrow \lambda_1 &= 0 \\
-			\Rightarrow \lambda_2 &= -\frac{\gamma}{m}
-		\intertext{Somit ist die Lösung}
-			x(t) &= C_1 e^{\lambda_1 t} + C_2 e^{\lambda_2 t} = C_1 + C_2 e^{-\frac{\gamma}{m}t}
-		\intertext{Die Anfangsbedingungen seien allgemein $x(t=0)=x_0, v(t=0) = v_0$.}
-			\Rightarrow x_0 &= C_1 + C_2 \\
-			\Rightarrow v_0 &= -\frac{\gamma}{m}C_2
-		\intertext{Lösen des LGS ergibt $C_2 = -\frac{m}{\gamma}v_0$ und $C_1 = x_0 + \frac{m}{\gamma}v_0$ und somit der Ort}
-			x(t) &= x_0 + \frac{m}{\gamma}v_0 -\frac{m}{\gamma}v_0 e^{-\frac{\gamma}{m}t} = x_0 + \frac{m}{\gamma}v_0 \lr{ 1 - e^{-\frac{\gamma}{m}t} }
-		\intertext{Geschwindigkeit und Beschleunigung sind dann}
-			\Rightarrow v(t) &= v_0 e^{-\frac{\gamma}{m}t} \\
-			\Rightarrow a(t) &= -\frac{\gamma}{m}v_0 e^{-\frac{\gamma}{m}t}
-		\end{align*}
-
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\textwidth]{Grafiken/bewegungsgleichung stokes.pdf}
-	\caption{Ort $x(t)$, Geschwindigkeit $v(t)$ und Beschleunigung $a(t)$ eines Massenpunkts, der Stokes-Reibung erfährt}
-\end{figure}
-\hrule
-}
-
-
-\newpage
-
-
-\section{Erhaltungssätze}
-Das zentrale Konzept für die Erhaltungssätze ist das Potential, das wie folgt definiert ist:
-
-\vspace{0.5cm}
-
+\section{Mathematische Grundlagen}
+\subsection{Wirbelfreie Felder}
 \hrule
 \fbox{Theorem}\\
-Für ein hinreichend oft differenzierbares Kraftfeld $\vec{F}(\vec{r})$, das den 3d Raum erfüllt, sind die folgenden Aussagen äquivalent:
+Für ein hinreichend oft differenzierbares Vektorfeld $\vec{F}(\vec{x})$, sind die folgenden Aussagen äquivalent:
 	\begin{enumerate}
-		\item $\vec{F}(\vec{r})$ ist konservativ, d.h. es existiert ein Potential s.d.
+		\item $\vec{F}(\vec{x})$ ist konservativ, d.h. es existiert ein Potential s.d.
 			\begin{equation}
-				\vec{F}(\vec{r}) = -\vec{\nabla}_r V(\vec{r})
+				\vec{F}(\vec{x}) = -\vec{\nabla} V(\vec{r})
 			\end{equation}
+
 		
-		\item Das Wegintegral $\int_c \vec{F}(\vec{r})\,\diff\vec{r}$ (die Arbeit) ist bei festen Endpunkten wegunabhängig
+		\item Das Wegintegral $\int_c \vec{F}(\vec{x})\,\diff\vec{x}$ (die Arbeit) ist bei festen  Endpunkten wegunabhängig
+
 		
 		\item 
-			$$\oint \vec{F}\,\diff\vec{r} = 0$$
+			$$\oint \vec{F}\,\diff\vec{x} = 0$$
+
 		
 		\item Das Kraftfeld ist wirbelfrei
 			$$\vec{\nabla} \times \vec{F} = 0$$
 	\end{enumerate}
 \hrule
 
-\vspace{0.5cm}
 
-Strategie zur Berechnung eines Potentials
-\begin{enumerate}
-	\item \textbf{Überprüfe Wirbelfreiheit}\\
-	Falls das Kraftfeld nicht wirbelfrei ist, existiert kein Potential.
+\newpage
+
+
+\section{Grundlegende Postulate und Definitionen}
+\subsection{Postulate}
+\fbox{Postulate}
+	\begin{itemize}
+		\item \textbf{Bewegungsgleichung}
+			\begin{equation}
+				\vec{F} = \frac{\diff}{\diff t}(m\vec{v})
+			\end{equation}
+
+		
+		\item \textbf{\textit{actio} gleich \textit{reactio}}\\
+		Die Wirkungen zweier Körper aufeinander sind stets gleich groß und von entgegengesetzter Richtung.
+			\begin{equation}
+				\vec{F}_{12} = -\vec{F}_{21},
+			\end{equation}
+		
+		wobei $\vec{F}_{ij}$ die Kraft des $i$-ten auf den $j$-ten Körper ist.
+	\end{itemize}
+
+
+\subsection{Ort, Geschwindigkeit und Beschleunigung}
+
+
+\fbox{Definition}
+	\begin{itemize}
+		\item \textbf{Ort}\\
+		...	
 	
-	\item \textbf{Bezugspunkt wählen}\\
-	
-	\item \textbf{Parametrisierung}\\
-	Parametrisiere einen einfachen Weg vom Bezugspunkt $\vec{r}_0$ nach $\vec{r}$ und berechne das Potential
-		\begin{equation}
-			V(\vec{r}) = -\int_{\vec{r}_0}^{\vec{r}} \vec{F}(\vec{r}')\,\diff\vec{r}'
-		\end{equation}
-\end{enumerate}
-
-\vspace{0.5cm}
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	geg: Schwerkraft an Erdoberfläche\\
-	\textcolor{red}{ERGÄNZEN VL9.2 11:15}
-
-
-
-\hrule
-}
-
-\vspace{0.5cm}
-
-{\color{violet}
-\hrule
-	\fbox{Herleitung}\\
-
-
-
-\hrule
-}
+		\item \textbf{Geschwindigkeit}\\
+		...
+			\begin{align}
+				v(t) &= \lim_{\Delta t\to 0} \frac{x(t+\Delta t) - x(t)}{\Delta t} \equiv \frac{\diff x}{\diff t} \equiv \dot{x}(t) \\
+				\vec{v}(t) &= \lim_{\Delta t\to 0} \frac{\vec{r}(t + \Delta t) - \vec{r}(t)}{\Delta t} \equiv \dot{\vec{r}}(t)
+			\end{align}
+		
+		
+		\item \textbf{Beschleunigung}\\
+		...
+			\begin{align}
+				a(t) &= \lim_{\Delta t\to 0} \frac{v(t+\Delta t) - v(t)}{\Delta t} \equiv \frac{\diff v}{\diff t} \equiv \frac{\diff^2 x}{\diff t^2} \equiv \ddot{x}(t) \\
+				\vec{a}(t) &= \lim_{\Delta t\to 0} \frac{\vec{v}(t + \Delta t) - \vec{v}(t)}{\Delta t} \equiv \dot{\vec{v}}(t) \equiv \ddot{\vec{r}}(t)
+			\end{align}
+	\end{itemize}
 
 
 \newpage
 
 
-\subsection{Energieerhaltung}
-In einem statischen konservativen Kraftfeld ist die Energie $E$ erhalten
-	\begin{equation}
-		E = T(t) + V(x(t))
-	\end{equation}
-
-mi der kinetischen Energie $T = \frac{1}{2}m\dot{\vec{r}}^2$ und dem Potential $V$.\\
-\textcolor{gruen}{Zusatzkräfte, die stets senkrecht zur Geschwindigkeit zeigen, stören die Energieerhaltung nicht.}\\
+\subsection{Erhaltungsgrößen}
+...\\
 \\
-\fbox{
-\begin{minipage}{\textwidth}
-	Beobachtung: Alle fundamentalen Kräfte sind konservativ.\\
-	Somit ist in einem abgeschlossenen System die Energie $E=T+V$ immer erhalten
-\end{minipage}
-}
-
-
-
-\subsection{Impulserhaltung}
-Wirken keine äußeren Kräfte $\vec{F}$ \textcolor{gruen}{(z.B. Gravitationskraft, Federkraft, etc.; ausgenommen sind die Kräfte aus dem 3. Axiom)} auf ein System aus $N$ Teilchen, so ist der Impuls erhalten.
-	\begin{equation}
-		\vec{P} = \sum_{i=1}^N \vec{p}_i = \sum_i m_i \vec{v}_i = \text{konst.}
-	\end{equation}
-
-wobei $i$ der Teilchenindex ist.
-
-
-\subsection{Drehimpulserhaltung}
-Wirkt kein Drehmoment $\vec{M}$ bzw. ist das Potential rotationssymmetrisch $V(\vec{r}) = V(r)$ ist der Drehimpuls $\vec{L}$ erhalten
-	\begin{equation}
-		\vec{L} = \vec{r} \times \vec{p} = \text{konst.}
-	\end{equation}
-
-Ein Potential, das rotationssymmetrische um die $z$-Achse ist $V(\vec{r}) = V(r_\perp = \sqrt{x^2 + y^2}, z)$ erhält den Drehimpuls in $z$-Richtung
-	\begin{equation}
-		L_z = \text{konst.}
-	\end{equation}
-
-\vspace{0.5cm}
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	Aus der Drehimpulserhaltung im Zentralkraftfeld folgt der \textbf{Kepler'sche Flächensatz}.\\
-	\\
-	Ein Massenpunkt bewege sich in $\diff t$ von $\vec{r}(t)$ nach $\vec{r}(t+\diff t)$, d.h. er legt die Distanz $\vec{v}\cdot \diff t$ zurück.\\
-	Berechne nun das infinitesimale Dreieck, das von $\vec{r}$ und $\vec{v}\cdot \diff t$ aufgespannt wird, erkenne den Drehimpuls $\vec{L}$ und verwende, dass dieser erhalten ist $\vec{L} = \text{konst.}$
-		\begin{align*}
-			\diff A &= \frac{1}{2}|\vec{r} \times \vec{v}| \diff t = \frac{1}{2} \frac{|\vec{L}|}{m}\diff t \\
-			\Leftrightarrow \frac{\diff A}{\diff t} &= \frac{|\vec{L}|}{2m} = \text{konst.} \qquad\blacksquare
-		\end{align*}
-
-
-
-\hrule
-}
-
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Energie}\\
+		In einem statischen konservativen Kraftfeld ist die \textit{Energie} $E$ erhalten
+			\begin{equation}
+				E := T(t) + V(x(t)),
+			\end{equation}
+		
+		mi der \textit{kinetischen Energie} $T = \frac{1}{2}m\dot{\vec{x}}^2$ und der \textit{potentiellen Energie} $V$.
+	
+	
+		\item \textbf{Impuls}\\
+		Wirken keine äußeren Kräfte $\vec{F}$ auf ein System aus $N$ Teilchen, so ist der \textit{Impuls} erhalten:
+			\begin{equation}
+				\vec{P} = \sum_{i=1}^N \vec{p}_i = \sum_i m_i \vec{v}_i = \text{konst.},
+			\end{equation}
+		
+		mit dem Teilchenindex $i$.
+		
+		
+		\item \textbf{Drehimpuls}\\
+		Ist das Potential rotationssymmetrisch $V(\vec{x}) = V(|\vec{x}|)$, ist der \textit{Drehimpuls} $\vec{L}$ erhalten
+			\begin{equation}
+				\vec{L} = \vec{x} \times \vec{p} = \text{konst.}
+			\end{equation}
+		
+		Ein Potential, das rotationssymmetrische um die $z$-Achse ist $V(\vec{x}) = V(r_\perp = \sqrt{x^2 + y^2}, z)$ erhält den Drehimpuls in $z$-Richtung
+			\begin{equation}
+				L_z = \text{konst.}
+			\end{equation}
+	\end{itemize}
 
 
 \newpage
 
 
-\vspace{0.5cm}
+%{\color{blue}
+%\hrule
+%	\fbox{Beispiel}\\
+%	Aus der Drehimpulserhaltung im Zentralkraftfeld folgt der \textbf{Kepler'sche Flächensatz}.\\
+%	\\
+%	Ein Massenpunkt bewege sich in $\diff t$ von $\vec{r}(t)$ nach $\vec{r}(t+\diff t)$, d.h. er legt die Distanz $\vec{v}\cdot \diff t$ zurück.\\
+%	Berechne nun das infinitesimale Dreieck, das von $\vec{r}$ und $\vec{v}\cdot \diff t$ aufgespannt wird, erkenne den Drehimpuls $\vec{L}$ und verwende, dass dieser erhalten ist $\vec{L} = \text{konst.}$
+%		\begin{align*}
+%			\diff A &= \frac{1}{2}|\vec{r} \times \vec{v}| \diff t = \frac{1}{2} \frac{|\vec{L}|}{m}\diff t \\
+%			\Leftrightarrow \frac{\diff A}{\diff t} &= \frac{|\vec{L}|}{2m} = \text{konst.} \qquad\blacksquare
+%		\end{align*}
+%
+%
+%
+%\hrule
+%}
+
+
+\newpage
+
 
 {\color{violet}
 \hrule
@@ -308,12 +199,14 @@ Ein Potential, das rotationssymmetrische um die $z$-Achse ist $V(\vec{r}) = V(r_
 	\\
 	Betrachte das totale Differential des Potentials, das an der Massenpunktposition ausgewertet wird.
 		\begin{align*}
-			\frac{\diff}{\diff t} V(x(t)) &= V'(x(t)) \cdot \dot{x}(t) = -F(x)\cdot \dot{x}(t) \stackrel{\comment{F = m\ddot{x}}}{=} -m\ddot{x}\dot{x} = -\frac{\diff}{\diff t} \lr{ \frac{1}{2} m\dot{x}^2 } \equiv -\frac{\diff}{\diff t} T(t) \\
+			\frac{\diff}{\diff t} V(x(t)) &= V'(x(t)) \cdot \dot{x}(t) \\
+			&= -F(x)\cdot \dot{x}(t) \\
+			&\stackrel{\comment{F = m\ddot{x}}}{=} -m\ddot{x}\dot{x} \\
+			&= -\frac{\diff}{\diff t} \lr{ \frac{1}{2} m\dot{x}^2 } \equiv -\frac{\diff}{\diff t} T(t) \\
 			\Leftrightarrow 0 &= \frac{\diff}{\diff t} \lr{T(t) + V(x(t))} \equiv \frac{\diff}{\diff t} E(t)
 		\end{align*}
 	
-	\textcolor{red}{Analog für 3d mit $V(\vec{r}(t))$ und $T = \frac{1}{2}m\dot{\vec{r}}^2$.}\\
-	\\
+
 	\fbox{Herleitung}\\
 	zz: Impulserhaltung $\Leftrightarrow$ Kräftefreiheit\\
 	\\
@@ -341,7 +234,16 @@ Ein Potential, das rotationssymmetrische um die $z$-Achse ist $V(\vec{r}) = V(r_
 \newpage
 
 
-\section{Modellsysteme der Mechanik des Massenpunkts}
+\subsection{Arbeit}
+
+
+\subsection{Leistung}
+
+
+\newpage
+
+
+\section{Modellsysteme}
 \subsection{Harmonischer Oszillator}
 Der eindimensionale harmonische Oszillator ist ein System, in dem sich ein Massenpunkt im harmonischen Potential $V$ befindet bzw. auf diesen eine lineare Kraft wirkt
 	\begin{align}
@@ -539,49 +441,71 @@ Dabei tritt eine Resonanz nur für den Fall auf, wenn $\omega_0^2 > \frac{\gamma
 
 
 \subsection{Teilchen auf einer Kreisbahn}
-Die Winkelgeschwindigkeit ist definiert als die Winkeländerung und steht senkrecht zum Kreis und ermöglicht eine \underline{dartsellungsfreie Beschreibung von Geschwindigkeit und Beschleunigung}.
-	\begin{equation}
-		\vec{\omega} := \dot{\varphi} \cdot \vec{e}_z
-	\end{equation}
 
-Für Ort, Geschwindigkeit und Beschleunigung gilt
-	\begin{align}
-		\vec{r} &=
-		\begin{pmatrix}
-			R \cos\varphi\\
-			R \sin\varphi\\
-			0
-		\end{pmatrix} \\
-		\vec{v} &=
-		R\dot{\varphi}
-		\begin{pmatrix}
-			-\sin\varphi\\
-			\cos\varphi\\
-			0
-		\end{pmatrix}
-		=
-		\vec{\omega} \times \vec{r} \\
-		\vec{\alpha} &=
-		\dot{\vec{\omega}} \times \vec{r} - \omega^2 \vec{r} {\color{gruen} = \vec{a}_{||} + \vec{a}_\perp}
-	\end{align}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Winkelgeschwindigkeit}\\
+		Zeitliche Änderung des Winkels, die senkrecht zur Umlaufrichtung zeigt
+			\begin{equation}
+				\vec{\omega} := \dot{\varphi} \cdot \vec{e}_z
+			\end{equation}
+	
+	
+		\item \textbf{Periode}\\
+		Zeit, die das Teilchen benötigt, um einen vollen Umlauf auf der Kreisbahn zu vollführen
+			\begin{equation}
+				T = \frac{2\pi}{\omega}
+			\end{equation}
 
-\textcolor{gruen}{Die Beschleunigung kann im Allgemeinen in einen parallelen Anteil $\vec{a}_{||}$, der den Betrag der Beschleunigung ändert, und einen senkrechten Anteil $\vec{a}_\perp$, der die Richtung ändert, zerlegt werden.}\\
-Die Umlaufperiode ist
-	\begin{equation}
-		T = \frac{2\pi}{\omega}
-	\end{equation}
+	\end{itemize}
 
-Für den Drehimpuls gilt
-	\begin{equation}
-		\vec{L} = m r_\perp^2 \vec{\omega} \equiv I \vec{\omega}
-	\end{equation}
 
-mit dem Hebelarm $r_\perp$ \textcolor{gruen}{(entspricht hier einfach $\vec{r}$)} und dem Trägheitstensor $I$.\\
-\textcolor{blue}{Folgt durch Einsetzen in $\vec{L} = \vec{r}\times\vec{p}$.}
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Ort}
+			\begin{equation}
+				\vec{x} =
+				\begin{pmatrix}
+					R \cos\varphi\\
+					R \sin\varphi\\
+					0
+				\end{pmatrix}
+			\end{equation}
+	
+	
+		\item \textbf{Geschwindigkeit}
+			\begin{equation}
+				\vec{v} =
+				R\dot{\varphi}
+				\begin{pmatrix}
+					-\sin\varphi\\
+					\cos\varphi\\
+					0
+				\end{pmatrix}
+				=
+				\vec{\omega} \times \vec{x}
+			\end{equation}
+		
+		
+		\item \textbf{Beschleunigung}
+			\begin{equation}
+				\vec{\alpha} =
+				\dot{\vec{\omega}} \times \vec{x} - \omega^2 \vec{x}
+			\end{equation}
+			
+		
+		\item \textbf{Drehmoment}
+			\begin{equation}
+				\vec{L} = m r_\perp^2 \vec{\omega} \equiv I \vec{\omega},
+			\end{equation}
+		
+		mit dem Hebelarm $r_\perp$ und dem Trägheitstensor $I$.
+	\end{itemize}
+
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.4\textwidth]{Grafiken/kreisbahn.pdf}
+	\includegraphics[width=0.3\textwidth]{Grafiken/kreisbahn.pdf}
 	\caption{Kurve eines Teilchens auf einer Kreisbahn; schwarz: Ortsvektor; rot: Geschwindigkeitsvektor; blau: Winkelgeschwindigkeit}
 \end{figure}
 
@@ -593,15 +517,16 @@ mit dem Hebelarm $r_\perp$ \textcolor{gruen}{(entspricht hier einfach $\vec{r}$)
 \subsection{Wurfparabel}
 Die Wurfparabel ist die Trajektorie eines Massenpunkts unter homogen wirkender Gravitationskraft.\\
 \\
-Die Dynamik des Massenpunkts wird durch das DGS
-	\begin{equation}
-		\begin{cases}
-			m\ddot{x} &= -mg \\
-			m\ddot{y} &= 0
-		\end{cases}
-	\end{equation}
+\fbox{Annahmen}
+	\begin{itemize}
+		\item \textbf{Kraft}
+		\begin{equation}
+			\vec{F} = -mg\vec{e}_y
+		\end{equation}
+	\end{itemize}
 
-beschrieben.
+
+\fbox{Resultate}
 	\begin{itemize}
 		\item \textbf{Trajektorie}\\
 		Die Wurfhöhe in Abhängigkeit der Wurfweite ist:
@@ -720,27 +645,25 @@ beschrieben.
 
 
 \subsection{Fadenpendel}
-Das Fadenpendel ist ein System bestehend aus einem Massenpunkt der Masse $m$, auf den die Graviationskraft $\vec{F}_\text{G}$ sowie die Zwangskraft $\vec{F}_\text{Z}$ wirkt, die den Massenpunkt in einem konstanten Abstand zur Aufhängung des Fadens hält.
+Das Fadenpendel ist ein System bestehend aus einem Massenpunkt der Masse $m$, auf den die Graviationskraft $\vec{F}_\text{G}$ sowie die Zwangskraft $\vec{F}_\text{Z}$ wirkt, die den Massenpunkt in einem konstanten Abstand zur Aufhängung des Fadens hält.\\
+\\
+\fbox{Annahmen}
+	\begin{itemize}
+		\item \textbf{Bewegungsgleichung}\\
+		Die Dynamik wird durch die nichtlineare Pendelgleichung
+			\begin{equation}
+				\ddot{\theta} + \omega_0^2 \sin\theta = 0,
+			\end{equation}
+		
+		mit $\omega_0 := \sqrt{ \frac{g}{L} }$ beschrieben, die sich unter der Kleinwinkelnäherung $\sin\theta \approx \theta$ zur DGL des eindimensional harmonischen Oszillators
+			\begin{equation}
+				\ddot{\theta} + \omega_0^2 \theta = 0
+			\end{equation}
+		
+		vereinfacht.
+	\end{itemize}
 
-\begin{figure}[h]
-	\centering
-	\fbox{
-	\includegraphics[width=0.6\textwidth]{Grafiken/fadenpendel.pdf}
-	}
-	\caption{Skizze Fadenpendel}
-\end{figure}
-
-Die Dynamik wird durch die \textbf{nichtlineare Pendelgleichung}
-	\begin{equation}
-		\ddot{\theta} + \omega_0^2 \sin\theta = 0,
-	\end{equation}
-
-mit $\omega_0 := \sqrt{ \frac{g}{L} }$ beschrieben, die sich unter der \textbf{Kleinwinkelnäherung} $\sin\theta \approx \theta$ zur DGL des eindimensional harmonischen Oszillators
-	\begin{equation}
-		\ddot{\theta} + \omega_0^2 \theta = 0
-	\end{equation}
-
-vereinfacht.
+\fbox{Resultate}
 	\begin{itemize}
 		\item \textbf{Auslenkungswinkel}\\
 		Der Auslenkungswinkel des Pendels aus seiner Ruheposition $\theta$ beschreibt die Trajektorie des Massenpunkts:
@@ -757,7 +680,13 @@ vereinfacht.
 	\end{itemize}
 
 
-
+	\begin{figure}[h]
+		\centering
+		\fbox{
+		\includegraphics[width=0.55\textwidth]{Grafiken/fadenpendel.pdf}
+		}
+		\caption{Skizze Fadenpendel}
+	\end{figure}
 
 
 
@@ -824,167 +753,41 @@ vereinfacht.
 \newpage
 
 
-\section{Reale Körper}
-\subsection{Reibung}
-\begin{itemize}
-	\item \textbf{Haftreibung}\\
-	Betrachte einen Körper, der an einer Oberfläche aufliegt.\\
-	Die Haftreibung $\vec{F}_\text{H}$ ist die Kraft, die einer an diesem Körper angreifenden Kraft entgegenwirkt, sodass dieser unbewegt bleibt. Es gilt
-		\begin{equation}
-			F_\text{H} = \mu_\text{N} \cdot F_\text{N},
-		\end{equation}
-
-	mit dem \textbf{Haftreibungskoeffizienten} $\mu_\text{N}$ und der Normalkraft $F_\text{N}$, die den Körper an die Oberfläche drückt.\\
-	Erst, wenn die äußere Kraft $\vec{F}_\text{außen}$ größer als die maximale Haftreibung $\vec{F}_\text{H, max}$ wird, gerät der Körper ins rutschen.
-
-
-	\item \textbf{Gleitreibung}\\
-	Die Gleitreibung ist eine Kraft, die bei einem auf einer Oberfläche gleitenden Körper entgegen der Bewegungsrichtung wirkt
-		\begin{equation}
-			F_\text{G} = \mu_\text{G} \cdot F_\text{N}
-		\end{equation}
-
-	mit dem Haftreibungskoeffizienten $\mu_\text{G}$ und der Normalkraft $F_\text{N}$, die den Körper an die Oberfläche drückt.
-
-
-	\item \textbf{Rollreibung}\\
-	Betrachte ein Rad, das über eine nicht ideal starre Oberfläche rollt. Letzteres bedeutet, dass das Rad fortwährend eine kleine ''Kuhle'' in die Oberfläche drückt und somit immer etwas bergauf fahren muss. {\color{red} Dies erzeugt das Drehmoment
-		\begin{equation}
-			M_\text{R} = \mu_\text{R} \cdot F_\text{N}
-		\end{equation}
-
-	} mit dem Rollreibungskoeffizienten $\mu_\text{R}$ und der Normalkraft $F_\text{N}$, die den Körper an die Oberfläche drückt.\\
-	\textcolor{red}{\fbox{?} Was bedeutet das anschaulich?}
-\end{itemize}
-
-
-\newpage
-
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	geg: Ein Schiff sei durch ein Seil mit $N$ Windungen an einem Poller befestigt und wirke mit der Kraft $F_0$ auf das Seil.\\
-	ges: Kraft, mit der man am anderen Seilende ziehen muss, um das Schiff zu halten\\
-	\\
-	Teile das Seil in infinitesimale Stücke ein, die vom Pollermittelpunkt aus durch den Öffnungswinkel $\diff\varphi$ beschrieben werden. Jedes Seilstück wird eindeutig druch den Winkel $\varphi$ beschrieben, wobei $\phi\in[0,2\pi N]$. Auf das Seilstück $\varphi$ wirkt zudem an jedem Ende die Kraft $F(\varphi)$.
-
-Aus dem Kräfteparallelogramm ergibt sich somit der folgende Ausdruck für die Normalkraft
-	\begin{align*}
-		dF_\text{N} &= 2 F(\varphi) \cdot \sin\lr{ \frac{\diff\varphi}{2} } \approx 2 F(\varphi) \cdot \frac{\diff\varphi}{2} = F(\varphi) \cdot \diff\varphi
-	\end{align*}
-
-Für das Nachbarstück verringert sich die wirkende Kraft durch die Haftreibung des vorherigen Stücks
-	\begin{align*}
-		F(\varphi + \diff\varphi) &= F(\varphi) - F_\text{H}(\varphi) = F(\varphi) - F(\varphi) \diff\varphi \\
-		\Leftrightarrow \frac{F(\varphi + \diff\varphi) - F(\varphi)}{\diff\varphi} \equiv \frac{\diff F(\varphi)}{\diff\varphi} &= -\mu_\text{H} F(\varphi) \\
-		\Leftrightarrow \frac{\diff F}{F} &= -\mu_text{H} \diff\varphi \\
-		\stackrel{\comment{\int}}{\Leftrightarrow} \int_{F(0)}^{F(2\pi N)} \frac{\diff F}{F} = \ln \underbrace{ F(2\pi N) }_{\equiv F_\text{B}} - \ln \underbrace{F(0)}{\equiv F_0} &= -\mu_\text{H} \int_0^{2\pi N} \diff\varphi' = -\mu_\text{H} 2\pi N \\
-		\Leftrightarrow \ln F_\text{B} &= \ln F_0 - \mu_\text{H} 2\pi N \\
-		\Leftrightarrow F_\text{B} &= F_0 e^{-\mu_\text{H} 2\pi N}
-	\end{align*}
-
-\underline{Resultat}: Die Kraft, die man am anderen Ende aufbringen muss, um dem Schiff entgegenzuwirken nimmt mit zunehmender Windungszahl $N$ exponentiell ab.
-\hrule
-}
-
-
-\newpage
-
-
-\subsection{Deformation von Festkörpern}
-Betrachte in diesem Kapitel nur isotrope und homogene Körper.
-
-\begin{itemize}
-	\item \textbf{Elastizitätsmodul}\\ % VL 12.1
-	Das Elastizitätsmodul ist ein Materialparameter, der die am Körper angelegte Zugspannung $\sigma = F/A$ mit der relativen Dehnung $\varepsilon = \Delta L/L$ in Verbindung setzt
-		\begin{equation}
-			\sigma = E \varepsilon.
-		\end{equation}
-
-	Im elastischen Bereich folgt die Deformation des Festkörpers einer \textbf{Hysteresekurve} im $\sigma$-$\varepsilon$-Diagramm. Durch die \textbf{elastische Nachwirkung} kehrt ein Festkörper, sofern keine Zugspannung mehr anliegt, nach einer gewissen Zeit wieder in die ungedehnte Ausgangssituation zurück.
-		\begin{figure}[H]
-			\centering
-			\fbox{
-				\includegraphics[width=0.6\textwidth]{Grafiken/hysterese.png}
-			}
-			\caption{Hysteresekurve eines Festkörpers unter elastischer Dehnung}
-		\end{figure}
-
-	Die von der Hysteresekurve eingeschlossene Fläche ist dabei die Arbeit, die pro Volumen am Festkörper verrichtet wird
-		\begin{equation}
-			\frac{W}{V} = \oint \diff\varepsilon \, \sigma,
-		\end{equation}
-
-	\textcolor{violet}{denn $\frac{W}{V} = \frac{\oint \diff L \, F}{V} = \frac{\oint \diff L \, F}{L\cdot A} = \oint \frac{\diff L}{L} \frac{F}{A} \equiv \oint \diff\varepsilon \cdot \sigma \qquad\blacksquare$.}
-
-
-	\item \textbf{Querkontraktion}\\ % VL 12.2
-	Die Querkontraktion beschreibt das Phänomen, dass ein Festkörper bei horizontaler Dehnung ebenfalls vertikal gedehnt wird. Als Maß wird die \textbf{Poisson-Zahl}
-		\begin{equation}
-			\mu = \frac{\diff D / D}{\diff L / L}
-		\end{equation}
-
-	verwendet, wobei $\diff D/D$ die relative vertikale und $\diff L / L$ die relative horizontale Dehnung beschreibt.
-		\begin{figure}[H]
-			\centering
-			\fbox{
-				\includegraphics[width=0.6\textwidth]{Grafiken/querkontraktion.png}
-			}
-			\caption{Darstellung der Querkontraktion}
-		\end{figure}
-
-
-	\item \textbf{Kompressionsmodul}\\ % VL 12.2
-	Das Kompressionsmodul $K$ beschreibt den Zusammenhang zwischen der Volumenänderung eines Festkörpers und der Druckänderung
-		\begin{equation}
-			K := \frac{1}{\kappa} = -V \frac{\diff p}{\diff V}
-		\end{equation}
-
-	mit der Kompressibilität $\kappa$.
-
-
-	\item \textbf{Scher-/Schubmodul}\\ % VL 12.2
-	Das Schermodul $G$ beschreibt, 
-
-
-
-
-\end{itemize}
-
-Zwischen den Modulen gelten die Zusammenhänge
-	\begin{align}
-		K &= \frac{E}{3(1 - 2\mu)} \\
-		G &= \frac{E}{2(1 + 2\mu)}
-	\end{align}
-
-
-\newpage
-
-
 \subsection{Saite}
 Eine Saite wird als Kette von $N$ Massenpunkten, die jeweils mit ihrem nächsten Nachbarn im Abstand $\Delta x$ durch eine Feder $k$ verbunden sind, modelliert. Des Weiteren wird die kontinuierliche Näherung $N\to\infty$ und $\Delta x\to 0$ verwendet.\\
 \\
-Die Auslenkung der Seite wird für transversale und longitudinale Schwingungen durch die Wellengleichungen
-	\begin{align}
-		\frac{\partial^2}{\partial t^2} u(x,t) &= c_L^2 \frac{\partial^2}{\partial x^2} u(x,t) \\
-		\frac{\partial^2}{\partial t^2} u(x,t) &= c_T^2 \frac{\partial^2}{\partial x^2} u(x,t)		
-	\end{align}
-
-beschrieben, wobei $c_L$ bzw. $c_T$ die Phasengeschwindigkeit der jeweiligen Welle sind und sich gemäß
-	\begin{align*}
-		c_L &= \sqrt{\frac{E}{\rho}} \\
-		c_T &= \sqrt{\frac{\sigma}{\rho(1+\varepsilon)}}
-	\end{align*}
-
-aus der Massendichte $\rho$, dem Elastizitätsmodul $E$, Spannung $\sigma$ und der relativen Dehnung $\varepsilon$ berechnen.\\
-\\
-Die allgemeine Lösung ist eine Superposition der Moden $u_k(x,t)$
-	\begin{equation}
-		u(x,t) = \sum_k u_k(x,t)
-	\end{equation}
-
-mit $u_k(x,t) = A_k \sin(\omega_k t + \varphi_k ) \sin(kx) + B_k \sin( \omega_k t + \varphi_k ) \cos(kx)$.
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Mode}\\
+		Schwingungszustand, der durch seine Frequenz charakterisiert ist
+		
+	\end{itemize}
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Bewegungsgleichung}\\
+			\begin{align}
+				\frac{\partial^2}{\partial t^2} u(x,t) &= c_L^2 \frac{\partial^2}{\partial x^2} u(x,t) \\
+				\frac{\partial^2}{\partial t^2} u(x,t) &= c_T^2 \frac{\partial^2}{\partial x^2} u(x,t),
+			\end{align}
+		
+		wobei $c_L$ bzw. $c_T$ die Phasengeschwindigkeit der jeweiligen Welle ist.
+		
+	
+		\item \textbf{Auslenkung einer Mode}\\
+		Die Auslenkung der $k-ten$ Mode $\omega_k$ wird beschrieben durch
+			\begin{equation}
+				u_k(x,t) = A_k \sin(\omega_k t + \varphi_k ) \sin(kx) + B_k \sin( \omega_k t + \varphi_k ) \cos(kx),
+			\end{equation}
+		
+		mit den Amplituden $A_k, B_k$ und der Phase $\varphi_k$.
+		
+		
+		\item \textbf{allgemeine Lösung}\\
+		Die allgemeine Lösung des Problems wird durch die Superposition aller Moden beschrieben:
+			\begin{align*}
+				u(x,t) = \sum_k u_k(x,t)
+			\end{align*}
+	\end{itemize}
 
 
 \newpage
@@ -1020,19 +823,18 @@ mit $u_k(x,t) = A_k \sin(\omega_k t + \varphi_k ) \sin(kx) + B_k \sin( \omega_k 
 	Einsetzen in die zuvor gefundene Gleichung für $\ddot{u}_i$ ergibt
 		\begin{align*}
 			\partial_t^2 u(x,t) &= k\frac{ -2u(x,t) + \lr{ u(x,t) + \frac{\partial u}{\partial x} \Delta x + \frac{1}{2} \frac{\partial^2 u}{\partial x^2} (\Delta x)^2 } + \lr{ u(x,t) - \frac{\partial u}{\partial x} \Delta x + \frac{1}{2} \frac{\partial^2 u}{\partial x^2} (\Delta x)^2 } }{m} = \\
-			&= \frac{k}{m} \partial_x^2 u(x,t)
+			&= \frac{k}{m} \partial_x^2 u(x,t) \qquad \blacksquare
 		\end{align*}
 
-	\textcolor{red}{ERGÄNZEN: Zusammenhang k/m mit Dichte und Elastizitätsmodul (VL18 Teil 2)}
+
+\newpage
+
 	
-	\dotfill
-	
-	zz: Wellengleichung transversaler Fall\\
-	
-	\dotfill
-	
+	\fbox{Herleitung}\\
 	zz: Lösung der Wellengleichung\\
-	Strategie: Verwende den Separationsansatz $u(x,t) = X(x)\cdot T(t)$ und führe die Separationskonstante $-k^2$ ein, wobei sich $k$ später als Wellenzahl herausstellen wird.\\
+	\\
+	Herleitungsskizze:\\
+	Verwende den Separationsansatz $u(x,t) = X(x)\cdot T(t)$ und führe die Separationskonstante $-k^2$ ein, wobei sich $k$ später als Wellenzahl herausstellen wird.\\
 	\\
 	Setze den Separationsansatz in die Wellengleichung ein:
 		\begin{align*}
@@ -1193,7 +995,145 @@ beschrieben.
 \newpage
 
 
-\section{Stichwortverzeichnis}
+%\section{Reale Körper}
+%\subsection{Reibung}
+%\begin{itemize}
+%	\item \textbf{Haftreibung}\\
+%	Betrachte einen Körper, der an einer Oberfläche aufliegt.\\
+%	Die Haftreibung $\vec{F}_\text{H}$ ist die Kraft, die einer an diesem Körper angreifenden Kraft entgegenwirkt, sodass dieser unbewegt bleibt. Es gilt
+%		\begin{equation}
+%			F_\text{H} = \mu_\text{N} \cdot F_\text{N},
+%		\end{equation}
+%
+%	mit dem \textbf{Haftreibungskoeffizienten} $\mu_\text{N}$ und der Normalkraft $F_\text{N}$, die den Körper an die Oberfläche drückt.\\
+%	Erst, wenn die äußere Kraft $\vec{F}_\text{außen}$ größer als die maximale Haftreibung $\vec{F}_\text{H, max}$ wird, gerät der Körper ins rutschen.
+%
+%
+%	\item \textbf{Gleitreibung}\\
+%	Die Gleitreibung ist eine Kraft, die bei einem auf einer Oberfläche gleitenden Körper entgegen der Bewegungsrichtung wirkt
+%		\begin{equation}
+%			F_\text{G} = \mu_\text{G} \cdot F_\text{N}
+%		\end{equation}
+%
+%	mit dem Haftreibungskoeffizienten $\mu_\text{G}$ und der Normalkraft $F_\text{N}$, die den Körper an die Oberfläche drückt.
+%
+%
+%	\item \textbf{Rollreibung}\\
+%	Betrachte ein Rad, das über eine nicht ideal starre Oberfläche rollt. Letzteres bedeutet, dass das Rad fortwährend eine kleine ''Kuhle'' in die Oberfläche drückt und somit immer etwas bergauf fahren muss. {\color{red} Dies erzeugt das Drehmoment
+%		\begin{equation}
+%			M_\text{R} = \mu_\text{R} \cdot F_\text{N}
+%		\end{equation}
+%
+%	} mit dem Rollreibungskoeffizienten $\mu_\text{R}$ und der Normalkraft $F_\text{N}$, die den Körper an die Oberfläche drückt.\\
+%	\textcolor{red}{\fbox{?} Was bedeutet das anschaulich?}
+%\end{itemize}
+%
+%
+%\newpage
+%
+%
+%{\color{blue}
+%\hrule
+%	\fbox{Beispiel}\\
+%	geg: Ein Schiff sei durch ein Seil mit $N$ Windungen an einem Poller befestigt und wirke mit der Kraft $F_0$ auf das Seil.\\
+%	ges: Kraft, mit der man am anderen Seilende ziehen muss, um das Schiff zu halten\\
+%	\\
+%	Teile das Seil in infinitesimale Stücke ein, die vom Pollermittelpunkt aus durch den Öffnungswinkel $\diff\varphi$ beschrieben werden. Jedes Seilstück wird eindeutig druch den Winkel $\varphi$ beschrieben, wobei $\phi\in[0,2\pi N]$. Auf das Seilstück $\varphi$ wirkt zudem an jedem Ende die Kraft $F(\varphi)$.
+%
+%Aus dem Kräfteparallelogramm ergibt sich somit der folgende Ausdruck für die Normalkraft
+%	\begin{align*}
+%		dF_\text{N} &= 2 F(\varphi) \cdot \sin\lr{ \frac{\diff\varphi}{2} } \approx 2 F(\varphi) \cdot \frac{\diff\varphi}{2} = F(\varphi) \cdot \diff\varphi
+%	\end{align*}
+%
+%Für das Nachbarstück verringert sich die wirkende Kraft durch die Haftreibung des vorherigen Stücks
+%	\begin{align*}
+%		F(\varphi + \diff\varphi) &= F(\varphi) - F_\text{H}(\varphi) = F(\varphi) - F(\varphi) \diff\varphi \\
+%		\Leftrightarrow \frac{F(\varphi + \diff\varphi) - F(\varphi)}{\diff\varphi} \equiv \frac{\diff F(\varphi)}{\diff\varphi} &= -\mu_\text{H} F(\varphi) \\
+%		\Leftrightarrow \frac{\diff F}{F} &= -\mu_text{H} \diff\varphi \\
+%		\stackrel{\comment{\int}}{\Leftrightarrow} \int_{F(0)}^{F(2\pi N)} \frac{\diff F}{F} = \ln \underbrace{ F(2\pi N) }_{\equiv F_\text{B}} - \ln \underbrace{F(0)}{\equiv F_0} &= -\mu_\text{H} \int_0^{2\pi N} \diff\varphi' = -\mu_\text{H} 2\pi N \\
+%		\Leftrightarrow \ln F_\text{B} &= \ln F_0 - \mu_\text{H} 2\pi N \\
+%		\Leftrightarrow F_\text{B} &= F_0 e^{-\mu_\text{H} 2\pi N}
+%	\end{align*}
+%
+%\underline{Resultat}: Die Kraft, die man am anderen Ende aufbringen muss, um dem Schiff entgegenzuwirken nimmt mit zunehmender Windungszahl $N$ exponentiell ab.
+%\hrule
+%}
+%
+%
+%\newpage
+%
+%
+%\subsection{Deformation von Festkörpern}
+%Betrachte in diesem Kapitel nur isotrope und homogene Körper.
+%
+%\begin{itemize}
+%	\item \textbf{Elastizitätsmodul}\\ % VL 12.1
+%	Das Elastizitätsmodul ist ein Materialparameter, der die am Körper angelegte Zugspannung $\sigma = F/A$ mit der relativen Dehnung $\varepsilon = \Delta L/L$ in Verbindung setzt
+%		\begin{equation}
+%			\sigma = E \varepsilon.
+%		\end{equation}
+%
+%	Im elastischen Bereich folgt die Deformation des Festkörpers einer \textbf{Hysteresekurve} im $\sigma$-$\varepsilon$-Diagramm. Durch die \textbf{elastische Nachwirkung} kehrt ein Festkörper, sofern keine Zugspannung mehr anliegt, nach einer gewissen Zeit wieder in die ungedehnte Ausgangssituation zurück.
+%		\begin{figure}[H]
+%			\centering
+%			\fbox{
+%				\includegraphics[width=0.6\textwidth]{Grafiken/hysterese.png}
+%			}
+%			\caption{Hysteresekurve eines Festkörpers unter elastischer Dehnung}
+%		\end{figure}
+%
+%	Die von der Hysteresekurve eingeschlossene Fläche ist dabei die Arbeit, die pro Volumen am Festkörper verrichtet wird
+%		\begin{equation}
+%			\frac{W}{V} = \oint \diff\varepsilon \, \sigma,
+%		\end{equation}
+%
+%	\textcolor{violet}{denn $\frac{W}{V} = \frac{\oint \diff L \, F}{V} = \frac{\oint \diff L \, F}{L\cdot A} = \oint \frac{\diff L}{L} \frac{F}{A} \equiv \oint \diff\varepsilon \cdot \sigma \qquad\blacksquare$.}
+%
+%
+%	\item \textbf{Querkontraktion}\\ % VL 12.2
+%	Die Querkontraktion beschreibt das Phänomen, dass ein Festkörper bei horizontaler Dehnung ebenfalls vertikal gedehnt wird. Als Maß wird die \textbf{Poisson-Zahl}
+%		\begin{equation}
+%			\mu = \frac{\diff D / D}{\diff L / L}
+%		\end{equation}
+%
+%	verwendet, wobei $\diff D/D$ die relative vertikale und $\diff L / L$ die relative horizontale Dehnung beschreibt.
+%		\begin{figure}[H]
+%			\centering
+%			\fbox{
+%				\includegraphics[width=0.6\textwidth]{Grafiken/querkontraktion.png}
+%			}
+%			\caption{Darstellung der Querkontraktion}
+%		\end{figure}
+%
+%
+%	\item \textbf{Kompressionsmodul}\\ % VL 12.2
+%	Das Kompressionsmodul $K$ beschreibt den Zusammenhang zwischen der Volumenänderung eines Festkörpers und der Druckänderung
+%		\begin{equation}
+%			K := \frac{1}{\kappa} = -V \frac{\diff p}{\diff V}
+%		\end{equation}
+%
+%	mit der Kompressibilität $\kappa$.
+%
+%
+%	\item \textbf{Scher-/Schubmodul}\\ % VL 12.2
+%	Das Schermodul $G$ beschreibt, 
+%
+%
+%
+%
+%\end{itemize}
+%
+%Zwischen den Modulen gelten die Zusammenhänge
+%	\begin{align}
+%		K &= \frac{E}{3(1 - 2\mu)} \\
+%		G &= \frac{E}{2(1 + 2\mu)}
+%	\end{align}
+
+
+\newpage
+
+
+\section{Glossar}
 \begin{xltabular}{\linewidth}{p{6cm}|X}
 	\hline\hline
 		Begriff & Erklärung \\
@@ -1215,9 +1155,13 @@ beschrieben.
 		Drehmoment & Das Drehmoment des Massenpunkts bzgl. des Referenzpunktes $O$ ist
 			$$\vec{M} = \vec{r} \times \vec{F}$$ \\
 	\hline
+		Energie &  \\
+	\hline
 		Gradient & Der Grandient eines Skalarfelds $U$ ist definiert als
 			$$\vec{\nabla}U$$
 		Er zeigt in die Richtung größter Steigung von $U$. \\
+	\hline
+		Impuls &  \\
 	\hline
 		Kurvenintegral & Das Kurvenintegral entlang der Kurve $c$ ist definiert als
 			$$\int_c \vec{F}\,\diff\vec{r} := \int_{\alpha_1}^{\alpha_2} \vec{F}(\vec{r}(\alpha)) \frac{\diff\vec{r}}{\diff\alpha}\,\diff\alpha$$ \\
