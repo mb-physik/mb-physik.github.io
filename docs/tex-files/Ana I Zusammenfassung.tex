@@ -45,7 +45,7 @@
 
 
 	\begin{center}
-		\Large{\textbf{Analysis I Zusammenfassung}}\\
+		\Large{\textbf{Eindimensionale Analysis}}\\
 		\small{613348}\\
 		\today
 	\end{center}
@@ -58,31 +58,76 @@
 
 
 \section*{Abstrakt}
-Die eindimensionale Analysis beschäftigt sich hauptsächlich mit dem Konvergenzverhalten Folgen, Reihen und reellen Funktionen sowie der Integral- und Differentialrechnung.\\
-Sie beginnt dabei mit der Aussagenlogik und führt weiter
+Die eindimensionale Analysis ist diejenige Disziplin, die sich mit dem Konvergenzverhalten von Folgen, Reihen und reellen Funktionen sowie der Integral- und Differentialrechnung beschäftigt.\\
 
 
 \newpage
 
 
+\section{Mathematische Grundlagen}
+\subsection{Mengen}
+...
 
+
+\subsection{Abbildungen}
+...
+
+
+\subsection{Folgen}
+Eine \textit{Folge} ist eine Abbildung $a:I\to\mathbb{K}$, dessen Definitionsbereich $I$ eine Teilmenge der natürlichen und dessen Zielbereich die reellen oder komplexen Zahlen sind
+	\begin{equation}
+		(a_n)_{n\in I}.
+	\end{equation}
+
+
+\subsection{Reihen}
+Eine \textit{Reihe} ist eine Folge der Form
+	\begin{equation}
+		(a_n)_{n\in I} = \sum_{i=0}^n b_i,
+	\end{equation}
+
+wobei $(b_i)_i$ ebenfalls eine Folge ist.
+
+
+\subsubsection{Potenzreihen}
+...
+
+
+\subsection{Reelle Funktionen}
+...
+
+
+\newpage
 
 
 \section{Konvergenz und Divergenz}
-\label{konvergenz und divergenz}
-Eine Funktion $f:I\rightarrow\mathbb{R}, x \mapsto f(x)$ konvegiert gegen $l$ bzw. divergiert, falls
-	\begin{align}
-		\lim\limits_{x\rightarrow a} f(x) = l &\quad :\Leftrightarrow\quad \forall \varepsilon > 0\ \exists\delta > 0 \text{ s.d. } \forall x\in\mathbb{R}: |x - a|\leq\delta \Rightarrow |f(x) - l| \leq \varepsilon\\
-		\lim\limits_{x\rightarrow \infty} f(x) = l &\quad :\Leftrightarrow\quad \forall \varepsilon > 0\ \exists x_0 > 0 \text{ s.d. } \forall x\in\mathbb{R}\ x\geq x_0: |f(x) - l| \leq \varepsilon\\
-		\lim\limits_{x\rightarrow a} f(x) = \pm\infty &\quad :\Leftrightarrow\quad \forall M > 0\ \exists \delta \gtrless 0 \text{ s.d. } \forall x\in\mathbb{R}: |x - a| \leq \delta \Rightarrow f(x) \gtrless M\\	
-		\lim\limits_{x\rightarrow \infty} f(x) = \pm\infty &\quad :\Leftrightarrow\quad \forall M > 0\ \exists x_0 \gtrless 0 \text{ s.d. } \forall x\in\mathbb{R}\ x\stackrel{\geq}{\leq} x_0: f(x) \gtrless M.
-	\end{align}
+\subsection{Definition}
+...\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Konvergenz}\\
+		Eine Funktion $f:I\rightarrow\mathbb{R}, x \mapsto f(x)$ konvegiert gegen den sogenannten \textit{Grenzwert} $l$ bzw. divergiert, falls:
+			\begin{align}
+					\lim\limits_{x\rightarrow a} f(x) = l &\quad :\Leftrightarrow\quad \forall \varepsilon > 0\ \exists\delta > 0 \text{ s.d. } \forall x\in\mathbb{R}: |x - a|\leq\delta \Rightarrow |f(x) - l| \leq \varepsilon\\
+					\lim\limits_{x\rightarrow \infty} f(x) = l &\quad :\Leftrightarrow\quad \forall \varepsilon > 0\ \exists x_0 > 0 \text{ s.d. } \forall x\in\mathbb{R}\ x\geq x_0: |f(x) - l| \leq \varepsilon
+			\end{align}
+		
+	
+		\item \textbf{Divergenz}\\
+		Eine Funktion $f:I\rightarrow\mathbb{R}, x \mapsto f(x)$ divergiert, falls:
+			\begin{align}
+				\lim\limits_{x\rightarrow a} f(x) = \pm\infty &\quad :\Leftrightarrow\quad \forall M > 0\ \exists \delta \gtrless 0 \text{ s.d. } \forall x\in\mathbb{R}: |x - a| \leq \delta \Rightarrow f(x) \gtrless M\\	
+				\lim\limits_{x\rightarrow \infty} f(x) = \pm\infty &\quad :\Leftrightarrow\quad \forall M > 0\ \exists x_0 \gtrless 0 \text{ s.d. } \forall x\in\mathbb{R}\ x\stackrel{\geq}{\leq} x_0: f(x) \gtrless M
+			\end{align}
+	\end{itemize}
 
 
 	\begin{figure}[h]
+	\label{konvergenz und divergenz}
 		\centering
 		\fbox{
-			\includegraphics[width=\textwidth]{Grafiken/konvergenz divergenz.pdf}
+			\includegraphics[width=0.7\textwidth]{Grafiken/konvergenz divergenz.pdf}
 		}
 		\caption{Grafische Darstellung der Definitionen; oben links: $\epsilon$-$\delta$-, oben rechts: $\varepsilon$-$x_0$-, unten links: $M$-$\delta$-, unten rechts: $M$-$x_0$-Kriterium}
 	\end{figure}
@@ -91,14 +136,7 @@ Eine Funktion $f:I\rightarrow\mathbb{R}, x \mapsto f(x)$ konvegiert gegen $l$ bz
 
 
 \subsection{Folgen}
-Eine \textbf{Folge} ist eine Funktion $a:I\to\mathbb{K}$, dessen Definitionsbereich $I$ eine Teilmenge der natürlichen und dessen Zielbereich die reellen oder komplexen Zahlen sind
-	\begin{equation}
-		(a_n)_{n\in I}.
-	\end{equation}
-
-
-\subsubsection{Konvergenz von Folgen}
-Es gelten die Grenzwertsätze
+\fbox{Rechenregeln}
 	\begin{align}
 		\lim_{n\rightarrow\infty} (u_n + v_n) &= \lim_{n\rightarrow\infty} u_n + \lim_{n\rightarrow\infty} v_n\\
 		\lim_{n\rightarrow\infty} (u_n \cdot v_n) &= \lim_{n\rightarrow\infty} u_n \cdot \lim_{n\rightarrow\infty} v_n\\
@@ -220,14 +258,6 @@ Dargestellt in der trigonometrischen Form lässt sich direkt der Betrag des Folg
 
 
 \subsection{Reihen}
-Eine \textbf{Reihe} ist eine Folge der Form
-	\begin{equation}
-		(a_n)_{n\in I} = \sum_{i=0}^n b_i,
-	\end{equation}
-
-wobei $(b_i)_i$ ebenfalls eine Folge ist.
-
-
 \subsubsection{Konvergenz von Reihen}
 Um festzustellen, ob eine Reihe konvergiert oder divergiert, können die folgenden Kriterien angewendet werden:
 \begin{itemize}
@@ -714,15 +744,65 @@ Schreibe dann $\delta = \min\{1, ...\}$ wobei $...$ eine weitere Bedingung für 
 \newpage
 
 
-\section{Ableitungen}
-Eine Funktion $f$ ist am Punkt $a$ \textbf{differenzierbar}, wenn der Grenzwert des Differenzenquotients, genannt \textbf{Ableitung}, existiert.
-	\begin{equation}
-		f'(a) := \lim\limits_{x\rightarrow a} \frac{f(x) - f(a)}{x - a} = \lim\limits_{h\rightarrow 0} \frac{ f(x+h) - f(x) }{h}
-	\end{equation}
+\section{Differentiation}
+\subsection{Definition}
+Unter Differentiation versteht man die Berechnung von Ableitungen, die die lokale Änderungsrate einer Funktion – anschaulich etwa die Steigung der Tangente an einen Funktionsgraphen – beschreiben und zugleich die Umkehroperation zur Integration bilden.\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{differenzierbar / Ableitung}\\
+		Eine Funktion $f$ ist am Punkt $a$ \textit{differenzierbar}, wenn der Grenzwert des Differenzenquotients, genannt \textit{Ableitung}, existiert.
+			\begin{equation}
+				f'(a) := \lim\limits_{x\rightarrow a} \frac{f(x) - f(a)}{x - a} = \lim\limits_{h\rightarrow 0} \frac{ f(x+h) - f(x) }{h}
+			\end{equation}
 
-Eine Funktion $f$ ist \textbf{stetig differenzierbar}, wenn ihre Ableitung $f'(x)$ stetig ist.
+		
+		\item \textbf{stetig differenzierbar}\\
+		Eine Funktion $f$ ist \textit{stetig differenzierbar}, wenn ihre Ableitung $f'(x)$ stetig ist.
+	\end{itemize}
 
-\vspace{0.5cm}
+
+\fbox{Rechenregeln}\\
+Seien $f,g$ differenzierbare Funktionen, dann gilt:
+	\begin{itemize}
+		\item \textbf{Additionsregel}
+			\begin{equation}
+				(f(x) + g(x))' = f'(x) + g'(x)
+			\end{equation}
+		
+		
+		\item \textbf{Produktregel}
+			\begin{equation}
+				(f(x) \cdot g(x))' = f'(x) \cdot g(x) + f(x) \cdot g'(x)
+			\end{equation}
+			
+		
+		\item \textbf{Quotientenregel}\\
+		Für $g\neq 0$ gilt:
+			\begin{equation}
+				\lr{ \frac{f(x) }{ g(x)} }' = \frac{ f'(x) \cdot g(x) - f(x) \cdot g'(x) }{ g^2(x) }
+			\end{equation}
+			
+		
+		\item \textbf{Potenzregel}
+			\begin{equation}
+				(x^n)' = n \cdot x^{n-1},
+			\end{equation}
+		
+		mit $n \in \mathbb{Z}$.
+			
+		
+		\item \textbf{Kettenregel}
+			\begin{align}
+				(f(g(x)))' &= f'(g(x)) \cdot f'(x) \\
+				\Leftrightarrow \frac{\diff z}{\diff x} &= \frac{\diff z}{\diff y}\cdot \frac{\diff y}{\diff x}
+			\end{align}
+			mit $z = g(y),\ y = f(x)$.
+	\end{itemize}
+
+
+\newpage
+
 
 {\color{blue}
 \hrule
@@ -751,49 +831,10 @@ Eine Funktion $f$ ist \textbf{stetig differenzierbar}, wenn ihre Ableitung $f'(x
 \newpage
 
 
-Für zwei differenzierbare Funktionen $f,g$ gelten die folgenden Rechenregeln:
-\begin{itemize}
-	\item \textbf{Additionsregel}
-		\begin{equation}
-			(f(x) + g(x))' = f'(x) + g'(x)
-		\end{equation}
-	
-	
-	\item \textbf{Produktregel}
-		\begin{equation}
-			(f(x) \cdot g(x))' = f'(x) \cdot g(x) + f(x) \cdot g'(x)
-		\end{equation}
-		
-	
-	\item \textbf{Quotientenregel}
-	Für $g\neq 0$ gilt
-		\begin{equation}
-			\lr{ \frac{f(x) }{ g(x)} }' = \frac{ f'(x) \cdot g(x) - f(x) \cdot g'(x) }{ g^2(x) }
-		\end{equation}
-		
-	
-	\item \textbf{Potenzregel}
-		\begin{equation}
-			(x^n)' = n \cdot x^{n-1}
-		\end{equation}
-	
-	mit $n \in \mathbb{Z}$.
-		
-	
-	\item \textbf{Kettenregel}
-		\begin{align}
-			(f(g(x)))' &= f'(g(x)) \cdot f'(x) \\
-			\frac{\diff z}{\diff x} &= \frac{\diff z}{\diff y}\cdot \frac{\diff y}{\diff x}
-		\end{align}
-		mit $z = g(y),\ y = f(x)$.
-\end{itemize}
-
-\vspace{0.5cm}
-
 {\color{blue}
 \hrule
-	\fbox{Beispiel Kettenregel}\\
-	ges: $\lr{ \ln \lr{ \sin^2 \lr{ \frac{x}{e^{x^5+4}} } + \frac{1}{\cos^2(x^2)} } }'$\\
+	\fbox{Beispiel}\\
+	ges: $\lr{ \ln \lr{ \sin^2 \lr{ \frac{x}{e^{x^5+4}} } + \frac{1}{\cos^2(x^2)} } }'$ mittels Kettenregel\\
 	\\
 	Strategie: Substituiere alle auftauchenden Funktionen abgesehen von solchen, die über die 4 Grundrechenarten verbunden sind.\\
 	Berechne anschließend alle Ableitung mittels Additions,- Produkt-, Quotienten- und Kettenregel Schritt für Schritt. Hierbei bietet es sich an, die Leibniz-Notation zu verwenden.\\
@@ -812,9 +853,6 @@ Für zwei differenzierbare Funktionen $f,g$ gelten die folgenden Rechenregeln:
 			\bullet \ v_2(v_1) &= \cos(v_1) \\
 			\bullet \ w\lr{ u_4 + 1/v_2 } &= \ln\lr{ u_4 + 1/v_2 }
 		\end{align*}
-
-
-\newpage
 
 
 		\begin{align*}
@@ -968,22 +1006,68 @@ Elementare Ableitungen sind:
 
 
 \subsection{Kurvendiskussion}
-Die kritischen Punkte einer Funktion $f$ sind die Nullstellen ihrer Ableitung $f'$.
-	\begin{equation}
-		f'(x_0) = 0
-	\end{equation}
-mit einem kritischen Punkt $x_0$.\\
+Unter einer Kurvendiskussion versteht man die systematische Untersuchung einer Funktion mithilfe der Differential- und Grenzwertrechnung, um charakteristische Eigenschaften wie Nullstellen, Extrem- und Wendepunkte, Symmetrie sowie das Verhalten an den Rändern des Definitionsbereichs zu bestimmen. Ziel ist es, den globalen Verlauf des zugehörigen Funktionsgraphen vollständig zu erfassen und präzise skizzieren zu können.\\
 \\
-Handelt es sich bei $f(x_0)$ um ein lokales Extremum, gilt
-	\begin{equation}
-		f''(x_0) \begin{cases}< 0, & \text{lokales Maximum} \\ > 0, & \text{lokales Minimum}\end{cases}.
-	\end{equation}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{kritischer Punkt}\\
+		Ein \textit{kritischer Punkt} $x^\star$ einer Funktion $f(x)$ ist dasjenige $x$, für das die Ableitung $f'(x)$ verschwindet
+			\begin{equation}
+				f'(x^\star) = 0.
+			\end{equation}
+	
+	
+		\item \textbf{lokales Minimum/Maximum}\\
+		...
+		
+		
+		\item \textbf{globales Minimum/Maximum}\\
+		Sind alle Punkte $\leq$ bzw. $\geq$ des Funktionswerts des lokalen Maximums (Minimums), handelt es sich um ein \textbf{globales} Maximum (Minimum).
+		
+		
+		\item \textbf{(streng) monoton steigend/fallend}\\
+		Eine Funktion ist \textit{monoton wachsend} falls $f'(x)\geq 0$ (streng: $>$) bzw. \textit{monoton fallend} falls $f'(x)\leq 0$ (streng: $<$).
+	\end{itemize}
+	
 
-Sind alle Punkte $\leq$ bzw. $\geq$ des Funktionswerts des lokalen Maximums (Minimums), handelt es sich um ein \textbf{globales} Maximum (Minimum).\\
-\\
-Die Funktion ist \textbf{monoton wachsend} falls $f'(x)\geq 0$ (streng: $>$) bzw. \textbf{monoton fallend} falls $f'(x)\leq 0$ (streng: $<$) und \textbf{konstant} falls $f'(x) = 0$.
+\fbox{Algorithmus}\\
+Sei $f(x)$ eine reelle Funktion und $x \in [a;b]$.
+	\begin{enumerate}
+		\item \textbf{Bestimme $f'(x)$ und $f''(x)$}
+		
+		
+		\item \textbf{Bestimme den Definitionsbereich von $f$}
+		
+		
+		\item \textbf{Kritische Punkte bestimmen}
+			\begin{equation}
+				f'(x) \stackrel{!}{=} 0
+			\end{equation}
+	
+	
+		\item \textbf{Maximum/Minimum bestimmen}\\
+		Setze die kritischen Punkte $x_i^\star$ in die zweite Ableitung ein und ordne ihnen wie folgt zu, ob es sich um ein lokales Minimum/Maximum oder einen Sattelpunkt handelt:
+			\begin{equation}
+				f''(x^\star) \begin{cases}< 0, & \text{lokales Maximum} \\ > 0, & \text{lokales Minimum}\end{cases}.
+			\end{equation}
+		
+		
+		\item \textbf{Grenzwertverhalten untersuchen}\\
+		Bestimme die Grenzwerte der Funktion an den Intervallgrenzen für $x$
+			\begin{align}
+				\lim_{x \to a} f(x) \qquad \wedge \qquad \lim_{x to b} f(x)
+			\end{align}
+	\end{enumerate}
 
-\vspace{0.5cm}
+
+
+
+
+
+
+
+\newpage
+
 
 {\color{blue}
 \hrule
@@ -1082,28 +1166,30 @@ Die Tangentengleichung beschreibt eine Tangente $t(x)$, die eine Funktion $f(x)$
 
 
 \section{Integration}
-Das eindimensinoale Integral ist wie folgt über die Riemann-Summe definiert
-	\begin{equation}
-		\int_a^b f(x)\,\diff x := \lim\limits_{n\rightarrow\infty} \frac{b - a}{n} \sum_{k=1}^n f\lr{a + \frac{b - a}{n} k}.
-	\end{equation}
+\subsection{Definition}
+Unter der Integration versteht man die Berechnung von Integralen, die das kontinuierliche Aufsummieren unendlich kleiner Beiträge beschreiben – anschaulich etwa den Flächeninhalt unter einem Funktionsgraphen – und zugleich die Umkehroperation zur Differentiation bilden. \\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Riemann-Summe}\\
+		Die \textit{Riemann-Summe} ist eine approximative Methode, um die Flächenbilanz einer Funktion $f(x)$ über dem Intervall $[a;b]$ zu berechnen
+			\begin{equation}
+				\frac{b - a}{n} \sum_{k=1}^n f\lr{a + \frac{b - a}{n} k},
+			\end{equation}
+		
+		wobei $n$ die Anzahl der Rechtecke ist, die zur Approximation verwendet werden.
+		
+		
+		\item \textbf{Riemann-Integral}\\
+		Das (eindimensionale) \textit{Riemann-Integral} ist definiert als der Grenzwert der Riemann-Summe für unendlich viele Rechtecke
+			\begin{equation}
+				\int_a^b f(x)\,\diff x := \lim\limits_{n\rightarrow\infty} \frac{b - a}{n} \sum_{k=1}^n f\lr{a + \frac{b - a}{n} k}.
+			\end{equation}
+	\end{itemize}
 
-\vspace{0.5cm}
 
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	ges: $\lim\limits_{n\rightarrow\infty} \frac{3}{n} \sum_{k = 0}^n \sqrt{1 + \frac{3k}{n}}$\\
-	\\
-	Am Faktor vor der Summe liest man ab, dass $b - a = 3$. Aus dem Argument der Wurzel folgt, dass $a = 1$ ist. Somit ist $b = 4$. Die Wurzel ist die Funktion $f$.
-		\begin{align*}
-			\lim\limits_{n\rightarrow\infty} \frac{3}{n} \sum_{k = 0}^n \sqrt{1 + \frac{3k}{n}} = \int_1^4 \sqrt{x}\,\diff x = \left.\frac{2}{3} x^{3/2}\right|_1^4 = \frac{14}{3}
-		\end{align*}
-\hrule
-}
 
-\vspace{0.5cm}
-
-Für die Integration gelten die Rechenregeln:
+\fbox{Elementare Rechenregeln}
 	\begin{itemize}
 		\item \textbf{Faktorregel}
 			\begin{equation}
@@ -1144,6 +1230,21 @@ Für die Integration gelten die Rechenregeln:
 
 \newpage
 
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	ges: $\lim\limits_{n\rightarrow\infty} \frac{3}{n} \sum_{k = 0}^n \sqrt{1 + \frac{3k}{n}}$\\
+	\\
+	Am Faktor vor der Summe liest man ab, dass $b - a = 3$. Aus dem Argument der Wurzel folgt, dass $a = 1$ ist. Somit ist $b = 4$. Die Wurzel ist die Funktion $f$.
+		\begin{align*}
+			\lim\limits_{n\rightarrow\infty} \frac{3}{n} \sum_{k = 0}^n \sqrt{1 + \frac{3k}{n}} = \int_1^4 \sqrt{x}\,\diff x = \left.\frac{2}{3} x^{3/2}\right|_1^4 = \frac{14}{3}
+		\end{align*}
+\hrule
+}
+
+
+\newpage
 
 {\color{violet}
 \hrule
@@ -1221,83 +1322,84 @@ Für die Integration gelten die Rechenregeln:
 
 
 \subsection{Rechentechniken Integration}
-\begin{itemize}
-	\item \textbf{Partielle Integration}\\
-		\begin{equation}
-			\int^x f(x)\cdot g'(x)\,\diff x = f(x) \cdot g(x) - \int^x f'(x) \cdot g(x)\,\diff x
-		\end{equation}
+\fbox{Rechentechniken}
+	\begin{itemize}
+		\item \textbf{Partielle Integration}\\
+			\begin{equation}
+				\int^x f(x)\cdot g'(x)\,\diff x = f(x) \cdot g(x) - \int^x f'(x) \cdot g(x)\,\diff x
+			\end{equation}
+			
 		
+		\item \textbf{Variablentransformation}
+			\begin{equation}
+				\int_a^b f(g(x)) \cdot g'(x) \, \diff x \stackrel{\commentmath{u = g(x)}}{=} \int_{u(a)}^{u(b)} f(u) \, \diff u
+			\end{equation}
 	
-	\item \textbf{Variablentransformation}
-		\begin{equation}
-			\int_a^b f(g(x)) \cdot g'(x) \, \diff x \stackrel{\commentmath{u = g(x)}}{=} \int_{u(a)}^{u(b)} f(u) \, \diff u
-		\end{equation}
-
-
-	\item \textbf{Trigonometrische Funktionen}, um den Integrand zu vereinfachen
-		\begin{align}
-			\cos^2(x) + \sin^2(x) &= 1\\
-			\cos(2x) &= 2\cos^2(x) -1 = 1 - 2\sin^2(x) = \cos^2(x) - \sin^2(x)\\
-			\sin(2x) &= 2\sin(x)\cos(x)
-		\end{align}
-
-
-	\item \textbf{Uneigentliche Integrale}\\
-	Uneigentliche Integrale sind Integrale mit $\pm\infty$ oder einer Definitionslücke als ihrer Integrationsgrenze. Sie werden gelöst, indem zunächst das bestimmte Integral mit einer Platzhaltervariable, hier $a,b$, gelöst und anschließend der interessierende Grenzwert betrachtet wird:
-		\begin{align}
-			\int_{-\infty}^\infty f(x) \, \diff x &= \lim\limits_{a\to-\infty}\lim\limits_{b\to+\infty} \int_a^b f(x) \, \diff x = \lim\limits_{a\to-\infty}\lim\limits_{b\to+\infty} \left. F(x) \right|_a^b
-		\end{align}
-
-
-	\item \textbf{Trigonometrische Substitution}\\
-	Ziel der trigonometrischen Substitution ist es, eine derartige Variablensubstitution vorzunehmen, s.d. eine trigonometrische Funktion genutzt werden kann, um den substituierten Ausdruck zu vereinfachen.
+	
+		\item \textbf{Trigonometrische Funktionen}, um den Integrand zu vereinfachen
+			\begin{align}
+				\cos^2(x) + \sin^2(x) &= 1\\
+				\cos(2x) &= 2\cos^2(x) -1 = 1 - 2\sin^2(x) = \cos^2(x) - \sin^2(x)\\
+				\sin(2x) &= 2\sin(x)\cos(x)
+			\end{align}
+	
+	
+		\item \textbf{Uneigentliche Integrale}\\
+		Uneigentliche Integrale sind Integrale mit $\pm\infty$ oder einer Definitionslücke als ihrer Integrationsgrenze. Sie werden gelöst, indem zunächst das bestimmte Integral mit einer Platzhaltervariable, hier $a,b$, gelöst und anschließend der interessierende Grenzwert betrachtet wird:
+			\begin{align}
+				\int_{-\infty}^\infty f(x) \, \diff x &= \lim\limits_{a\to-\infty}\lim\limits_{b\to+\infty} \int_a^b f(x) \, \diff x = \lim\limits_{a\to-\infty}\lim\limits_{b\to+\infty} \left. F(x) \right|_a^b
+			\end{align}
+	
+	
+		\item \textbf{Trigonometrische Substitution}\\
+		Ziel der trigonometrischen Substitution ist es, eine derartige Variablensubstitution vorzunehmen, s.d. eine trigonometrische Funktion genutzt werden kann, um den substituierten Ausdruck zu vereinfachen.
+			
 		
+		\item \textbf{Linearisierung} von trig. Fktn. , um den Integrand zu vereinfachen
+			\begin{align}
+				\cos^n(x) &= \lr{\frac{e^{ix} + e^{-ix}}{2}}^n = \frac{1}{2^n} \sum_{k=0}^n \binom{n}{k} e^{i(2k - n)x} \\
+				\sin^n(x) &= \lr{\frac{e^{ix} - e^{-ix}}{2i}}^n = \frac{1}{(2i)^n} \sum_{k=0}^n \binom{n}{k} e^{ix k} \cdot (-e^{ix})^{n-k}
+			\end{align}
 	
-	\item \textbf{Linearisierung} von trig. Fktn. , um den Integrand zu vereinfachen
-		\begin{align}
-			\cos^n(x) &= \lr{\frac{e^{ix} + e^{-ix}}{2}}^n = \frac{1}{2^n} \sum_{k=0}^n \binom{n}{k} e^{i(2k - n)x} \\
-			\sin^n(x) &= \lr{\frac{e^{ix} - e^{-ix}}{2i}}^n = \frac{1}{(2i)^n} \sum_{k=0}^n \binom{n}{k} e^{ix k} \cdot (-e^{ix})^{n-k}
-		\end{align}
-
-
-%	\item \textbf{Substitutionen für trig./hyperb. Fktn. mit Symmetrien}
-%		\begin{table}[H]
-%		\centering
-%		\caption{Trigonometrische Funktionen $f(x) = R(\cos x,\sin x)$}
-%		\begin{tabularx}{\textwidth}{l|X}
-%			\hline\hline
-%				$f$ ungerade & $u=\cos x \Rightarrow \diff u = -\sin x \,\diff x$\\
-%			\hline
-%				$f(x) = -f(-\pi - x)$ & $u = \sin x \Rightarrow \diff u = \cos x \,\diff x$\\
-%			\hline
-%				$f(x) = f(x + \pi)$ & $u = \tan x \Rightarrow \diff u = 1 + \tan^2x = (1 + u^2)\,\diff u$\\
-%			\hline
-%				keine Symmetrie & $t = \tan\lr{\frac{x}{2}} \Rightarrow \frac{2\,\diff t}{1 + t^2} = \diff x$\\
-%				& $\Rightarrow \cos x = \frac{1 - t^2}{1 + t^2},\ \sin x = \frac{2t}{1 + t^2},\ \tan x = \frac{2t}{1 - t^2}$\\
-%			\hline\hline			
-%		\end{tabularx}
-%		\end{table}
-%	
-%
-%		\begin{table}[H]
-%		\centering
-%		\caption{Hyperbelfunktionen $f(x) = R(\cosh x,\sinh x)$}
-%		\begin{tabularx}{\textwidth}{l|X}
-%			\hline\hline
-%				Im Allgemeinen & $u = e^x \Rightarrow \diff x = \frac{\diff t}{e^x} = \frac{\diff t}{u}$\\
-%			\hline
-%				$f(x) = -f(-x)$ & $u = \cosh x$\\
-%			\hline
-%				$f(x) = -f(i\pi - x)$ & $u = \sinh x$\\
-%			\hline
-%				$f(x) = f(i\pi + x)$ & $u = \tanh x$\\
-%			\hline
-%				keine Symmetrie & $t = \tanh\lr{\frac{x}{2}} \Rightarrow \frac{2\,\diff t}{1 + t^2} = \diff x$\\
-%				& $\Rightarrow \cosh x = \frac{1 + t^2}{1 - t^2},\ \sinh x = \frac{2t}{1 - t^2},\ \tanh x = \frac{2t}{1 + t^2}$\\				
-%			\hline\hline			
-%		\end{tabularx}
-%		\end{table}
-\end{itemize}
+	
+	%	\item \textbf{Substitutionen für trig./hyperb. Fktn. mit Symmetrien}
+	%		\begin{table}[H]
+	%		\centering
+	%		\caption{Trigonometrische Funktionen $f(x) = R(\cos x,\sin x)$}
+	%		\begin{tabularx}{\textwidth}{l|X}
+	%			\hline\hline
+	%				$f$ ungerade & $u=\cos x \Rightarrow \diff u = -\sin x \,\diff x$\\
+	%			\hline
+	%				$f(x) = -f(-\pi - x)$ & $u = \sin x \Rightarrow \diff u = \cos x \,\diff x$\\
+	%			\hline
+	%				$f(x) = f(x + \pi)$ & $u = \tan x \Rightarrow \diff u = 1 + \tan^2x = (1 + u^2)\,\diff u$\\
+	%			\hline
+	%				keine Symmetrie & $t = \tan\lr{\frac{x}{2}} \Rightarrow \frac{2\,\diff t}{1 + t^2} = \diff x$\\
+	%				& $\Rightarrow \cos x = \frac{1 - t^2}{1 + t^2},\ \sin x = \frac{2t}{1 + t^2},\ \tan x = \frac{2t}{1 - t^2}$\\
+	%			\hline\hline			
+	%		\end{tabularx}
+	%		\end{table}
+	%	
+	%
+	%		\begin{table}[H]
+	%		\centering
+	%		\caption{Hyperbelfunktionen $f(x) = R(\cosh x,\sinh x)$}
+	%		\begin{tabularx}{\textwidth}{l|X}
+	%			\hline\hline
+	%				Im Allgemeinen & $u = e^x \Rightarrow \diff x = \frac{\diff t}{e^x} = \frac{\diff t}{u}$\\
+	%			\hline
+	%				$f(x) = -f(-x)$ & $u = \cosh x$\\
+	%			\hline
+	%				$f(x) = -f(i\pi - x)$ & $u = \sinh x$\\
+	%			\hline
+	%				$f(x) = f(i\pi + x)$ & $u = \tanh x$\\
+	%			\hline
+	%				keine Symmetrie & $t = \tanh\lr{\frac{x}{2}} \Rightarrow \frac{2\,\diff t}{1 + t^2} = \diff x$\\
+	%				& $\Rightarrow \cosh x = \frac{1 + t^2}{1 - t^2},\ \sinh x = \frac{2t}{1 - t^2},\ \tanh x = \frac{2t}{1 + t^2}$\\				
+	%			\hline\hline			
+	%		\end{tabularx}
+	%		\end{table}
+	\end{itemize}
 
 
 \newpage
@@ -1305,8 +1407,8 @@ Für die Integration gelten die Rechenregeln:
 
 {\color{blue}
 \hrule
-	\fbox{Beispiel partielle Integration}\\
-	ges: $\int \frac{\ln(x)}{x^2} \, \diff x$\\
+	\fbox{Beispiel}\\
+	ges: $\int \frac{\ln(x)}{x^2} \, \diff x$ mittels partieller Integration\\
 	\\
 	Wähle $u(x) = \ln(x)$ und $v'(x) = \frac{1}{x^2}$. Dann ist $u'(x) = \frac{1}{x}$ und $v(x) = -\frac{1}{x}$. Einsetzen in die Formel $\int u(x) \cdot v'(x) \, \diff x = u(x) \cdot v(x) - \int u'(x) \cdot v(x) \, \diff x$ ergibt:
 		\begin{align*}
@@ -1317,8 +1419,8 @@ Für die Integration gelten die Rechenregeln:
 		\end{align*}
 
 
-	\fbox{Beispiel Variablentransformation}\\
-	ges: $\int_0^{\sqrt{\pi/2}} \cos(x^2) \cdot x \, \diff x$\\
+	\fbox{Beispiel}\\
+	ges: $\int_0^{\sqrt{\pi/2}} \cos(x^2) \cdot x \, \diff x$ mittels Variablentransformation\\
 	\\
 	Wähle $u=x^2$. Somit ist $\frac{\diff u}{\diff x} = 2x \Leftrightarrow \diff x = \frac{\diff u}{2}$. Die neuen Integrationsgrenzen ergeben sich zu $u(0) = 0^2 = 0$ und $u(\sqrt{\pi/2}) = \pi/2$:
 		\begin{align*}
@@ -1331,20 +1433,23 @@ Für die Integration gelten die Rechenregeln:
 		\end{align*}
 
 
-	\fbox{Beispiel trigonometrische Funktionen}\\
-	ges: $\int_0^{\pi/2} \sin^2(x) \, \diff x$\\
-	\\
-	Verwende den Zusammenhang $\cos(2x) = 1 - 2\sin^2(x)$, stelle ihn nach dem Integranden um und setze ihn in das Integral ein:
+\fbox{Beispiel}\\
+	ges: $\int_1^\infty \frac{1}{x^2} \, \diff x$
 		\begin{align*}
-			\cos(2x) &= 1 - 2\sin^2(x) \\
-			\Leftrightarrow \sin^2(x) &= \frac{1 - \cos(2x)}{2}
+			\int_1^\infty \frac{1}{x^2} \, \diff x &= \lim\limits_{b\to\infty} \int_1^b \frac{1}{x^2} \, \diff x = \lim\limits_{b\to\infty} \left. \lr{ -\frac{1}{x} } \right|_1^b = \lim\limits_{b\to\infty} \lr{ -\frac{1}{b} + 1 } = 0 + 1 = 1
 		\end{align*}
-
+		
 
 \newpage
 
 
+	\fbox{Beispiel}\\
+	ges: $\int_0^{\pi/2} \sin^2(x) \, \diff x$ mittels trigonometrischer Funktionen\\
+	\\
+	Verwende den Zusammenhang $\cos(2x) = 1 - 2\sin^2(x)$, stelle ihn nach dem Integranden um und setze ihn in das Integral ein:
 		\begin{align*}
+			\cos(2x) &= 1 - 2\sin^2(x) \\
+			\Leftrightarrow \sin^2(x) &= \frac{1 - \cos(2x)}{2} \\
 			\int_0^{\pi/2} \frac{1 - \cos(2x)}{2} \, \diff x &= \frac{1}{2} \int_0^{\pi/2} \lr{ 1 - \cos(2x) } \, \diff x = \\
 			&= \frac{1}{2} \lr{ \int_0^{\pi/2} \, \diff x - \int_0^{\pi/2} \cos(2x) \, \diff x } = \\
 			&= \frac{1}{2} \lr{ \frac{\pi}{2} - \int_0^{\pi} \cos(u) \, \frac{\diff u}{2} } = \\
@@ -1353,15 +1458,11 @@ Für die Integration gelten die Rechenregeln:
 		\end{align*}
 
 
-	\fbox{Beispiel uneigentliche Integrale}\\
-	ges: $\int_1^\infty \frac{1}{x^2} \, \diff x$
-		\begin{align*}
-			\int_1^\infty \frac{1}{x^2} \, \diff x &= \lim\limits_{b\to\infty} \int_1^b \frac{1}{x^2} \, \diff x = \lim\limits_{b\to\infty} \left. \lr{ -\frac{1}{x} } \right|_1^b = \lim\limits_{b\to\infty} \lr{ -\frac{1}{b} + 1 } = 0 + 1 = 1
-		\end{align*}
 
 
-	\fbox{Beispiel trigonometrische Substitution}\\
-	ges: $\int_a^b \sqrt{1-x^2} \, \diff x$\\
+
+	\fbox{Beispiel}\\
+	ges: $\int_a^b \sqrt{1-x^2} \, \diff x$ mittels trigonometrischer Substitution\\
 	\\
 	Erkenne, dass der Integrand der trigonometrischen Identität $\cos(u) = \sqrt{1 - \sin^2(u)}$ ähnlich sieht.\\
 	Suche also eine Substitution, die den Integranden auf diese Form bringt. Dafür muss gelten:
@@ -1431,7 +1532,7 @@ Für die Integration gelten die Rechenregeln:
 
 
 \section{Appendix A: Beweise}
-Die grundlegenden Beweismethoden sind:
+\fbox{Methoden}
 \begin{itemize}	
 	\item \textbf{Wahrheitstafel}\\
 	Die Wahrheitstafel definiert die Symbole $\neg$, $\wedge$, $\vee$, $\Rightarrow$, $\Leftrightarrow$ und kann dazu genutzt werden einfache logische Aussagen, darunter einige der nachfolgenden Beweismethoden, zu zeigen:
@@ -1696,42 +1797,42 @@ Für Beweise mit Mengen ist es oft zweckmäßig, die Mengennotationen, z.B. für
 \subsection*{Beweise Funktionen}
 Eine \textbf{Abbildung}/\textbf{Funktion} $f:A\to B$ ist ein mathematisches Objekt, das jedem Element einer Menge $A$, genannt \textbf{Startmenge}, eindeutig ein Element der Menge $B$, genannt \textbf{Zielmenge}, zuordnet.\\
 \\
-Wichtige Definitionen sind:
-\begin{itemize}
-	\item \textbf{Surjektiv}, \textbf{Injektiv}, \textbf{Bijektiv}\\
-	$f$ ist surjektiv, wenn jedes Element der Zielmenge $B$ \underline{mindestens} einmal getroffen wird.
-		\begin{equation}
-			\forall b\in B \exists a\in A: f(a) = b
-		\end{equation}
-	
-	$f$ ist injektiv, wenn jedes Element der Zielmenge $B$ \underline{höchstens} einmal getroffen wird.
-		\begin{equation}
-			\forall a,a'\in A: f(a)=f(a') \Rightarrow a=a'
-		\end{equation}
-
-	$f$ ist bijektiv, wenn jedes Element der Zielmenge $B$ \underline{genau} einmal getroffen wird.\\
-	Alt.: $f$ ist surjektiv und injektiv.
-		\begin{equation}
-			\forall b\in B \exists ! a\in A: f(a) = b
-		\end{equation}
-
-\textcolor{gruen}{In Beweisen wird das $\forall b$ bzw. $\forall a,a'$ dadurch gewährleistet, dass $b\in B$ bzw. $a,a'\in A$ beliebig gewählt wird.\\
-Für den Injektivitätsbeweis wird $f(a)=f(a')$ als wahr angenommen und die Implikation $a=a'$ gezeigt.}
-
-
-	\item \textbf{Bild}\\
-	Nutze die Definition. Liegt ein Element im Bild $y\in f(M)$, dann folgt aus der Definition von $f$, dass
-		\begin{equation}
-			\exists x\in M: f(x)=y
-		\end{equation}
-	Ist $M$ z.B. ein Schnitt oder eine Vereinigung, können dann wie in Mengenbeweisen üblich logische Operationen durchgeführt werden.
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Surjektiv}, \textbf{Injektiv}, \textbf{Bijektiv}\\
+		$f$ ist surjektiv, wenn jedes Element der Zielmenge $B$ \underline{mindestens} einmal getroffen wird.
+			\begin{equation}
+				\forall b\in B \exists a\in A: f(a) = b
+			\end{equation}
 		
-	\item \textbf{Urbild}\\
-	Nutze die Definition des Urbildes. Analog zum Bild folgt aus der Definition des Urbilds.
-		\begin{equation}
-			x\in f^{-1}(M) \Leftrightarrow f(x)\in M
-		\end{equation}
-\end{itemize}
+		$f$ ist injektiv, wenn jedes Element der Zielmenge $B$ \underline{höchstens} einmal getroffen wird.
+			\begin{equation}
+				\forall a,a'\in A: f(a)=f(a') \Rightarrow a=a'
+			\end{equation}
+	
+		$f$ ist bijektiv, wenn jedes Element der Zielmenge $B$ \underline{genau} einmal getroffen wird.\\
+		Alt.: $f$ ist surjektiv und injektiv.
+			\begin{equation}
+				\forall b\in B \exists ! a\in A: f(a) = b
+			\end{equation}
+	
+	\textcolor{gruen}{In Beweisen wird das $\forall b$ bzw. $\forall a,a'$ dadurch gewährleistet, dass $b\in B$ bzw. $a,a'\in A$ beliebig gewählt wird.\\
+	Für den Injektivitätsbeweis wird $f(a)=f(a')$ als wahr angenommen und die Implikation $a=a'$ gezeigt.}
+	
+	
+		\item \textbf{Bild}\\
+		Nutze die Definition. Liegt ein Element im Bild $y\in f(M)$, dann folgt aus der Definition von $f$, dass
+			\begin{equation}
+				\exists x\in M: f(x)=y
+			\end{equation}
+		Ist $M$ z.B. ein Schnitt oder eine Vereinigung, können dann wie in Mengenbeweisen üblich logische Operationen durchgeführt werden.
+			
+		\item \textbf{Urbild}\\
+		Nutze die Definition des Urbildes. Analog zum Bild folgt aus der Definition des Urbilds.
+			\begin{equation}
+				x\in f^{-1}(M) \Leftrightarrow f(x)\in M
+			\end{equation}
+	\end{itemize}
 
 \vspace{0.5cm}
 
@@ -1805,27 +1906,45 @@ Mögliche Darstellungsformen der komplexen Zahlen sind:
 
 
 \section{Appendix C: Taylor-Reihe}
-Die Taylor-Reihe ist die Darstellung einer Funktion $f(x)$ durch die Potenzreihe
-	\begin{equation}
-		f(x) = \sum_{k=0}^\infty \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
-	\end{equation}
-mit dem Entwicklungspunkt $x_0$.\\
-\\
-Oft ist es in guter Näherung ausreichend, die Taylor-Reihe nach einem bestimmten Term abzubrechen. Das verbleibende Polynom heißt \textbf{Taylor-Polynom} $n$-ter Ordnung
-	\begin{equation}
-		T_{f,x_0,n}(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x-x_0)^k.
-	\end{equation}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Taylor-Reihe}\\
+		Die \textit{Taylor-Reihe} ist die Darstellung einer Funktion $f(x)$ durch die Potenzreihe
+			\begin{equation}
+				f(x) = \sum_{k=0}^\infty \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k,
+			\end{equation}
+		
+		mit dem Entwicklungspunkt $x_0$.
+	
+	
+		\item \textbf{Taylor-Polynom} ($n$-ter Ordnung)\\
+		Das \textit{Taylor-Polynom} $n$-ter ist das Polynom, das aus der Taylor-Reihe entsteht, wenn diese beim $n$-ten Term abgebrochen wird
+			\begin{equation}
+				T_{f,x_0,n}(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x-x_0)^k.
+			\end{equation}
+	\end{itemize}
 
-\vspace{0.5cm}
+
+
+
+
+
+
+
+
+\newpage
+
 
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
 	ges: Taylor-Entwicklung von $f(x) = e^x \sin(x)$ bis zur 4. Ordnung
 		\begin{align*}
-			T_{f,x_0,0}(x) &= \sum_{k=0}^3 \frac{f^{(k)}(0)}{k!}(x-0)^k = \\
-			&= f(0) + f'(0) \cdot x + \frac{f''(0)}{2} \cdot x^2 + \frac{f'''(0)}{6} \cdot x^3
-			\intertext{Berechne die in dem Polynom auftauchenden Ableitungen separat:}
+			T_{f,x_0,0}(x) &= \sum_{k=0}^3 \frac{f^{(k)}(0)}{k!}(x-0)^k = f(0) + f'(0) \cdot x + \frac{f''(0)}{2} \cdot x^2 + \frac{f'''(0)}{6} \cdot x^3
+		\end{align*}
+			
+	Berechne die in dem Polynom auftauchenden Ableitungen separat:
+		\begin{align*}
 			f(x) &= e^x \cdot \sin(x) \\
 			f'(x) &= e^x \cdot \sin(x) + e^x \cdot \cos(x) = \\
 			&= e^x( \sin(x) + \cos(x) ) \\
@@ -1833,26 +1952,28 @@ Oft ist es in guter Näherung ausreichend, die Taylor-Reihe nach einem bestimmte
 			&= 2 e^x \cdot \cos(x) \\
 			f'''(x) &= 2 \lr{ e^x \cdot \cos(x) - e^x \cdot \sin(x) } = \\
 			&= 2 e^x \lr{ \cos(x) - \sin(x) }
-			\intertext{Werte nun diese Ableitungen am Entwicklungspunkt $x=x_0=0$ aus:}
+		\end{align*}
+	
+	Werte nun diese Ableitungen am Entwicklungspunkt $x=x_0=0$ aus:
+		\begin{align*}
 			\bullet \ f(0) &= e^0 \cdot \sin(0) = 0 \\
 			\bullet \ f'(0) &= e^0 \lr{ \sin(0) + \cos(0) } = 1 \cdot ( 0 + 1) = 1 \\
 			\bullet \ f''(0) &= 2e^0 \cdot \cos(0) = 2 \\
 			\bullet \ f'''(0) &= 2e^0 \lr{ \cos(0) - \sin(0) } = 2
-			\intertext{Einsetzen in das Taylor-Polynom ergibt:}
-			T_{f,0,3}(x) &= 0 + 1 \cdot x + \frac{2}{2} \cdot x^2 + \frac{2}{6} \cdot x^3 = \\
-			&= x + x^2 + \frac{1}{3} x^3
+		\end{align*}
+		
+	
+	Einsetzen in das Taylor-Polynom ergibt:
+		\begin{align*}
+			T_{f,0,3}(x) &= 0 + 1 \cdot x + \frac{2}{2} \cdot x^2 + \frac{2}{6} \cdot x^3 = x + x^2 + \frac{1}{3} x^3
 		\end{align*}
 
 
-\newpage
-
-
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.6\textwidth]{Grafiken/taylor.pdf}
-	\caption{Darstellung der Funktion $f(x) = e^x \sin(x)$ und das dazugehörige Taylorpolynom bis inklusive der 3. Ordnung $T_{f,0,3}(x)$, entwickelt um $x_0 = 0$}
-\end{figure}
-
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.6\textwidth]{Grafiken/taylor.pdf}
+		\caption{Darstellung der Funktion $f(x) = e^x \sin(x)$ und das dazugehörige Taylorpolynom bis inklusive der 3. Ordnung $T_{f,0,3}(x)$, entwickelt um $x_0 = 0$}
+	\end{figure}
 \hrule
 }
 
@@ -2241,6 +2362,8 @@ Oft ist es in guter Näherung ausreichend, die Taylor-Reihe nach einem bestimmte
 	\hline
 		Tautologie & Aussage, die aus mehreren Bestandteilen zusammengesetzt ist und immer wahr ist, unabhängig von dem Wahrheitswert ihrer Bestandteile. \\
 		& Bsp: $\neg(\neg A) \Leftrightarrow A$ \\
+	\hline
+		Taylor-Reihe &  \\
 	\hline
 		Teilfolge & Folge der Form $v_n = u_{\varphi(n)}$ wobei $\varphi(n)$ eine steigende Funktion ist \\
 	\hline

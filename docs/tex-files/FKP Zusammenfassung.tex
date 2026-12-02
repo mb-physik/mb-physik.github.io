@@ -46,7 +46,7 @@
 	\small{\today}
 \end{center}
 
-{\scriptsize\tableofcontents}
+{\footnotesize\tableofcontents}
 
 
 \newpage
@@ -1233,7 +1233,10 @@ Die \textit{inelastische Streuung} einer Welle (z.B. Röntgenstrahlung, Elektron
 		
 		
 		\item \textbf{Zustandsdichte}\\
-		Aus den periodischen Born-von-Karmán-Bedingungen folgt eine Diskretisierung der erlaubten Schwingungszustände und somit diskrete Frequenzen $\omega_i$ bzw. Wellenvektoren $\vec{q}_i$ bzw. Energien $E_i$. Die Anzahl der erlaubten Zustände im $\omega$-Raum $Z(\omega)$ bzw. $\vec{q}$-Raum $Z(\vec{q})$ bzw. $E$-Raum $Z(E)$ wird durch die Zustandsdichte beschrieben.
+		Aus den periodischen Born-von-Karmán-Bedingungen folgt eine Diskretisierung der erlaubten Schwingungszustände und somit diskrete Frequenzen $\omega_i$ bzw. Wellenvektoren $\vec{q}_i$ bzw. Energien $E_i$. Die Anzahl der erlaubten Zustände im $\omega$-Raum $Z(\omega)$ bzw. $\vec{q}$-Raum $Z(\vec{q})$ bzw. $E$-Raum $Z(E)$ wird durch die Zustandsdichte beschrieben. Dabei kommt es in der Regel zu Entartungen der Schwingungszustände, da diese durch verschiedene Polarisationen $s$ (longitudinal/transversal) realisiert werden können:
+			\begin{equation}
+				Z(\vec{q}) = \sum_{s\in\{\text{LA}, \text{LO}, \text{TA}, \text{TO} \}} \frac{V}{(2\pi)^3}
+			\end{equation}
 	\end{itemize}
 
 
@@ -1245,10 +1248,10 @@ Die \textit{inelastische Streuung} einer Welle (z.B. Röntgenstrahlung, Elektron
 		\item \textbf{Auslenkung}\\
 		Die Auslenkung des $\alpha$-te Atom in der $n$-ten Einheitszelle ist:
 			\begin{equation}
-				\vec{u}_{\vec{n}\alpha}(t) = \frac{1}{\sqrt{m_\alpha}} \cdot \vec{A}_\alpha(\vec{q}) \cdot e^{i(\vec{q}\vec{x}_n - \omega t)},
+				\vec{u}_{\vec{n}\alpha}(t) = \frac{1}{\sqrt{m_\alpha}} \cdot \vec{A}_\alpha(\vec{q}) \cdot e^{i(\vec{q}\vec{x}_n - \omega(\vec{q}) t)},
 			\end{equation}
 		
-		mit der Amplitude der Verschiebung $\vec{A}_\alpha(\vec{q})$.
+		mit der Amplitude der Verschiebung $\vec{A}_\alpha(\vec{q})$ und der Dispersionsrelation $\omega(\vec{q})$.
 
 		
 		\item \textbf{dynamische Matrix}\\
@@ -1600,9 +1603,9 @@ Das \textit{Phonon} ist ein bosonisches Quasiteilchen und entspringt der Quantis
 		
 		
 		\item \textbf{mittlere Besetzungszahl (Bose-Einstein-Verteilung)}\\
-		Die Bose-Einstein-Verteilung beschreibt die mittlere Besetzungszahl eines bosonischen Systems, worunter die Phononen fallen:
+		Die mittlere Besetzungszahl eines bosonischen Systems (z.B. Phononen) im Wärmebad der Temperatur $T$, wird durch die \textit{Bose-Einstein-Verteilung} beschrieben
 			\begin{equation}
-				f_\text{BE}(E) := \braket{n} = \frac{1}{e^{\frac{E}{k_\text{B}T}} - 1}
+				\braket{n} \equiv f_\text{BE}(E) = \frac{1}{e^{\frac{E}{k_\text{B}T}} - 1}.
 			\end{equation}
 		
 		
@@ -1647,12 +1650,13 @@ Das \textit{Phonon} ist ein bosonisches Quasiteilchen und entspringt der Quantis
 		\item \textbf{endlicher $3$d Kristall aus $N$ Atomen mit BvK-RB}
 		
 		
-		\item \textbf{lineare Dispersionsrelation}
+		\item \textbf{Phononen}
+		
+		
+		\item \textbf{lineare Dispersionsrelation (keine optischen Zweige)}
 			\begin{equation}
 				\omega = v_s \cdot q,
 			\end{equation}
-		
-		mit der mittleren Schallgeschwindigkeit $v_s$.
 		
 
 		\item \textbf{Debye-Frequenz}\\
@@ -1663,7 +1667,7 @@ Das \textit{Phonon} ist ein bosonisches Quasiteilchen und entspringt der Quantis
 \fbox{Resultate}
 	\begin{itemize}
 		\item \textbf{Wärmekapazität}\\
-		Wichtigstes Ergebnis des Modells ist die korrekte Beschreibung der Wärmekapazität sowohl für niedrige Temperaturen ($T^3$-Verhalten) als auch für hohe Temperaturen (Dulong-Petit-Gesetz):
+		Das Modell liefert die korrekte Beschreibung der Wärmekapazität sowohl für niedrige Temperaturen ($T^3$-Verhalten) als auch für hohe Temperaturen (Dulong-Petit-Gesetz)
 			\begin{equation}
 				C_V =
 				\begin{cases}
@@ -1693,7 +1697,7 @@ Das \textit{Phonon} ist ein bosonisches Quasiteilchen und entspringt der Quantis
 	\begin{figure}[h]
 		\centering
 		\fbox{
-			\includegraphics[width=0.45\textwidth]{Grafiken/debye-modell.png}
+			\includegraphics[width=0.4\textwidth]{Grafiken/debye-modell.png}
 		}
 		\caption{Skizze Wärmekapazität im Debye-Modell}
 	\end{figure}

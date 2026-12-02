@@ -80,6 +80,21 @@ konstanten Wert c und ist insbesondere von der Bewegung der Quelle unabhängig
 	\end{itemize}
 
 
+\subsection{Invarianzbedingung}
+\hrule
+	\fbox{Theorem}\\
+	Seien $\Sigma$ und $\Sigma'$ zwei Inertialsysteme mit den Koordinaten $x = (ct,x,y,z)$ und $x' = (ct',x',y,'z)$.\\
+	Dann gilt, das die folgende Addition bzw. Subtraktion derer Komponenten konstant ist:
+		\begin{equation}
+			(x^0)^2 - (x^1)^2 - (x^2)^2 - (x^3)^2 \stackrel{!}{=} (x'^0)^2 - (x'^1)^2 - (x'^2)^2 - (x'^3)^2
+		\end{equation}
+\hrule
+
+\vspace{0.5cm}
+
+\textcolor{red}{ERGÄNZEN: Motivation aus Michelson-Morley-Experiment (S.12)}
+
+
 \subsection{Minkowski-Diagramm}
 
 
@@ -87,8 +102,219 @@ konstanten Wert c und ist insbesondere von der Bewegung der Quelle unabhängig
 
 
 \section{Lorentz-Transformation}
+\subsection{Lorentz-Transformation}
+\fbox{Annahmen}
+	\begin{itemize}
+		\item \textbf{Boost in $z$-Richtung}
+	\end{itemize}
+
+
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Geschwindigkeitsfaktor}
+			\begin{equation}
+				\beta := \frac{v}{c}
+			\end{equation}
+		
+		
+		\item \textbf{Lorentz-Faktor}
+			\begin{equation}
+				\gamma := \frac{1}{\sqrt{1 - \beta^2}}
+			\end{equation}
+	\end{itemize}
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Transformation}
+			\begin{align}
+				x' &= x \\
+				y' &= y \\
+				z' &= \gamma( z - \beta c t ) = \frac{ z - vt }{\sqrt{1 - \lr{ \frac{v}{c} }^2}} \\
+				t' &= \gamma (t - \frac{\beta}{c} z) = \frac{ t - \lr{ \frac{v}{c^2} } z }{ \sqrt{ 1 - \lr{ \frac{v}{c} }^2 } }
+			\end{align}
+		
+		
+		\item \textbf{Matrixformulierung der Transformation}
+			\begin{equation}
+				\begin{pmatrix}
+					ct'\\x'\\y'\\z'
+				\end{pmatrix}
+				=
+				\begin{pmatrix}
+					\gamma & 0 & 0 & - \beta \gamma \\
+					0 & 1 & 0 & 0 \\
+					0 & 0 & 1 & 0 \\
+					- \beta \gamma & 0 & 0 & \gamma
+				\end{pmatrix}
+				\begin{pmatrix}
+					ct\\x\\y\\z
+				\end{pmatrix}
+			\end{equation}
+	\end{itemize}
+
+
+\newpage
+
+
+{\color{violet}
+\hrule
+	\fbox{Herleitung}\\
+	zz: Lorentz-Boost
+		\begin{align*}
+				\begin{pmatrix}
+				ct' \\ x'
+				\end{pmatrix}
+				=
+				\gamma
+				\begin{pmatrix}
+					1 & -\beta \\
+					-\beta & 1
+				\end{pmatrix}
+				\begin{pmatrix}
+				ct \\ x
+				\end{pmatrix}
+			\end{align*}
+		
+	Herleitungsskizze:\\
+	1) $x' = \underline{L} x$ aufstellen \\
+	2) Invarianzbedingung formulieren\\
+	3) Koeffizientenvergleich \\
+	4) Lösung durch Hyperbelfunktionen $(\star)$ \\
+	5) Kosmetik (Definition von $\beta, \gamma$) $(\star)$\\
+	\\
+	Das System $\Sigma'$ (mit den Koordinaten $t',x',y',z'$) bewege sich mit der Geschwindigkeit $v$ in $x$-Richtung relativ zum System $\Sigma$ ($t,x,y,z$).\\
+	Nehme an, dass $y',z'$ vom Boost unverändert sind und $t',x'$ daher auch nicht von $y',z'$ abhängen.\\
+	Damit es sich bei $\Sigma$ und $\Sigma'$ um Inertialsysteme handelt, muss deren Zusammenhang linear sein.
+		\begin{align*}
+			\begin{pmatrix}
+				ct'\\ x'
+			\end{pmatrix}
+			&=
+			\gamma
+			\begin{pmatrix}
+				L_{00} & L_{01} \\
+				L_{10} & L_{11}
+			\end{pmatrix}
+			\begin{pmatrix}
+				ct\\ x
+			\end{pmatrix}
+		\end{align*}
+	
+	Benutze nun die Invarianz des Vierervektors
+		\begin{align*}
+			-(ct')^2 + (x')^2 &= -( L_{00} ct + L_{01} x )^2 + (L_{10} ct + L_{11} x)^2 = \\
+			&= -(L_{00}^2 (ct)^2 + L_{01}^2 x^2 + 2L_{00} L_{01} ct x)	+ (L_{10}^2 (ct)^2 + L_{11}^2 x^2 + 2L_{10}L_{11} ct x) = \\
+			&= -(ct)^2 + x^2
+		\intertext{Führe einen Koeffizientenvergleich bzgl. \fbox{$(ct)^2$}, \fbox{$x^2$} und \fbox{$2ct x$}}
+			-1 &= -L_{00}^2 + L_{10}^2 \\
+			1 &= \phantom{-}L_{01}^2 + L_{11}^2 \\
+			0 &= -L_{00}L_{01} + L_{10}L_{11}
+		\end{align*}
+
+	Dieses Gleichungssystem wird gelöst durch $L_{00} = L_{11} = \cosh\chi$ und $L_{10} = L_{01} = \sinh\chi$. \textcolor{gruen}{Kann man sich merken, weil die Matrix der Lorentz-Transformation die Form einer Drehmatrix hat, nur mit sinh und cosh statt sin und cos.}
+		\begin{align*}
+			\begin{pmatrix}
+				ct'\\ x'
+			\end{pmatrix}
+			&=
+			\begin{pmatrix}
+				\cosh\chi & -\sinh\chi \\
+				-\sinh\chi & \cosh\chi
+			\end{pmatrix}
+			\begin{pmatrix}
+				ct\\ x
+			\end{pmatrix}
+		\end{align*}
+	
+	Betrachte nun den Ursprung des Systems $\Sigma'$, d.h. $x'=0$. Dieser Punkt wird im System $\Sigma$ durch $x=vt$ beschrieben. Löse dieses Gleichungssystem:
+		\begin{align*}
+			x' &= 0 \tag{1}\\
+			x &= v\cdot t \stackrel{\comment{1}}{=} \frac{v}{c}\cdot (ct) \tag{2}\\
+		\intertext{Setze für $x'$ die Matrixmultiplikation ein und verwende dann Gl. (2), um $x$ durch $v$ auszudrücken.}
+			\Rightarrow 0 &= x' = (-\sinh\chi \cdot ct + \cosh\chi \cdot x) = ct \underbrace{ \big( \cosh\chi \cdot \underbrace{\frac{x}{ct}}_{\stackrel{(2)}{=} \frac{v}{c}} - \sinh\chi \big) }_{\stackrel{!}{=}0}
+		\intertext{Die Forderung, dass hintere Faktor null sein muss kommt daher, dass im allgemeinen $t\neq 0$ gilt.}
+			\Rightarrow 0 &= \cosh\chi \cdot \frac{v}{c} - \sinh\chi \\
+			\Leftrightarrow \frac{\sinh\chi}{\cosh\chi} = \tanh\chi &= \frac{v}{c}
+		\end{align*}
+	
+	Nutze schließlich trigonometrische Funktionen, um $\sinh$ und $\cosh$ auszudrücken.
+		\begin{align*}
+			\cosh\chi &= \frac{1}{\sqrt{1 - \tanh^2\chi}} = \frac{1}{\sqrt{1 - \lr{ \frac{v}{c} }^2 }} \equiv \gamma \\
+			\sinh\chi &= \tanh\chi \cdot \cosh\chi = \frac{v}{c} \cdot \frac{1}{\sqrt{1 - \lr{ \frac{v}{c} }^2 }} \equiv \beta\gamma
+		\end{align*}
+	
+	Somit gilt für den Lorentz-Boost:
+		\begin{align*}
+			\begin{pmatrix}
+			ct' \\ x'
+			\end{pmatrix}
+			=
+			\gamma
+			\begin{pmatrix}
+				1 & -\beta \\
+				-\beta & 1
+			\end{pmatrix}
+			\begin{pmatrix}
+			ct \\ x
+			\end{pmatrix} \qquad \blacksquare
+		\end{align*}
+\hrule
+}
+
+
+\newpage
+
+
 \subsection{Zeitdilatation}
+Unter \textit{Zeitdilatation} versteht man das Phänomen, dass bewegte Uhren langsamer gehen als unbewegte.\\
+\\
+\fbox{Annahmen}
+	\begin{itemize}
+		\item \textbf{$\Sigma$ stationär, $\Sigma'$ bewegt}
+		
+		
+		\item \textbf{Emission am selben Ort im zeitlichen Abstand}
+			\begin{equation}
+				\Delta t = t_2 - t_1
+			\end{equation}
+	\end{itemize}
+
+
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Eigenzeit}\\
+		Zeit, die durch eine im Inertialsystem mitgeführten Uhr gemessen wird
+	\end{itemize}
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Zeitdilatationsformel}\\
+		Im bewegten Inertialsystem erscheint der zeitliche Abstand der Lichtblitze als:
+			\begin{equation}
+				\Delta t' \equiv t_2' - t_1' = \frac{\Delta t}{\sqrt{ 1 - \lr{ \frac{v}{c} }^2 }} > \Delta t
+			\end{equation}
+
+	\end{itemize}
+
 \subsection{Längenkontraktion}
+Unter der \textit{Längenkontraktion} versteht man das Phänomen, dass Längen aus bewegten Inertialsystemen verkürzt erscheinen\\
+\\
+\fbox{Annahmen}
+	\begin{itemize}
+		\item \textbf{Lorentz-Boost in $z$-Richtung}
+	\end{itemize}
+
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Längenkontraktion}\\
+		Die Länge aus Sicht des bewegten Inertialsystems $\Sigma'$ ist:
+			\begin{equation}
+				l' = l \sqrt{ 1 - \lr{ \frac{v}{c} }^2 },
+			\end{equation}
+		
+		mit der Länge $l = z_2 - z_1$ im Inertialsystem $\Sigma$.
+	\end{itemize}
 
 
 \newpage
@@ -106,7 +332,26 @@ konstanten Wert c und ist insbesondere von der Bewegung der Quelle unabhängig
 \begin{xltabular}{\linewidth}{p{6cm}|X}
 	\hline\hline
 		Begriff & Erklärung \\
+	\hline
+		Eigenzeit & Zeit, die durch eine im Inertialsystem mitgeführten Uhr gemessen wird \\
+	\hline
+		Einstein'sche Summenkonvention & Über gleiche nebeneinander stehende Größen, wovon einer ein oberer und der andere ein unterer Index ist, wird summiert, z.B.
+			$$L_{\mu\lambda} x^\lambda \equiv \sum_{\lambda=0}^3 L_{\mu\lambda} x^\lambda$$ \\
+	\hline
+		kovariant & forminvariant unter Lorentz-Transformation \\
+	\hline
+		Längenkontraktion &  \\
+	\hline
+		Längenquadrat & Invariante eines \textit{Vierer-Vektors} $a$ unter Lorentz-Transformation 
+			$$(a^0)^2 - \sum_{\mu=1}^3 a^\mu$$ \\
+	\hline
+		Vierervektor & Vektor $a$, der sich gemäß Lorentz-Transformation transformiert
+			$$a^\mu =
+			\begin{pmatrix}
+				a^0\\a^1\\a^2\\a^3
+			\end{pmatrix}$$ \\
+	\hline
+		Zeitdilatation & Phänomen, dass bewegte Uhren langsamer gehen als unbewegte \\
 	\hline\hline
 \end{xltabular}
-
 \end{document}
