@@ -45,7 +45,7 @@
 \begin{document}
 
 \begin{center}
-	\Large{\textbf{Analysis II: Mehrdimensionale Analysis}}\\
+	\Large{\textbf{Mehrdimensionale Analysis}}\\
 	\small{613348}\\
 	\small{\today}
 \end{center}
@@ -56,185 +56,358 @@
 \newpage
 
 
-\section{Differenzierbarkeit}
-\subsection{Partielle Differenzierbarkeit}
-Die partiellen Ableitungen von $f$ am Punkt $\vec{a}$ sind die Richtungsableitungen entlang der Richtungsvektoren $\vec{e}_i$.
-	\begin{equation}
-		D_{\vec{e}_i}f(\vec{a}) \equiv \frac{\partial f}{\partial \vec{e}_i}(\vec{a}) \equiv \lim\limits_{h\to 0} \frac{f(\vec{a} + h \vec{e}_i) - f(\vec{a})}{h}
-	\end{equation}
-
-{\color{gruen} Merke: Die Richtungsableitung entlang $\vec{v}$ kann man sich aus der 1d Ableitung, die mit $h\to 0$ formuliert ist, ableiten
-	\begin{align*}
-		f'(a) &= \lim\limits_{h\to 0} \frac{f(a+h) - f(a)}{h} \\
-		\Rightarrow D_{\vec{v}}f(\vec{a}) &= \lim\limits_{h\to 0} \frac{f(\vec{a} + h\vec{v}) - f(\vec{a})}{h}
-	\end{align*}
-}
-
-
-\subsection{Totale Differenzierbarkeit}
-Eine Funktion $\vec{f}$ ist total differenzierbar, wenn sie in alle Richtungen differenzierbar ist. Dann wird der Ableitung am Punkt $\vec{a}$ die \textbf{Jacobi-Matrix} $J_f(a)$
-	\begin{equation}
-		\diff\vec{f}(\vec{a}) \equiv J_{\vec{f}}(\vec{a}) =
-		\begin{pmatrix}
-			\frac{\partial f_1}{\partial x_1}(a) & \dots & \frac{\partial f_1}{\partial x_n}(a) \\
-			\vdots & \ddots & \vdots \\
-			\frac{\partial f_m}{\partial x_1}(a) & \dots & \frac{\partial f_m}{\partial x_n}(a)
-		\end{pmatrix}
-	\end{equation}
-zugeordnet.\\
-\\
-Die Änderung der Funktion $\vec{f}$, wenn man in die Richtung $\vec{v}$ schreitet ergibt sich dann aus
-	\begin{equation}
-		J_{\vec{f}}(\vec{a})\vec{v} =
-		\begin{pmatrix}
-			\frac{\partial f_1}{\partial x_1}(\vec{a}) & \dots & \frac{\partial f_1}{\partial x_n}(\vec{a}) \\
-			\vdots & \ddots & \vdots \\
-			\frac{\partial f_m}{\partial x_1}(\vec{a}) & \dots & \frac{\partial f_m}{\partial x_n}(\vec{a})
-		\end{pmatrix}
-		\cdot
-		\begin{pmatrix}
-			v_1\\
-			\vdots\\
-			v_n
-		\end{pmatrix}
-	\end{equation}
-
-Im Falle einer skalaren Funktion $f:\mathbb{R}^3\to\mathbb{R}$ und einem infinitesimal kleinen Schritt $\diff \vec{x}$ ergibt sich das sogenannte \textbf{totale Differential}
-	\begin{equation}
-		\diff f := J_f(\vec{a})\cdot\diff\vec{x} = \frac{\partial f}{\partial x_1} \diff x_1 + \frac{\partial f}{\partial x_2} \diff x_2 + \frac{\partial f}{\partial x_3} \diff x_3 = \sum_{i=1}^3 \frac{\partial f}{\partial x_i} \diff x_i
-	\end{equation}
-
-Im Falle einer vektoriellen Funktion $f:\mathbb{R}^3\to\mathbb{R}^3$ und einem infinitesimal kleinen Schritt $\diff \vec{x}$ ergibt sich das \textbf{totale Differential}
-	\begin{equation}
-		\diff\vec{f} := J_{\vec{f}}(\vec{a})\cdot\diff\vec{x} =
-		\begin{pmatrix}
-			\frac{\partial f_1}{\partial x_1}(\vec{a}) & \frac{\partial f_1}{\partial x_2}(\vec{a}) & \frac{\partial f_1}{\partial x_3}(\vec{a}) \\
-			\frac{\partial f_2}{\partial x_1}(\vec{a}) & \frac{\partial f_2}{\partial x_2}(\vec{a}) & \frac{\partial f_2}{\partial x_3}(\vec{a}) \\
-			\frac{\partial f_3}{\partial x_1}(\vec{a}) & \frac{\partial f_3}{\partial x_2}(\vec{a}) & \frac{\partial f_3}{\partial x_3}(\vec{a})
-		\end{pmatrix}
-		\cdot
-		\begin{pmatrix}
-			\diff x_1 \\ \diff x_2 \\ \diff x_3
-		\end{pmatrix}
-		=
-		\begin{pmatrix}
-			\sum_{i=1}^3 \frac{\partial f_1}{\partial x_i} \diff x_i\\
-			\sum_{i=1}^3 \frac{\partial f_2}{\partial x_i} \diff x_i\\
-			\sum_{i=1}^3 \frac{\partial f_3}{\partial x_i} \diff x_i
-		\end{pmatrix}
-	\end{equation}
-
-
-
-%Eine Funktion $f:\mathbb{R}^n\to\mathbb{R}^m$ ist in $a\in\Omega\subset \mathbb{R}^n$ differenzierbar, wenn sie durch $f(x) \approx f(a) + L(x+a)$ approximiert werden kann, d.h. für den Restterm $R(x-a) = f(x) - f(a) - L(x-a)$ gilt
-%	\begin{equation}
-%		\lim\limits_{x\to a} \frac{||R(x-a)||}{||x-a||} \stackrel{!}{=} 0
-%	\end{equation}
-%
-%Die \textbf{Ableitung von $f$ am Punkt $a$} ist die \underline{Abbildung} $L \equiv \diff f(a) \equiv f'(a)$.\\
+\section*{Abstrakt}
+Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konvergenzverhalten von mehrdimensionalen Folgen, Reihen und reellen Funktionen sowie der Integral- und Differentialrechnung beschäftigt. Neben skalaren Funktionen mit mehreren Variablen werden im Teilbereich der Vektoranalysis ebenso 
 
 
 \newpage
 
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	geg: $f:\mathbb{R}^2\to \mathbb{R}^3,\ (x,y)\mapsto (x^2+y^2, x, y)^T$\\
-	\\
-	Die Ableitungen für die Jacobi-Matrix (die Ableitung von $f$) sind
-		$$\frac{\partial f_1}{\partial x} = 2x,\
-			\frac{\partial f_2}{\partial x} = 1,\
-			\frac{\partial f_3}{\partial x} = 0,\
-			\frac{\partial f_1}{\partial y} = 2y,\
-			\frac{\partial f_2}{\partial y} = 0,\
-			\frac{\partial f_3}{\partial y} = 1$$
+
+\section{Mathematische Grundlagen}
+\subsection{Vektorraum}
+\subsection{Norm}
+\subsection{Matrix}
+
+
+\newpage
+
+
+\section{Konvergenz und Divergenz}
+\subsection{Definitionen}
+\fbox{Definitionen}
+\begin{itemize}
+	\item \textbf{Konvergenz}\\
+	Eine Funktion $f: X \rightarrow Y,\ \vec{x} \mapsto \vec{f}(\vec{x})$ konvergiert gegen den Grenzwert $\vec{l} \in Y$, falls:
+
+
+	\item \textbf{Divergenz}\\
+	Eine Funktion $f: X \rightarrow Y,\ \vec{x} \mapsto \vec{f}(\vec{x})$ divergiert, falls:
+\end{itemize}
+
+
+\newpage
+
+
+\subsection{Folgen}
+\subsection{Reihen}
+\subsection{Reelle Funktionen}
+
+
+\newpage
+
+
+\section{Differentiation}
+\subsection{Definition}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Richtungsableitung}\\
+		Die \textit{Richtungsableitung} einer mehrdimensionalen Abbildung $\vec{f}:\mathbb{R}^n \to \mathbb{R}^m, \vec{x} \mapsto \vec{f}(\vec{x  })$ am Punkt $\vec{x}_0$
+			\begin{equation}
+				D_{\vec{v}}f_i(\vec{x}_0) := \lim\limits_{h\to 0} \frac{f_i(\vec{x} + h \vec{v}) - f_i(\vec{x}_0)}{h},
+			\end{equation}
+		
+		mit der $i$-ten Komponente der Abbildung $f_i$.
 	
-	Somit ist die Jacobi-Matrix
-		$$J_f(a) =
-		\begin{pmatrix}
-			\frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y} \\[0.5em]
-			\frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y} \\[0.5em]
-			\frac{\partial f_3}{\partial x} & \frac{\partial f_3}{\partial y}
-		\end{pmatrix}
-		=
-		\begin{pmatrix}
-			2x & 2y \\
-			1 & 0 \\
-			0 & 1
-		\end{pmatrix}
-		$$
-\hrule
-}
+		
+		\item \textbf{partielle Ableitung}\\
+		Die \textit{partielle Ableitung} ist ein Spezialfall der Richtungsableitung. Sie bezieht sich ausschließlich auf die Richtungen der Koordinatenachsen $\vec{e}_i$, deren Länge 1 ist:
+			\begin{equation}
+				\frac{\partial f}{\partial x_i}(\vec{x}) := D_{\vec{e}_i} f(\vec{x})
+			\end{equation}
+		
+
+		\item \textbf{totale Differentierbarkeit \& totales Differential}\\
+		Eine Funktion $\vec{f} : \mathbb{R}^n \to \mathbb{R}^m$ ist am Punkt $\vec{x}_0$ \textit{total differenzierbar}, wenn sie dort linearisiert werden kann
+			\begin{equation}
+				\vec{f}(\vec{x}) \approx \vec{f}(\vec{x}_0) + \diff \vec{f}(\vec{x}_0) (\vec{x} - \vec{x}_0),
+			\end{equation}
+		
+		mit dem \textit{totalen Differential} $\diff \vec{f}(\vec{x}_0)$, das im Allgemeinen eine Abbildung ist.
+	\end{itemize}
 
 
-\subsection{Rechenregeln}
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Jacobi-Matrix}\\
+		Das totale Differential lässt sich gemäß darstellender Matrix als sogenannte \textit{Jacobi-Matrix} dargestellen:
+			\begin{equation}
+				\diff \vec{f}(\vec{x}_0) \equiv \underline{J}_{\vec{f}}(\vec{x}_0) =
+				\begin{pmatrix}
+					\frac{\partial f_1}{\partial x_1}(\vec{x}_0) & \dots & \frac{\partial f_1}{\partial x_n}(\vec{x}_0) \\
+					\vdots & \ddots & \vdots \\
+					\frac{\partial f_m}{\partial x_1}(\vec{x}_0) & \dots & \frac{\partial f_m}{\partial x_n}(\vec{x}_0)
+				\end{pmatrix}
+			\end{equation}
+	\end{itemize}	
+			
+
+\fbox{Rechenregeln}
 	\begin{itemize}
 		\item \textbf{Kettenregel}
 			\begin{equation}
-				\diff(f\circ g)(x) = \diff f(g(x)) \circ \diff g(x)
+				\diff(\vec{f} \circ \vec{g})(\vec{x}) = \diff f(\vec{g}(\vec{x})) \circ \diff g(\vec{x})
 			\end{equation}
 
 		\item \textbf{Produktregel}
 			\begin{equation}
-				\diff(f\cdot g)(x) = \diff f(x)\cdot g(x) + f(x)\cdot \diff g(x)
+				\diff(\vec{f} \cdot \vec{g})(\vec{x}) = \diff f(\vec{x}) \cdot \vec{g}(\vec{x}) + \vec{f}(\vec{x}) \cdot \diff g(\vec{x})
 			\end{equation}
 		
 		\item \textbf{Quotientenregel}
 			\begin{equation}
-				\diff\lr{ \frac{f}{g} }(x) = \frac{f'(x)\cdot g(x) - f(x)\cdot g'(x)}{g(x)^2}
+				\diff\lr{ \frac{f}{g} }(\vec{x}) = \frac{ g(\vec{x}) \cdot \diff f(\vec{x}) - f(\vec{x})\cdot \diff g(\vec{x})}{g(\vec{x})^2}
 			\end{equation}
 	\end{itemize}
 
-\vspace{0.5cm}
+
+\newpage
+
 
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $g:[0,T]\to \mathbb{R}^3$, $f:\mathbb{R}^3\to \mathbb{R}$, $g(t) = (\cos t, \sin t, t)^T$, $f(x,y,z) = x + yz$\\
+	geg: $f:\mathbb{R}^2\to \mathbb{R}^3,\ (x,y)\mapsto (x^2+y^2, x, y)$\\
+	ges: $\underline{J}_{\vec{f}}(\vec{x})$; Linearisierung\\
 	\\
-	Berechne die Ableitungen, d.h. die Jacobi-Matrizen für $f,g$.
+	Die Jacobi-Matrix ist - gemäß der Dimensionen der Vektorräume $\mathbb{R}^2, \mathbb{R}^3$ - eine $(3\times 2)$-Matrix:
 		\begin{align*}
-			\diff f(x,y,z) &=
+			\underline{J}_{\vec{f}}(\vec{x}) =
 			\begin{pmatrix}
-				\frac{\partial f}{\partial x}(x,y,z) \\
-				\frac{\partial f}{\partial y}(x,y,z) \\
-				\frac{\partial f}{\partial z}(x,y,z)
+				\frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y} \\[0.5em]
+				\frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y} \\[0.5em]
+				\frac{\partial f_3}{\partial x} & \frac{\partial f_3}{\partial y}
 			\end{pmatrix}
+		\end{align*}
+		
+	Die Elemente ergeben sich durch partielles Ableiten zu:
+		\begin{align*}
+			\frac{\partial f_1}{\partial x} = 2x,\
+			\frac{\partial f_2}{\partial x} = 1,\
+			\frac{\partial f_3}{\partial x} = 0,\
+			\frac{\partial f_1}{\partial y} = 2y,\
+			\frac{\partial f_2}{\partial y} = 0,\
+			\frac{\partial f_3}{\partial y} = 1
+		\end{align*}
+		
+	Somit lautet die allgemeine Jacobi-Matrix:
+		\begin{align*}
+			\underline{J}_{\vec{f}}(\vec{x})
 			=
 			\begin{pmatrix}
-				1 \\
-				z \\
-				y
-			\end{pmatrix} \\
-			\diff g(t) &=
-			\begin{pmatrix}
-				\frac{\partial g_1}{\partial t}(t) \\
-				\frac{\partial g_2}{\partial t}(t) \\
-				\frac{\partial g_3}{\partial t}(t)
+				2x & 2y \\
+				1 & 0 \\
+				0 & 1
 			\end{pmatrix}
-			=
+		\end{align*}
+
+	Somit ergibt sich für die Linearisierung um den Punkt $\vec{x}_0 = (x_0, y_0)^T$:
+		\begin{align*}
+			\vec{f}(x,y) &\approx \vec{f}(\vec{x}_0) + \underline{J}_{\vec{f}}(\vec{x}_0) \cdot (\vec{x} - \vec{x}_0) \\
+			&=
 			\begin{pmatrix}
-				-\sin t\\
-				\cos t\\
-				1
-			\end{pmatrix} \\
-			\Rightarrow \diff(f\circ g)(t) &= \diff f(g(t)) \circ g(t) =
+				x_0^2 + y_0^2 \\ x_0 \\ y_0
+			\end{pmatrix}
+			+
 			\begin{pmatrix}
-				1\\
-				t\\
-				\sin t
+				2x_0 & 2y_0 \\
+				1 & 0 \\
+				0 & 1
 			\end{pmatrix}
 			\cdot
 			\begin{pmatrix}
-				-\sin t\\
-				\cos t\\
-				1
+				x - x_0 \\
+				y - y_0
+			\end{pmatrix} \\
+			&=
+			\begin{pmatrix}
+				x_0^2 + y_0^2 \\ x_0 \\ y_0
 			\end{pmatrix}
-			=
-			\cancel{-\sin t} + t\cos t + \cancel{\sin t} = t\cos t
+			+
+			\begin{pmatrix}
+				2x_0(x-x_0) + 2y_0(y-y_0) \\
+				x-x_0 \\
+				y-y_0
+			\end{pmatrix} \\
+			&=
+			\begin{pmatrix}
+				2x_0x + 2y_0y - x_0^2 - y_0^2 \\
+				x \\
+				y
+			\end{pmatrix}
 		\end{align*}
 \hrule
 }
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: 
+		\begin{alignat*}{2}
+			\vec{g}:[0,T] &\to \mathbb{R}^3, \qquad t &&\mapsto (\cos t, \sin t, t) \\
+			f:\mathbb{R}^3 &\to \mathbb{R}, \qquad (x,y,z) &&\mapsto x + yz
+		\end{alignat*}
+	
+	ges: $\diff(f \circ \vec{g})(t)$; Linearisierung $f\circ\vec{g}$\\
+	\\
+	Gemäß Kettenregel ergibt sich das totale Differential über
+		\begin{align*}
+			\diff(f \circ \vec{g})(t) &= \diff f(\vec{g}(t)) \circ \diff \vec{g}(t) \\
+			&\equiv \underline{J}_f(\vec{g}(t)) \cdot \underline{J}_{\vec{g}}(t),
+		\end{align*}
+	wobei die totalen Differentiale im zweiten Schritt durch ihre Jacobi-Matrizen dargestellt wurden.\\
+	Letztere ergeben sich als $(1 \times 3)$- bzw. $(3 \times 1)$-Matrix wie folgt:	
+		\begin{align*}
+			\bullet \ \underline{J}_f(\vec{x}) &=
+			\begin{pmatrix}
+				\frac{\partial f}{\partial x} &
+				\frac{\partial f}{\partial y} &
+				\frac{\partial f}{\partial z}
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				1 & z & y
+			\end{pmatrix} \\
+			\bullet \ \underline{J}_{\vec{g}}(t) &=
+			\begin{pmatrix}
+				\frac{\diff g_1}{\diff t} \\
+				\frac{\diff g_2}{\diff t} \\
+				\frac{\diff g_3}{\diff t}
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				-\sin t \\
+				\cos t \\
+				1
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen liefert (unter Identifikation der $(1 \times 1)$-Matrix mit einem Skalar):
+		\begin{align*}
+			\diff(f \circ \vec{g})(t)
+			&=
+			\left.
+			\begin{pmatrix}
+				1 & z & y
+			\end{pmatrix}
+			\right|_{\vec{g}(t)}
+			\cdot
+			\begin{pmatrix}
+				-\sin t \\
+				\cos t \\
+				1
+			\end{pmatrix} \\
+			&=
+			\begin{pmatrix}
+				1 & t & \sin t
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				-\sin t \\
+				\cos t \\
+				1
+			\end{pmatrix} \\
+			&= -\sin t + t\cos t + \sin t \\
+			&= t \cos t
+		\end{align*}
+	
+	Somit ergibt sich für die Linearisierung um den Punkt $t_0$:
+		\begin{align*}
+			(f\circ\vec{g})(t) &\approx (f\circ\vec{g})(t_0) + \underline{J}_{f \circ \vec{g}}(t) \cdot (t-t_0) \\
+			&= \lr{ \cos t_0 + t_0 \sin t_0 } + t_0 \cos t_0 \cdot (t-t_0) \\
+			&= \cos t_0 \lr{ 1 - t_0^2 + t_0 t } + t_0 \sin t_0
+		\end{align*}
+
+
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/differentiation kettenregel.pdf}
+		}
+		\caption{Darstellung der verketteten Funktion $f(g(t))$ sowie dessen Linearisierung um den Entwicklungspunkt $t_0=2$}
+	\end{figure}
+
+
+	\underline{Interpretation}: $t$ kann als Zeitpunkt aufgefasst werden. Dann bildet $\vec{g}$ diesen Zeitpunkt auf einen Ortsvektor ab, der z.B. die Position eines Massenpunkts beschreiben könnte. Schließlich bildet $f$ den Ort des Teilchens zum Zeitpunkt $t$ $\vec{g}(t)$ auf eine skalare Größe, wie z.B. die Energie des Teilchens ab.
+\hrule
+}
+
+
+\newpage
+
+
+{\color{violet}
+\hrule
+	\fbox{Herleitung}\\
+	zz: Jacobi-Matrix $\underline{J}_{\vec{f}}(\vec{x}_0)$ ist darstellende Matrix des totalen Differentials $\diff f(\vec{x}_0)$\\
+	\\
+	\textcolor{red}{ERGÄNZEN}
+
+
+\hrule
+}
+
+
+\newpage
+
+
+\subsection{Funktionsuntersuchung}
+...
+
+{\color{red}
+	\begin{enumerate}
+		\item Der Gradient verschwindet
+			\begin{equation}
+				f'(a) = 0
+			\end{equation}
+		
+		\item Die Hesse-Matrix nur positive (negative) [positive und negative] Eigenwerte hat oder äquivalent
+			\begin{equation}
+				\forall x\in\Omega:\quad
+				\braket{x,Hf(...)x} 
+				\begin{cases}
+				> 0, & \text{Minimum} \\
+				< 0, & \text{Maximum} \\
+				\text{sonst}, & \text{Sattelpunkt}
+				\end{cases}
+			\end{equation}
+	\end{enumerate}
+}
+
+	
+\newpage
+
+
+\subsection{Gradient, Divergenz und Rotation}
+...\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Gradient}\\
+		...
+	
+	
+		\item \textbf{Divergenz}\\
+		...
+
+		
+		\item \textbf{Rotation}\\
+		...
+	\end{itemize}
+
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{•}
+	
+		\item \textbf{•}
+	\end{itemize}
 
 
 \newpage
@@ -361,28 +534,6 @@ Das Taylor-Polynom einer Funktion $f(x)$ am Entwicklungpunkt $h$ \textcolor{grue
 \newpage
 
 
-\subsection{Lokale Extrema von Funktionen $f:\Omega\subset\mathbb{R}^n\to \mathbb{R}$}
-Ein Punkt $a$ ist ein lokales Minimum (Maximum) [Sattelpunkt], wenn
-	\begin{enumerate}
-		\item Der Gradient verschwindet
-			\begin{equation}
-				f'(a) = 0
-			\end{equation}
-		
-		\item Die Hesse-Matrix nur positive (negative) [positive und negative] Eigenwerte hat oder äquivalent
-			\begin{equation}
-				\forall x\in\Omega:\quad
-				\braket{x,Hf(...)x} 
-				\begin{cases}
-				> 0, & \text{Minimum} \\
-				< 0, & \text{Maximum} \\
-				\text{sonst}, & \text{Sattelpunkt}
-				\end{cases}
-			\end{equation}
-	\end{enumerate}
-
-\vspace{0.5cm}
-
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
@@ -458,7 +609,7 @@ Ein Punkt $a$ ist ein lokales Minimum (Maximum) [Sattelpunkt], wenn
 \newpage
 
 
-\subsection{Lokale Extrema unter Nebenbedingungen}
+\subsection{Lagrange-Multiplikatoren}
 Betrachte eine Funktion $g$, die unter $m$ Nebenbedingungen $f_i$ extremal, d.h. minimal oder maximal, werden soll.\\
 \\
 Die hinreichende Bedingung für Extremalität ist
@@ -478,7 +629,8 @@ Die hinreichende Bedingung für Extremalität ist
 			\end{equation}
 	\end{enumerate}
 
-\textbf{Anleitung}
+
+\fbox{Algorithmus}
 	\begin{enumerate}
 		\item \textbf{Funktionen aufstellen}\\
 		Stelle die zu minimierende (maximierende) Funktion $g$, die Nebenbedingungen $f_i$, sowie die Funktion
@@ -673,8 +825,95 @@ Die hinreichende Bedingung für Extremalität ist
 \newpage
 
 
-\section{Integralrechnung in $\mathbb{R}^n$}
-\subsection{Rechenregeln}
+\section{Integralrechnung im $\mathbb{R}^n$}
+\subsection{Definition}
+...\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{•}
+	
+		\item \textbf{•}
+	\end{itemize}
+
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Rotationsvolumen}\\
+		Das Volumen eines Rotationskörpers, der durch die Rotation der Funktion $r:[a,b]\to \mathbb{R}, x\mapsto r(x)$ um die $x$-Achse erzeugt wird, ist
+			\begin{equation}
+				\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x
+			\end{equation}
+		
+		{\color{red}
+		Die Oberfläche eines Rotationskörpers ergibt sich aus
+			\begin{equation}
+				\text{surf}(K) = 2\pi \int_a^b r(x)\cdot \sqrt{1 + r'(x)^2}\,\diff x
+			\end{equation}
+		}
+	\end{itemize}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	Berechne den Rotationskörper, der durch die Rotation der Fläche $\{(x,y,z)\in \mathbb{R}^3, x\in[0,8], y\in[0,\sqrt[3]{x}], z=0\}$ um die $x$-Achse entsteht.\\
+	\\
+	Für die zu rotierende Funktion gilt $r(x) = y = \sqrt[3]{x}$ und dessen Grenzen $r:[0,8]\to\mathbb{R}$.
+		\begin{align*}
+			\text{vol}(K) &= \pi \int_0^8 (\sqrt[3]{x})^2\,\diff x = \pi \int_0^8 x^{3/2}\,\diff x = \pi \frac{3}{5} \left. x^{\frac{5}{3}} \right|_0^8 = \pi \frac{3}{5} 8^{\frac{5}{3}} = \pi \frac{3}{5} (2^3)^{\frac{5}{3}} = \\
+			&= \pi \frac{3}{5} 2^5 = \frac{96\pi}{5}
+		\end{align*}
+		
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{Grafiken/Ana II Rotationskörper.pdf}	
+	\end{figure}
+\hrule
+}
+
+
+\newpage
+
+
+{\color{violet}
+\hrule
+	\fbox{Herleitung}\\
+	zz: $\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x$
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{Grafiken/Ana II Rotationskörper Herleitung.pdf}
+	\end{figure}
+
+
+	Mittels des Satzes des Pythagoras für den Kreisradius ergibt sich:
+		\begin{align*}
+			r(x)^2 &= y^2 + z^2 \qquad\Leftrightarrow\qquad z_{1,2} = \pm \sqrt{r(x)^2 - y^2}
+		\end{align*}
+	
+	$y$ muss einfach von -$r(x)$ bis $r(x)$ integriert werden. Somit ergibt sich
+		\begin{align*}
+			\tilde{A} &= \int_{\tilde{A}} 1\,\diff y\diff z = \int_{-r(x)}^{r(x)} \lr{ \int_{-\sqrt{r(x)^2-y^2}}^{+\sqrt{r(x)^2-y^2}} 1\,\diff z}\diff y = 2\int_{-r(x)}^{r(x)} \sqrt{r(x)^2 - y^2}\,\diff y \\
+			&= 2\int_{-r(x)}^{r(x)} r \sqrt{1- \lr{ \frac{y}{r} }^2} =
+		\intertext{Löse dieses Integral mittels der trigonometrischen Substitution $\sin(u) = \frac{y}{r}$, um $\cos(u) = \sqrt{1 - \sin^2(u)}$ verwenden zu können.}
+			&= 2r \int_{\arcsin\lr{-\frac{r}{r}}}^{\arcsin\lr{\frac{r}{r}}} \underbrace{\sqrt{1 - \sin^2(u)}}_{=\cos u}\,(\diff u\cdot \cos u\cdot r) = 2r^2 \int_{-\pi/2}^{\pi/2} \cos^2u\,\diff u = \\
+			&= 2r^2 \int_{-\pi/2}^{\pi/2} \frac{1}{2}\lr{ \cos(2u) + 1 }\,\diff u = r^2 \lr{ \cancel{\left.\frac{1}{2}\sin(2u) \right|_{-\pi/2}^{\pi/2}} + \lr{\pi/2 - (-\pi/2} } = \\
+			&= \pi r(x)^2
+		\intertext{Es verbleibt alle Querschnitte von $a$ bis $b$ zu integrieren, was die gesuchte Formel ergibt.}
+			\text{vol}(K) &= \pi \int_a^b r(x)^2\,\diff x \qquad\blacksquare
+		\end{align*}
+
+\hrule
+}
+
+
+\newpage
+
+
+\subsection{Rechentechniken}
 	\begin{itemize}
 		\item \textbf{Vertauschung von Integration und Differentiation}\\
 		Für überall stetige und in $y$ partiell differenzierbare Funktionen $f$ gilt
@@ -701,7 +940,9 @@ Die hinreichende Bedingung für Extremalität ist
 
 	\textcolor{gruen}{Notation: $U$: Vektorraum der substituierten Variablen mit Elementen $u$; $V$: Vektorraum der Koordinaten zu Beginn mit Elementen $x$; $\varphi$: Funktion, die die substituierten Elemente auf die Elemente zu Beginn abbildet.}
 
-\vspace{0.5cm}
+
+\newpage
+
 
 {\color{blue}
 \hrule
@@ -750,34 +991,10 @@ Die hinreichende Bedingung für Extremalität ist
 		\end{align*}
 
 
-\newpage
-
-
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.5\textwidth]{Grafiken/Ana II Transformationssatz.pdf}
 	\end{figure}
-
-\hrule
-}
-
-
-\subsection{Volumen zwischen zwei Funktionen}
-Hängen die Integralgrenzen einer Variablen von einer anderen ab, so wird zunächst über die erste Variable integriert.\\
-Integration über die Menge $B = \{(x,y)\in D\times \mathbb{R}, h_-(x) \leq y \leq h_+(x)\}$ erfolgt über
-	\begin{equation}
-		\int_B f(x,y)\,\underbrace{\diff x}_{=\diff x_1\cdot ...\cdot \diff x_{n-1}}\diff y = \int_D \lr{ \int_{h_-(x)}^{h_+(x)} f(x,y),\diff y } \diff x
-	\end{equation}
-
-\vspace{0.5cm}
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	
-
-
-
 \hrule
 }
 
@@ -785,95 +1002,41 @@ Integration über die Menge $B = \{(x,y)\in D\times \mathbb{R}, h_-(x) \leq y \l
 \newpage
 
 
-\subsection{Volumen- und Oberflächenberechnung von Rotationskörpern im $\mathbb{R}^3$}
-Das Volumen eines Rotationskörpers, der durch die Rotation der Funktion $r:[a,b]\to \mathbb{R}, x\mapsto r(x)$ um die $x$-Achse erzeugt wird, ist
-	\begin{equation}
-		\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x
-	\end{equation}
 
-Die Oberfläche eines Rotationskörpers ergibt sich aus
-	\begin{equation}
-		\text{surf}(K) = 2\pi \int_a^b r(x)\cdot \sqrt{1 + r'(x)^2}\,\diff x
-	\end{equation}
-
-\vspace{0.5cm}
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	Berechne den Rotationskörper, der durch die Rotation der Fläche $\{(x,y,z)\in \mathbb{R}^3, x\in[0,8], y\in[0,\sqrt[3]{x}], z=0\}$ um die $x$-Achse entsteht.\\
-	\\
-	Für die zu rotierende Funktion gilt $r(x) = y = \sqrt[3]{x}$ und dessen Grenzen $r:[0,8]\to\mathbb{R}$.
-		\begin{align*}
-			\text{vol}(K) &= \pi \int_0^8 (\sqrt[3]{x})^2\,\diff x = \pi \int_0^8 x^{3/2}\,\diff x = \pi \frac{3}{5} \left. x^{\frac{5}{3}} \right|_0^8 = \pi \frac{3}{5} 8^{\frac{5}{3}} = \pi \frac{3}{5} (2^3)^{\frac{5}{3}} = \\
-			&= \pi \frac{3}{5} 2^5 = \frac{96\pi}{5}
-		\end{align*}
-		
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.6\textwidth]{Grafiken/Ana II Rotationskörper.pdf}	
-	\end{figure}
-\hrule
-}
-
-
-\newpage
-
-
-{\color{violet}
-\hrule
-	\fbox{Herleitung}\\
-	zz: $\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x$
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.8\textwidth]{Grafiken/Ana II Rotationskörper Herleitung.pdf}
-	\end{figure}
-
-	Berechne die Querschnittsfläche $\tilde{A}$ mittels ''Berechnung der Fläche zwischen 2 Funktionen'' \textcolor{gruen}{(siehe vorheriges Unterkapitel)}.\\
-	Finde dafür zunächst die beiden Funktionen $z_{1,2}(y) \equiv h_{\pm}(y)$. Diese ergeben sich über den Satz des Pythagoras für den Kreisradius
-		\begin{align*}
-			r(x)^2 &= y^2 + z^2 \qquad\Leftrightarrow\qquad z_{1,2} = \pm \sqrt{r(x)^2 - y^2} \equiv h_\pm(y)
-		\end{align*}
-	
-	$y$ muss einfach von -$r(x)$ bis $r(x)$ integriert werden. Somit ergibt sich
-		\begin{align*}
-			\tilde{A} &= \int_{\tilde{A}} 1\,\diff y\diff z = \int_{-r(x)}^{r(x)} \lr{ \int_{-\sqrt{r(x)^2-y^2}}^{+\sqrt{r(x)^2-y^2}} 1\,\diff z}\diff y = 2\int_{-r(x)}^{r(x)} \sqrt{r(x)^2 - y^2}\,\diff y \\
-			&= 2\int_{-r(x)}^{r(x)} r \sqrt{1- \lr{ \frac{y}{r} }^2} =
-		\intertext{Löse dieses Integral mittels der trigonometrischen Substitution $\sin(u) = \frac{y}{r}$, um $\cos(u) = \sqrt{1 - \sin^2(u)}$ verwenden zu können.}
-			&= 2r \int_{\arcsin\lr{-\frac{r}{r}}}^{\arcsin\lr{\frac{r}{r}}} \underbrace{\sqrt{1 - \sin^2(u)}}_{=\cos u}\,(\diff u\cdot \cos u\cdot r) = 2r^2 \int_{-\pi/2}^{\pi/2} \cos^2u\,\diff u = \\
-			&= 2r^2 \int_{-\pi/2}^{\pi/2} \frac{1}{2}\lr{ \cos(2u) + 1 }\,\diff u = r^2 \lr{ \cancel{\left.\frac{1}{2}\sin(2u) \right|_{-\pi/2}^{\pi/2}} + \lr{\pi/2 - (-\pi/2} } = \\
-			&= \pi r(x)^2
-		\intertext{Es verbleibt alle Querschnitte von $a$ bis $b$ zu integrieren, was die gesuchte Formel ergibt.}
-			\text{vol}(K) &= \pi \int_a^b r(x)^2\,\diff x \qquad\blacksquare
-		\end{align*}
-
-\hrule
-}
-
-
-\newpage
-
-
-\section{Vektoranalysis}
 \subsection{Kurvenintegrale}
-\subsubsection{Länge einer Kurve}
-Die Länge einer Kurve $C$ lässt sich über die zugehörige Parametrisierung $\alpha:[a,b]\to\mathbb{R}^n,t\mapsto \alpha(t)$ durch die folgende Formel berechnen
-	\begin{equation}
-		L(C) = \int_a^b ||\dot{\alpha}(t)||\,\diff t
-	\end{equation}
+...\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Kurvenintegral (skalare Funktion)}
+			\begin{equation}
+				\int_C f\,\diff s = \int_a^b f(\alpha(t))\cdot ||\dot{a}(t)||\,\diff t
+			\end{equation}
+		
+		mit dem sog. skalaren Bogenelement $\diff s$.
+		
+	
+		\item \textbf{Kurvenintegral (vektorielle Abbildung)}	
+			\begin{equation}
+				\int_C f \, \diff s := \int_a^b \braket{f(\alpha(t)),\dot{\alpha}(t)}\,\diff t
+			\end{equation}
+	\end{itemize}
 
-\textcolor{gruen}{Anschaulich: $s=v\cdot t$ mit $v = ||\dot{a}(t)||$.}
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Länge einer Kurve}\\
+		Die Länge einer Kurve $C$ lässt sich über die zugehörige Parametrisierung $\alpha:[a,b]\to\mathbb{R}^n,t\mapsto \alpha(t)$ durch die folgende Formel berechnen
+			\begin{equation}
+				L(C) = \int_a^b ||\dot{\alpha}(t)||\,\diff t
+			\end{equation}
+		
+		\textcolor{gruen}{Anschaulich: $s=v\cdot t$ mit $v = ||\dot{a}(t)||$.}
+	\end{itemize}
 
 
-\subsubsection{Kurvenintegral von skalaren Funktionen}
-Das skalare Kurvenintegral ist definiert als
-	\begin{equation}
-		\int_C f\,\diff s = \int_a^b f(\alpha(t))\cdot ||\dot{a}(t)||\,\diff t
-	\end{equation}
+\newpage
 
-mit dem sog. skalaren Bogenelement $\diff s$.
-
-\vspace{0.5cm}
 
 {\color{blue}
 \hrule
@@ -897,16 +1060,6 @@ mit dem sog. skalaren Bogenelement $\diff s$.
 \hrule
 }
 
-
-
-
-
-\subsubsection{Kurvenintegral von vektoriellen Funktionen}
-Das vektorwertige Kurvenintegral ist definiert als
-	\begin{equation}
-		\int_C f\,\diff s := \int_a^b \braket{f(\alpha(t)),\dot{\alpha}(t)}\,\diff t
-	\end{equation}
-
 \vspace{0.5cm}
 
 {\color{blue}
@@ -921,30 +1074,60 @@ Das vektorwertige Kurvenintegral ist definiert als
 \hrule
 }
 
-\vspace{0.5cm}
 
-Konservative Vektorfelder erfüllen
-	\begin{equation}
-		\int_\gamma f\,\diff s = 0
-	\end{equation}
+\newpage
 
 
-\subsection{Potentiale von Vektorfeldern}
-\subsubsection{•}
-
-
-
-
-
+\subsection{Oberflächenintegrale}
+\subsection{Satz von Gauß, Stokes und Green}
 
 
 \newpage
 
 
-\section{Stichwortverzeichnis}
+\section{Appendix: Visualisierung mittels Mathematica}
+	\begin{table}[H]
+		\centering
+		\caption{Einige Befehle zur Visualisierung mehrdimensionaler Funktionen}
+		\begin{tabularx}{\textwidth}{X|X}
+			\hline\hline
+				\texttt{Plot3D[f[x,y], \{x,xmin,xmax\},\{y,ymin,max\}]} & Stellt eine skalare Funktion mit 2 Argumenten dar \\
+			\hline
+				\texttt{VectorPlot3D[\{$f_1(x,y,z)$, $f_2(x,y,z)$, $f_3(x,y,z)$\}, \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Stellt eine dreidimensionale vektorielle Funktion $\vec{f}(x,y,z)$ mit bis zu 3 Variablen dar \\
+			\hline
+				\texttt{DensityPlot3D[f(x,y,z), \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Stellt eine skalare Funktion mit bis zu 3 Variablen $f(x,y,z)$ dar \\
+			\hline
+		\texttt{SliceDensityPlot3D[f(x,y,z),cond, \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Erstellt einen Querschnitt des DensityPlot3D gemäß der Bedingung \texttt{cond} (z.B. \texttt{x==0})\\
+			\hline
+				\texttt{ParametricPlot3D[\{$f_1(t)$,$f_2(t)$,$f_3(t)$\}, \{t,tmin,tmax\}]} & Stellt die Trajektorie einer vektoriellen Funktion mit einem Argument dar\\
+			\hline\hline
+		\end{tabularx}
+	\end{table}
+
+
+\newpage
+
+
+\section{Glossar}
 \begin{xltabular}{\linewidth}{p{6cm}|X}
 	\hline\hline
 		Begriff & Erklärung \\
+	\hline
+		Divergenz (Grenzwertverhalten) &  \\
+	\hline
+		Divergenz (Vektoranalysis) &  \\
+	\hline
+		Gradient &  \\
+	\hline
+		Jacobi-Matrix &  \\
+	\hline
+		Kurvenintegral &  \\
+	\hline
+		Lagrange-Multiplikator &  \\
+	\hline
+		Matrix &  \\
+	\hline
+		Norm &  \\
 	\hline
 		Parametrisierung & Abbildung, die ein Intervall auf die Punkte einer Kurve abbildet
 			$$\alpha: I = [\bullet,\bullet] \to \mathbb{R}^n$$
@@ -961,7 +1144,18 @@ Konservative Vektorfelder erfüllen
 		\hline
 			regulär & Eine Kurve $\alpha:I\to\mathbb{R}^n, t\mapsto\alpha(t)$ ist regulär, wenn
 				$$\dot{\alpha}(t) \neq 0$$ \\
+		\hline
+			Rotation &  \\
+		\hline
+			Satz von Gauß &  \\
+		\hline
+			Satz von Green &  \\
+		\hline
+			Satz von Stokes &  \\
+		\hline
+			Taylor-Entwicklung &  \\
+		\hline
+			Vektorraum &  \\
 	\hline\hline
 \end{xltabular}
-
 \end{document}
