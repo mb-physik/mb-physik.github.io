@@ -65,9 +65,99 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 
 \section{Mathematische Grundlagen}
 \subsection{Vektorraum}
-\subsection{Norm}
-\subsection{Matrix}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Vektorraum}\\
+		Ein \textit{$K$-Vektorraum} $(V, \oplus, \odot)$ besteht aus einer nichtleeren Menge $V$, einem Körper $(K,+,\cdot)$ (meist $\mathbb{R}$ oder $\mathbb{C}$) sowie einer Vektoraddition $\oplus: V \times V \to V$ und einer Skalarmultiplikation $\odot: K \times V \to V$, welche die Vektorraumaxiome (abelsche Gruppe bezüglich $\oplus$, Assoziativität, Distributivität und $1 \odot \vec{v} = \vec{v}$) erfüllen.
 
+		
+		\item \textbf{Koordinatenraum}\\
+		Vektorraum, dessen Elemente geordnete $n$-Tupel sind
+	\end{itemize}
+
+
+\subsection{Mehrdimensionale Abbildung}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{mehrdimensionale Abbildung}\\
+		Eine \textit{mehrdimensionale Abbildung} bildet zwischen einem mehrdimensionalen Start- oder Zielvektorraum ab:
+			\begin{equation}
+				f:K^n \to K^m, \qquad (x_1, ..., x_n) \mapsto ( f_1(x_1, ..., x_n), ..., f_m(x_1, ..., x_n) )
+			\end{equation}
+	
+	
+		\item \textbf{skalare Abbildung}\\
+		Mehrdimensionalen Abbildung, die auf einen eindimensionalen Vektorraum abbildet:
+			\begin{align}
+					f:K^n \to K, \qquad (x_1,...,x_2) \mapsto f(x_1, ..., x_n)
+			\end{align}
+		
+		
+		\item \textbf{vektorielle Abbildung}\\
+		Mehrdimensionale Abbildung, die auf einen mehrdimensionalen Vektorraum abbildet			 
+	\end{itemize}
+
+
+\newpage
+
+
+\subsection{Matrizen \& kommutatives Diagramm}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{darstellende Matrix}\\
+		Matrix, die eine lineare Abbildung $\vec{f}:K^n \to K^m, (x_1, ..., x_n) \mapsto ( f_1(x_1, ..., x_n), ..., ( f_m(x_1, ..., x_n) )$ bezüglich der Koordinatenräume formuliert:
+			\begin{equation}
+				\underline{D}_{\mathcal{A} \to \mathcal{B}}(\vec{f}):K_{\mathcal{A}}^n \to K_{\mathcal{B}}^m, \qquad
+				\vec{x}_{\mathcal{A}} =
+				\begin{pmatrix}
+					x_1 \\
+					\vdots \\
+					x_n
+				\end{pmatrix}_{\mathcal{A}}
+				\mapsto
+				\lr{ \underline{D}_{\mathcal{A} \to \mathcal{B}}(\vec{f}) \cdot \vec{x}_{\mathcal{A}} }_{\mathcal{B}}
+			\end{equation}
+
+
+		\item \textbf{Basistransformationmatrix}\\
+		Matrix, die zwischen zwei Koordinatenräumen derselben Dimension ineinander transformiert:
+			\begin{equation}
+				\underline{T}_{\mathcal{A} \to \mathcal{A}'} : K_{\mathcal{A}}^n \to K_{\mathcal{A}'}^n, \qquad \vec{x}_{\mathcal{A}} \mapsto \vec{x}_{\mathcal{A}'} = \underline{T}_{\mathcal{A}} \cdot \vec{x}_{\mathcal{A}}
+			\end{equation}
+		
+		
+		\item \textbf{kommutatives Diagramm}\\
+		Grafische Darstellung einer linearen Abbildung, deren Vektorräumen, Koordinatenräume, darstellenden und Basistransformationsmatrizen 
+	\end{itemize}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=\textwidth]{Grafiken/kommutatives diagramm.png}
+		}
+		\caption{Kommutatives Diagramm einer Abbildung $F:V \to W$}
+	\end{figure}
+
+\newpage
+
+
+\subsection{Norm}
+\fbox{Definition}
+	\begin{itemize}
+		\item \textbf{Norm}\\
+		...
+	\end{itemize}
+
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{•}\\
+		...
+	
+		\item \textbf{•}\\
+		...
+	\end{itemize}
 
 \newpage
 
@@ -77,11 +167,11 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \fbox{Definitionen}
 \begin{itemize}
 	\item \textbf{Konvergenz}\\
-	Eine Funktion $f: X \rightarrow Y,\ \vec{x} \mapsto \vec{f}(\vec{x})$ konvergiert gegen den Grenzwert $\vec{l} \in Y$, falls:
+	...
 
 
 	\item \textbf{Divergenz}\\
-	Eine Funktion $f: X \rightarrow Y,\ \vec{x} \mapsto \vec{f}(\vec{x})$ divergiert, falls:
+	...
 \end{itemize}
 
 
@@ -101,16 +191,14 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{Richtungsableitung}\\
-		Die \textit{Richtungsableitung} einer mehrdimensionalen Abbildung $\vec{f}:\mathbb{R}^n \to \mathbb{R}^m, \vec{x} \mapsto \vec{f}(\vec{x  })$ am Punkt $\vec{x}_0$
+		Die \textit{Richtungsableitung} einer mehrdimensionalen Abbildung $\vec{f}:\mathbb{R}^n \to \mathbb{R}^m, \vec{x} \mapsto \vec{f}(\vec{x  })$ am Punkt $\vec{x}_0$ in Richtung $\vec{v}$ ist definiert als:
 			\begin{equation}
-				D_{\vec{v}}f_i(\vec{x}_0) := \lim\limits_{h\to 0} \frac{f_i(\vec{x} + h \vec{v}) - f_i(\vec{x}_0)}{h},
+				D_{\vec{v}}\vec{f}(\vec{x}_0) := \lim\limits_{h\to 0} \frac{\vec{f}(\vec{x}_0 + h \vec{v}) - \vec{f}(\vec{x}_0)}{h}
 			\end{equation}
-		
-		mit der $i$-ten Komponente der Abbildung $f_i$.
 	
 		
 		\item \textbf{partielle Ableitung}\\
-		Die \textit{partielle Ableitung} ist ein Spezialfall der Richtungsableitung. Sie bezieht sich ausschließlich auf die Richtungen der Koordinatenachsen $\vec{e}_i$, deren Länge 1 ist:
+		Die \textit{partielle Ableitung} ist ein Spezialfall der Richtungsableitung. Sie bezieht sich ausschließlich auf die Richtungen der kartesischen Einheitsvektoren $\vec{e}_i$ mit $i \in \{ x, y ,z \}$:
 			\begin{equation}
 				\frac{\partial f}{\partial x_i}(\vec{x}) := D_{\vec{e}_i} f(\vec{x})
 			\end{equation}
@@ -129,9 +217,9 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \fbox{Resultate}
 	\begin{itemize}
 		\item \textbf{Jacobi-Matrix}\\
-		Das totale Differential lässt sich gemäß darstellender Matrix als sogenannte \textit{Jacobi-Matrix} dargestellen:
+		Das totale Differential $\diff \vec{f}(\vec{x}_0)$ lässt sich gemäß darstellender Matrix als sogenannte \textit{Jacobi-Matrix} dargestellen:
 			\begin{equation}
-				\diff \vec{f}(\vec{x}_0) \equiv \underline{J}_{\vec{f}}(\vec{x}_0) =
+				\underline{J}_{\vec{f}}(\vec{x}_0) :=
 				\begin{pmatrix}
 					\frac{\partial f_1}{\partial x_1}(\vec{x}_0) & \dots & \frac{\partial f_1}{\partial x_n}(\vec{x}_0) \\
 					\vdots & \ddots & \vdots \\
@@ -141,19 +229,39 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 	\end{itemize}	
 			
 
+\newpage
+
+
 \fbox{Rechenregeln}
 	\begin{itemize}
-		\item \textbf{Kettenregel}
+		\item \textbf{Linearität (Summen- und Faktorregel)}\\
+		Seien $\vec{f}, \vec{g}: \mathbb{R}^n \to \mathbb{R}^m$ und $\lambda, \mu \in \mathbb{R}$, dann gilt:
+			\begin{equation}
+				\diff(\lambda \vec{f} + \mu \vec{g})(\vec{x}) = \lambda \cdot \diff \vec{f}(\vec{x}) + \mu \cdot \diff \vec{g}(\vec{x}).
+			\end{equation}
+			
+			
+		\item \textbf{Kettenregel}\\
+		Seien $\vec{g}: \mathbb{R}^n \to \mathbb{R}^m$ in $\vec{x} \in U$ und $\vec{f}: \mathbb{R}^m \to \mathbb{R}^o$, dann gilt:
 			\begin{equation}
 				\diff(\vec{f} \circ \vec{g})(\vec{x}) = \diff f(\vec{g}(\vec{x})) \circ \diff g(\vec{x})
 			\end{equation}
 
-		\item \textbf{Produktregel}
+		\item \textbf{Produktregel (skalare Funktionen)}\\
+		Seien $f,g:\mathbb{R}^n \to \mathbb{R}^m$, dann gilt:
 			\begin{equation}
-				\diff(\vec{f} \cdot \vec{g})(\vec{x}) = \diff f(\vec{x}) \cdot \vec{g}(\vec{x}) + \vec{f}(\vec{x}) \cdot \diff g(\vec{x})
+				\diff(f \cdot g)(\vec{x}) = g(\vec{x}) \cdot \diff f(\vec{x}) + f(\vec{x}) \cdot \diff g(\vec{x})
 			\end{equation}
 		
-		\item \textbf{Quotientenregel}
+		
+		{\color{red}
+		\item \textbf{Produktregel (vektorielle Funktionen)}\\
+		...
+		}
+			
+		
+		\item \textbf{Quotientenregel}\\
+		Seien $f, g: \mathbb{R}^n \to \mathbb{R}$ skalare Funktionen, dann gilt:
 			\begin{equation}
 				\diff\lr{ \frac{f}{g} }(\vec{x}) = \frac{ g(\vec{x}) \cdot \diff f(\vec{x}) - f(\vec{x})\cdot \diff g(\vec{x})}{g(\vec{x})^2}
 			\end{equation}
@@ -166,10 +274,10 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $f:\mathbb{R}^2\to \mathbb{R}^3,\ (x,y)\mapsto (x^2+y^2, x, y)$\\
+	geg: $\vec{f}:\mathbb{R}^2 \to \mathbb{R}^3,\ (x,y) \mapsto (x^2+y^2, x, y)$\\
 	ges: $\underline{J}_{\vec{f}}(\vec{x})$; Linearisierung\\
 	\\
-	Die Jacobi-Matrix ist - gemäß der Dimensionen der Vektorräume $\mathbb{R}^2, \mathbb{R}^3$ - eine $(3\times 2)$-Matrix:
+	Die Jacobi-Matrix ist -- gemäß der Dimensionen der Vektorräume $\mathbb{R}^2, \mathbb{R}^3$ -- eine $(3\times 2)$-Matrix:
 		\begin{align*}
 			\underline{J}_{\vec{f}}(\vec{x}) =
 			\begin{pmatrix}
@@ -251,7 +359,7 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 			f:\mathbb{R}^3 &\to \mathbb{R}, \qquad (x,y,z) &&\mapsto x + yz
 		\end{alignat*}
 	
-	ges: $\diff(f \circ \vec{g})(t)$; Linearisierung $f\circ\vec{g}$\\
+	ges: $\diff(f \circ \vec{g})(t)$ mittels Kettenregel; Linearisierung\\
 	\\
 	Gemäß Kettenregel ergibt sich das totale Differential über
 		\begin{align*}
@@ -342,12 +450,317 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \newpage
 
 
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg:
+		\begin{align*}
+			f:\mathbb{R}^2 \to \mathbb{R}, \qquad (x,y) \mapsto x^2 + y \\
+			g:\mathbb{R}^2 \to \mathbb{R}, \qquad (x,y) \mapsto 2x - 3y \\
+		\end{align*}
+
+	ges: $\diff (f \cdot g)(\vec{x}_0)$ mit $\vec{x}_0 = (1,2)^T$; Linearisierung\\
+	\\
+	Gemäß Produktregel bestimmt sich das totale Differential über:
+		\begin{align*}
+			\diff (f \cdot g)(\vec{x}_0) &= g(\vec{x}_0) \cdot \diff f(\vec{x}_0) + f(\vec{x}_0) \cdot \diff g(\vec{x}_0) \\
+			&= g(\vec{x}_0) \cdot \underline{J}_f(\vec{x}_0) + f(\vec{x}_0) \cdot \underline{J}g(\vec{x}_0)
+		\end{align*}
+	
+	Bestimme die Jacobi-Matrizen. Gemäß der Dimensionen des Start- und Zielvektorraums sind diese $(1 \times 2)$-Matrizen:
+		\begin{align*}
+			\bullet \ \underline{J}_f(\vec{x}_0) &= 
+			\left.
+			\begin{pmatrix}
+				\frac{\partial f}{\partial x} & \frac{\partial f}{\partial y}
+			\end{pmatrix}
+			\right|_{\vec{x}_0}
+			=
+			\left.
+			\begin{pmatrix}
+				2x_0 & 1
+			\end{pmatrix}
+			\right|_{(1,2)}
+			=
+			\begin{pmatrix}
+				2 & 1
+			\end{pmatrix} \\
+			\bullet \ \underline{J}_g(\vec{x}_0) &= 
+			\left.
+			\begin{pmatrix}
+				\frac{\partial g}{\partial x} & \frac{\partial g}{\partial y}
+			\end{pmatrix}
+			\right|_{\vec{x}_0}
+			=
+			\left.
+			\begin{pmatrix}
+				2 & -3
+			\end{pmatrix}
+			\right|_{(1,2)}
+			=
+			\begin{pmatrix}
+				2 & -3
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen in das totale Differential ergibt:
+		\begin{align*}
+			\diff (f \cdot g)(1,2) &= g(1,2) \cdot
+			\begin{pmatrix}
+				2 & 1
+			\end{pmatrix}
+			+
+			f(1,2)
+			\cdot
+			\begin{pmatrix}
+				2 & -3
+			\end{pmatrix} \\
+			&=
+			(2 \cdot 1 - 3 \cdot 2)
+			\cdot
+			\begin{pmatrix}
+				2 & 1
+			\end{pmatrix}
+			+
+			(1^2 + 2)
+			\cdot
+			\begin{pmatrix}
+				2 & -3
+			\end{pmatrix} \\
+			&=
+			-4
+			\cdot
+			\begin{pmatrix}
+				2 & 1
+			\end{pmatrix}
+			+
+			3
+			\begin{pmatrix}
+				2 & -3
+			\end{pmatrix} \\
+			&=
+			\begin{pmatrix}
+				-2 & -13
+			\end{pmatrix}
+		\end{align*}
+	
+	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (1,2)^T$:
+		\begin{align*}
+			(f \cdot g)(x,y) &\approx (f \cdot g)(1,2) + \diff (f \cdot g)(1,2) \cdot (\vec{x} - (1,2)^T) \\
+			&= f(1,2) \cdot g(1,2)
+			+
+			\begin{pmatrix}
+				-2 & -13
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				x-1 \\
+				y-1
+			\end{pmatrix} \\
+			&= (-4) \cdot 3 + \lreck{ -2(x-1) -13(y-1) } \\
+			&= -2x -13y + 16
+		\end{align*}
+		
+		
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/differentiation produktregel.pdf}
+		}
+		\caption{Darstellung der Funktion $(f \cdot g)(x,y)$ sowie dessen Linearisierung $(f \cdot g)_\text{lin}(x,y)$ um den Entwicklungspunkt $\vec{x}_0 = (1,2)^T$, der in der Grafik rot eingezeichnet ist}
+	\end{figure}
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg:
+		\begin{align*}
+			f:\mathbb{R}^2 \to \mathbb{R}, \qquad (x,y) \mapsto 3x + y^2 \\
+			g:\mathbb{R}^2 \to \mathbb{R}, \qquad (x,y) \mapsto x - y + 1 \\
+		\end{align*}
+
+	ges: $\diff \lr{\frac{f}{g}}(\vec{x}_0)$ mit $\vec{x}_0 = (2,1)^T$; Linearisierung\\
+	\\
+	Da $g(\vec{x}_0) = g(2,1) = 2 - 1 + 1 = 2 \neq 0$ gilt, bestimmt sich das totale Differential gemäß Quotientenregel über:
+		\begin{align*}
+			\diff \lr{\frac{f}{g}}(\vec{x}_0) &= \frac{g(\vec{x}_0) \cdot \diff f(\vec{x}_0) - f(\vec{x}_0) \cdot \diff g(\vec{x}_0)}{g(\vec{x}_0)^2} \\
+			&= \frac{g(\vec{x}_0) \cdot \underline{J}_f(\vec{x}_0) - f(\vec{x}_0) \cdot \underline{J}_g(\vec{x}_0)}{g(\vec{x}_0)^2}
+		\end{align*}
+	
+	Bestimme die Jacobi-Matrizen. Gemäß der Dimensionen des Start- und Zielvektorraums sind diese $(1 \times 2)$-Matrizen:
+		\begin{align*}
+			\bullet \ \underline{J}_f(\vec{x}_0) &= 
+			\left.
+			\begin{pmatrix}
+				\frac{\partial f}{\partial x} & \frac{\partial f}{\partial y}
+			\end{pmatrix}
+			\right|_{\vec{x}_0}
+			=
+			\left.
+			\begin{pmatrix}
+				3 & 2y
+			\end{pmatrix}
+			\right|_{(2,1)}
+			=
+			\begin{pmatrix}
+				3 & 2
+			\end{pmatrix} \\
+			\bullet \ \underline{J}_g(\vec{x}_0) &= 
+			\left.
+			\begin{pmatrix}
+				\frac{\partial g}{\partial x} & \frac{\partial g}{\partial y}
+			\end{pmatrix}
+			\right|_{\vec{x}_0}
+			=
+			\left.
+			\begin{pmatrix}
+				1 & -1
+			\end{pmatrix}
+			\right|_{(2,1)}
+			=
+			\begin{pmatrix}
+				1 & -1
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen in das totale Differential ergibt:
+		\begin{align*}
+			\diff \lr{\frac{f}{g}}(2,1) &= \frac{g(2,1) \cdot
+			\begin{pmatrix}
+				3 & 2
+			\end{pmatrix}
+			-
+			f(2,1)
+			\cdot
+			\begin{pmatrix}
+				1 & -1
+			\end{pmatrix}}{g(2,1)^2} \\
+			&=
+			\frac{(2 - 1 + 1)
+			\cdot
+			\begin{pmatrix}
+				3 & 2
+			\end{pmatrix}
+			-
+			(3 \cdot 2 + 1^2)
+			\cdot
+			\begin{pmatrix}
+				1 & -1
+			\end{pmatrix}}{(2 - 1 + 1)^2} \\
+			&=
+			\frac{2
+			\cdot
+			\begin{pmatrix}
+				3 & 2
+			\end{pmatrix}
+			-
+			7
+			\cdot
+			\begin{pmatrix}
+				1 & -1
+			\end{pmatrix}}{2^2} \\
+			&=
+			\frac{\begin{pmatrix}
+				6 & 4
+			\end{pmatrix}
+			-
+			\begin{pmatrix}
+				7 & -7
+			\end{pmatrix}}{4} \\
+			&=
+			\begin{pmatrix}
+				-\frac{1}{4} & \frac{11}{4}
+			\end{pmatrix}
+		\end{align*}
+	
+	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (2,1)^T$:
+		\begin{align*}
+			\lr{\frac{f}{g}}(x,y) &\approx \lr{\frac{f}{g}}(2,1) + \diff \lr{\frac{f}{g}}(2,1) \cdot (\vec{x} - (2,1)^T) \\
+			&= \frac{f(2,1)}{g(2,1)}
+			+
+			\begin{pmatrix}
+				-\frac{1}{4} & \frac{11}{4}
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				x-2 \\
+				y-1
+			\end{pmatrix} \\
+			&= \frac{7}{2} + \lreck{ -\frac{1}{4}(x-2) + \frac{11}{4}(y-1) } \\
+			&= -\frac{1}{4}x + \frac{11}{4}y + \frac{5}{4}
+		\end{align*}
+		
+		
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/differentiation quotientenregel.pdf}
+		}
+		\caption{Darstellung der Funktion $\lr{\frac{f}{g}}(x,y)$ sowie dessen Linearisierung $\lr{\frac{f}{g}}_\text{lin}(x,y)$ um den Entwicklungspunkt $\vec{x}_0 = (2,1)^T$, der in der Grafik rot eingezeichnet ist}
+	\end{figure}
+\hrule
+}
+
+
+\newpage
+
+
 {\color{violet}
 \hrule
 	\fbox{Herleitung}\\
 	zz: Jacobi-Matrix $\underline{J}_{\vec{f}}(\vec{x}_0)$ ist darstellende Matrix des totalen Differentials $\diff f(\vec{x}_0)$\\
 	\\
-	\textcolor{red}{ERGÄNZEN}
+	Herleitungsskizze:\\
+	1) Lineariserung in kartesischen Koordinaten \\
+	2) partielle Ableitung Erkennen \\
+	3) Matrixmultiplikation erkennen \\
+	\\
+	Betrachte den Term des totalen Differentials aus der Linearisierung der Abbildung $\vec{f}:\mathbb{R}^n \to \mathbb{R}^m$.\\
+	Setze darin die Differenz $(\vec{x} - \vec{x}_0)$ in kartesischen Koordinaten ein:
+		\begin{align*}
+			\diff \vec{f}(\vec{x}_0) (\vec{x} - \vec{x}_0) &= \diff \vec{f}(\vec{x}_0) \sum_{i=1}^n(x_i - x_{0,i}) \cdot \vec{e}_i \\
+			&= \sum_{i=1}^n(x_i - x_{0,i}) \, \diff \vec{f}(\vec{x}_0)  \cdot \vec{e}_i
+		\end{align*}
+	
+	Erkenne die partielle Ableitung $\diff \vec{f}(\vec{x}_0)  \cdot \vec{e}_i = D_{\vec{e}_i}\vec{f}(\vec{x}_0) \equiv \frac{\partial \vec{f}}{\partial x_i}(\vec{x}_0)$:
+		\begin{align*}
+			\diff \vec{f}(\vec{x}_0) (\vec{x} - \vec{x}_0) &= \sum_{i=1}^n(x_i - x_{0,i}) \cdot \frac{\partial \vec{f}}{\partial x_i}(\vec{x}_0) \\
+			&=
+			\begin{pmatrix}
+				\sum_{i=1}^n(x_i - x_{0,i}) \cdot \frac{\partial f_1}{\partial x_i}(\vec{x}_0) \\
+				\vdots \\
+				\sum_{i=1}^n(x_i - x_{0,i}) \cdot \frac{\partial f_m}{\partial x_i}(\vec{x}_0)
+			\end{pmatrix} \\
+			&=
+			\begin{pmatrix}
+				\frac{\partial f_1}{\partial x_1}(\vec{x}_0) \cdot (x_1 - x_{01}) + ... + \frac{\partial f_1}{\partial x_n}(\vec{x}_0) \cdot (x_n - x_{0n}) \\
+				\vdots \\
+				\frac{\partial f_m}{\partial x_1}(\vec{x}_0) \cdot (x_1 - x_{01}) + ... + \frac{\partial f_m}{\partial x_n}(\vec{x}_0) \cdot (x_n - x_{0n})
+			\end{pmatrix} \\
+			&=
+			\underbrace{
+			\begin{pmatrix}
+					\frac{\partial f_1}{\partial x_1}(\vec{x}_0) & \dots & \frac{\partial f_1}{\partial x_n}(\vec{x}_0) \\
+					\vdots & \ddots & \vdots \\
+					\frac{\partial f_m}{\partial x_1}(\vec{x}_0) & \dots & \frac{\partial f_m}{\partial x_n}(\vec{x}_0)
+				\end{pmatrix}
+			}_{\underline{J}_{\vec{f}}(\vec{x}_0)}
+			\cdot
+			(\vec{x} - \vec{x}_0) \\
+			&\equiv \underline{J}_{\vec{f}}(\vec{x}_0) \cdot (\vec{x} - \vec{x}_0) \qquad \blacksquare
+		\end{align*}
 
 
 \hrule
@@ -357,78 +770,118 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \newpage
 
 
-\subsection{Funktionsuntersuchung}
-...
-
-{\color{red}
-	\begin{enumerate}
-		\item Der Gradient verschwindet
-			\begin{equation}
-				f'(a) = 0
-			\end{equation}
-		
-		\item Die Hesse-Matrix nur positive (negative) [positive und negative] Eigenwerte hat oder äquivalent
-			\begin{equation}
-				\forall x\in\Omega:\quad
-				\braket{x,Hf(...)x} 
-				\begin{cases}
-				> 0, & \text{Minimum} \\
-				< 0, & \text{Maximum} \\
-				\text{sonst}, & \text{Sattelpunkt}
-				\end{cases}
-			\end{equation}
-	\end{enumerate}
-}
-
-	
-\newpage
-
-
-\subsection{Gradient, Divergenz und Rotation}
-...\\
-\\
+\subsection{Nabla, Gradient, Divergenz und Rotation}
 \fbox{Definitionen}
 	\begin{itemize}
-		\item \textbf{Gradient}\\
+		\item \textbf{Nabla-Operator}\\
 		...
+			\begin{equation}
+				\vec{\nabla} :=
+				\begin{pmatrix}
+					\frac{\partial}{\partial x_1} \\
+					\vdots \\
+					\frac{\partial}{\partial x_n}
+				\end{pmatrix}
+			\end{equation}
+			
+			
+		\item \textbf{Gradient}\\
+		Der \textit{Gradient} $\vec{\nabla}f(\vec{x}) $ einer skalaren Funktion $f:\mathbb{R}^n \to \mathbb{R}$ ist ein Vektorfeld, das an jedem Punkt in Richtung des größten Anstiegs der Funktion zeigt. In kartesischen Koordinaten kann er wie folgt dargestellt werden:
+			\begin{equation}
+				\vec{\nabla}f(\vec{x}_0)
+				=
+				\begin{pmatrix}
+					\frac{\partial f}{\partial x_1}(\vec{x}_0) \\
+					\vdots \\
+					\frac{\partial f}{\partial x_n}(\vec{x}_0)
+				\end{pmatrix}
+			\end{equation}
 	
 	
 		\item \textbf{Divergenz}\\
 		...
-
+			\begin{equation}
+				\operatorname{div}\vec{F}(\vec{x}_0) 
+				:= \vec{\nabla} \cdot \vec{F}(\vec{x}_0) 
+				= \sum_{i=1}^n \frac{\partial F_i}{\partial x_i}(\vec{x}_0)
+				= \operatorname{Sp}\!\big(\underline{J}_{\vec{F}}(\vec{x}_0)\big)
+			\end{equation}
 		
 		\item \textbf{Rotation}\\
 		...
-	\end{itemize}
-
-
-\fbox{Resultate}
-	\begin{itemize}
-		\item \textbf{•}
-	
-		\item \textbf{•}
+			\begin{equation}
+				\operatorname{rot}\vec{F}(\vec{x}_0) 
+				:= \vec{\nabla} \times \vec{F}(\vec{x}_0) 
+				=
+				\begin{pmatrix}
+					\frac{\partial F_3}{\partial x_2}(\vec{x}_0) - \frac{\partial F_2}{\partial x_3}(\vec{x}_0) \\[0.4em]
+					\frac{\partial F_1}{\partial x_3}(\vec{x}_0) - \frac{\partial F_3}{\partial x_1}(\vec{x}_0) \\[0.4em]
+					\frac{\partial F_2}{\partial x_1}(\vec{x}_0) - \frac{\partial F_1}{\partial x_2}(\vec{x}_0)
+				\end{pmatrix}
+			\end{equation}
 	\end{itemize}
 
 
 \newpage
 
 
-\subsection{Taylor-Entwicklung}
-Das Taylor-Polynom einer Funktion $f(x)$ am Entwicklungpunkt $h$ \textcolor{gruen}{(wobei $x,h$ Vektoren sind)} bis zur $k$-ten Ordnung, ist
-	\begin{align}
-		T_{f,h,k}(x) &= f(h) + \sum_{j=1}^k \frac{1}{j!} D^{(j)}f(h)(x-h)^j = \\
-		&= f(h) + D^{(1)}f(h)(x-h) + \frac{1}{2} \cdot D^{(2)}f(h)(x-h,x-h) + ... = \\
-		&= f(h) + D^{(1)}f(h)\cdot (x-h) + \frac{1}{2} \cdot  (x-h)^T \cdot D^{(2)}f(h) \cdot (x-h) + ...
-	\end{align}
+\subsection{Funktionsdiskussion}
+Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensionale Funktionen mithilfe der Differential- und Grenzwertrechnung auf Nullpunkte, Extrem- und Wendepunkte sowie deren Verhalten an den Definitionsrändern untersucht werden.\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{kritischer Punkt}\\
+		Ein \textit{kritischer Punkt} $\vec{x}^\star$ ist derjenige Punkt, für den der Gradient bzw. die Divergenz verschwindet:
+			\begin{align}
+				\vec{\nabla} f(\vec{x}) \stackrel{!}{=} \vec{0} \\
+				\vec{\nabla} \vec{f}(\vec{x}) \stackrel{!}{=} 0
+			\end{align}
+	
+		\item \textbf{•}
+	\end{itemize}
+	
+	
+\newpage
 
-\vspace{0.5cm}
+
+\subsection{Taylor-Entwicklung}
+\fbox{Definitionen}
+\begin{itemize}
+
+	\item \textbf{Taylor-Reihe}\\
+	...
+		\begin{equation}
+			f(\vec{x}) = \sum_{k=0}^\infty D^{(k)}\vec{f}(\vec{x}_0)(\vec{x} - \vec{x}_0),
+		\end{equation}
+	
+	mit dem sogenannten Differential $k$-ter Ordnung $D^{(k)}\vec{f}(\vec{x}_0)$.
+		
+
+	\item \textbf{Taylor-Polynom} (2. Ordnung)\\
+	...
+		\begin{align}
+			T_{\vec{f},\vec{x}_0,2}(\vec{x}) &= f(\vec{x}_0) + \underline{J}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) + \frac{1}{2} (\vec{x} - \vec{x}_0)^T \underline{H}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0),
+		\end{align}
+	
+	mit der Jacobi-Matrix $\underline{J}_{\vec{f}}(\vec{x}_0)$ und der Hesse-Matrix $\underline{H}_{\vec{f}}(\vec{x}_0)$.
+\end{itemize}
+
+
+
+
+\newpage
+
 
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	ges: $T_{f,(0,0),2}(x,y)$ mit $f(x,y) = \exp(x\cdot y)$
+	geg: $f(x,y) = \exp(x\cdot y)$ \\
+	ges: Taylor-Entwicklung um $\vec{x}_0 = (0,0)^T$ bis inkl. 2. Ordnung\\
+	\\
+	Das Tayor-Polynom lautet:
 		\begin{align*}
-			T_{f,(0,0),2}(x,y) &= f(0,0) + D^{(1)}f(0,0)\cdot
+			T_{f,(0,0),2}(x,y) &= f(0,0) + \underline{J}_f(0,0)
+			\cdot
 			\begin{pmatrix}
 				x\\y
 			\end{pmatrix}
@@ -438,60 +891,53 @@ Das Taylor-Polynom einer Funktion $f(x)$ am Entwicklungpunkt $h$ \textcolor{grue
 				x & y
 			\end{pmatrix}
 			\cdot
-			D^{(2)}f(0,0)\cdot
+			\underline{H}_f(0,0)
+			\cdot
 			\begin{pmatrix}
 				x\\y
 			\end{pmatrix}
 		\end{align*}
 	
-	Berechne die Ableitungen mittels Jacobi-Determinante.
+	Berechne die Jacobi- und Hesse-Matrix:
 		\begin{align*}
-			D^{(1)}f(0,0) &=
+			\bullet \ \underline{J}_f(0,0) &=
+			\left.
 			\begin{pmatrix}
-				\partial_x f(0,0) & \partial_y f(0,0)
+				\frac{\partial f}{\partial x} & \frac{\partial f}{\partial y}
 			\end{pmatrix}
+			\right|_{(0,0)}
 			=
 			\left.
 			\begin{pmatrix}
-				y\exp(xy) & x\exp(xy)
+				y \cdot e^{xy} & x \cdot e^{xy}
 			\end{pmatrix}
 			\right|_{(0,0)}
 			=
 			\begin{pmatrix}
 				0 & 0
 			\end{pmatrix} \\
-			\Rightarrow D^{(2)}f(0,0) &=
-			D^{(1)}
+			\bullet \ \underline{H}_f(0,0) &=
+			\left.
 			\begin{pmatrix}
-				\partial_x f(0,0) & \partial_y f(0,0)
+				\frac{\partial^2 f}{\partial x^2} & \frac{\partial^2 f}{\partial x \partial y} \\
+				 \frac{\partial^2 f}{\partial x \partial y} & \frac{\partial^2 f}{\partial y^2}
 			\end{pmatrix}
+			\right|_{(0,0)}
+			=
+			\left.
+			\begin{pmatrix}
+				ye^{xy} + e^{xy} & xye^{xy} \\
+				e^{xy} & xye^{xy} & xe^{xy} + e^{xy}
+			\end{pmatrix}
+			\right|_{(0,0)}
 			=
 			\begin{pmatrix}
-				\partial_x^2f(0,0) & \partial_y \partial_x f(0,0) \\
-				\partial_y \partial_x f(0,0) & \partial_y^2f(0,0)
-			\end{pmatrix}
-			= \\
-			&=
-			\left.
-			\begin{pmatrix}
-				\partial_x y\exp(xy) & \partial_y y\exp(xy) \\
-				\partial_y x\exp(xy) & \partial_y x\exp(xy)		
-			\end{pmatrix}
-			\right|_{(0,0)} =
-			\left.
-			\begin{pmatrix}
-				y^2\exp(xy) & (1+xy)\exp(xy) \\
-				(1+xy)\exp(xy) & x^2\exp(xy)		
-			\end{pmatrix}
-			\right|_{(0,0)} =\\
-			&=
-			\begin{pmatrix}
-				0 & 1 \\
-				1 & 0
+				1 & 0 \\
+				0 & 1
 			\end{pmatrix}
 		\end{align*}
 
-	Somit wird das Taylor-Polynom
+	Somit folgt für das Taylor-Polynom:
 		\begin{align*}
 			T_{f,(0,0),2}(x,y) &= 1 +
 			\begin{pmatrix}
@@ -1119,6 +1565,8 @@ Die hinreichende Bedingung für Extremalität ist
 	\hline
 		Gradient &  \\
 	\hline
+		Hesse-Matrix &  \\
+	\hline
 		Jacobi-Matrix &  \\
 	\hline
 		Kurvenintegral &  \\
@@ -1152,6 +1600,8 @@ Die hinreichende Bedingung für Extremalität ist
 			Satz von Green &  \\
 		\hline
 			Satz von Stokes &  \\
+		\hline
+			Tangentenvektor &  \\
 		\hline
 			Taylor-Entwicklung &  \\
 		\hline
