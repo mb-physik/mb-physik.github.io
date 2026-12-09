@@ -76,6 +76,9 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 	\end{itemize}
 
 
+\newpage
+
+
 \subsection{Mehrdimensionale Abbildung}
 \fbox{Definitionen}
 	\begin{itemize}
@@ -93,11 +96,39 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 			\end{align}
 		
 		
-		\item \textbf{vektorielle Abbildung}\\
-		Mehrdimensionale Abbildung, die auf einen mehrdimensionalen Vektorraum abbildet			 
+		\item \textbf{vektorwertige Abbildung}\\
+		Mehrdimensionale Abbildung, die auf einen Vektorraum mit Dimension $>1$ abbildet
 	\end{itemize}
 
 
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/skalare funktion.pdf}
+			}
+		\caption{Darstellung einer skalaren Abbildung mit 2 Argumenten $f(x,y) = \sin(x) \cdot \sin(y)$}
+	\end{figure}
+
+
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.45\textwidth]{Grafiken/skalare funktion dichteplot.pdf}
+			}
+		\caption{Darstellung des Dichteplots einer skalaren Abbildung mit 3 Argumenten $f(x,y,z) = \cos(x) \cdot \sin(y) \cdot \sqrt{|z|}$}
+	\end{figure}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.45\textwidth]{Grafiken/vektorielle funktion.pdf}
+			}
+		\caption{Darstellung einer vektoriellen Abbildung mit 3 Argumenten $\vec{f}(x,y,z) = (x,20y,z)^T$}
+	\end{figure}
 \newpage
 
 
@@ -105,7 +136,7 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{darstellende Matrix}\\
-		Matrix, die eine lineare Abbildung $\vec{f}:K^n \to K^m, (x_1, ..., x_n) \mapsto ( f_1(x_1, ..., x_n), ..., ( f_m(x_1, ..., x_n) )$ bezüglich der Koordinatenräume formuliert:
+		Matrix, die eine lineare Abbildung $\vec{f}:K^n \to K^m, (x_1, ..., x_n) \mapsto ( f_1(x_1, ..., x_n), ..., f_m(x_1, ..., x_n) )$ bezüglich der Koordinatenräume formuliert:
 			\begin{equation}
 				\underline{D}_{\mathcal{A} \to \mathcal{B}}(\vec{f}):K_{\mathcal{A}}^n \to K_{\mathcal{B}}^m, \qquad
 				\vec{x}_{\mathcal{A}} =
@@ -143,21 +174,52 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 
 
 \subsection{Norm}
-\fbox{Definition}
+\fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{Norm}\\
-		...
+		Eine \textit{Norm} ist eine Abbildung, die jedem Vektor eines Vektorraums $V$ seine „Länge“ zuordnet
+			\begin{equation}
+				\|\cdot\|: V \to [0, \infty), \qquad \vec{x} \mapsto \|\vec{x}\|.
+			\end{equation}
+
+
+		\item \textbf{Abstand zweier Vektoren}\\
+		Der Abstand zweier Vektoren $\vec{x}, \vec{y} \in V$ bestimmt sich wie folgt:
+			\begin{equation}
+				||\vec{x} - \vec{y}||
+			\end{equation}
 	\end{itemize}
 
 
-\fbox{Resultate}
+
+\fbox{Beispiele}
 	\begin{itemize}
-		\item \textbf{•}\\
-		...
-	
-		\item \textbf{•}\\
-		...
+		\item \textbf{$p$-Normen}\\
+			\begin{equation}
+				\|\vec{x}\|_p := \left(\sum_{i=1}^n |x_i|^p\right)^{\frac{1}{p}},
+			\end{equation}
+		
+		mit $p \in [1, \infty)$.
+		
+
+		\item \textbf{Summennorm}\\
+			\begin{equation}
+				\|\vec{x}\|_1 := \sum_{i=1}^n |x_i|^2
+			\end{equation}
+			
+					
+		\item \textbf{Euklidische Norm}\\
+			\begin{equation}
+				\|\vec{x}\|_2 := \sqrt{\sum_{i=1}^n |x_i|^2}
+			\end{equation}
+			
+		
+		\item \textbf{Maximumsnorm}
+			\begin{equation}
+				\|\vec{x}\|_\infty := \max_{1 \le i \le n} |x_i|
+				\end{equation}
 	\end{itemize}
+	
 
 \newpage
 
@@ -211,11 +273,8 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 			\end{equation}
 		
 		mit dem \textit{totalen Differential} $\diff \vec{f}(\vec{x}_0)$, das im Allgemeinen eine Abbildung ist.
-	\end{itemize}
 
 
-\fbox{Resultate}
-	\begin{itemize}
 		\item \textbf{Jacobi-Matrix}\\
 		Das totale Differential $\diff \vec{f}(\vec{x}_0)$ lässt sich gemäß darstellender Matrix als sogenannte \textit{Jacobi-Matrix} dargestellen:
 			\begin{equation}
@@ -255,7 +314,7 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 		
 		
 		{\color{red}
-		\item \textbf{Produktregel (vektorielle Funktionen)}\\
+		\item \textbf{Produktregel (vektorwertige Funktionen)}\\
 		...
 		}
 			
@@ -274,71 +333,166 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $\vec{f}:\mathbb{R}^2 \to \mathbb{R}^3,\ (x,y) \mapsto (x^2+y^2, x, y)$\\
-	ges: $\underline{J}_{\vec{f}}(\vec{x})$; Linearisierung\\
+	geg: $f:\mathbb{R}^2 \to \mathbb{R}, (x,y) \mapsto e^{-(x^2+y^2)}$\\
+	ges: $\diff f(\vec{x}_0)$ mit $\vec{x}_0 = (1,-1)^T$; Linearisierung\\
 	\\
-	Die Jacobi-Matrix ist -- gemäß der Dimensionen der Vektorräume $\mathbb{R}^2, \mathbb{R}^3$ -- eine $(3\times 2)$-Matrix:
+	Das totale Differential einer skalarwertigen Funktion entspricht ihrer Jacobi-Matrix:
 		\begin{align*}
-			\underline{J}_{\vec{f}}(\vec{x}) =
+			\diff f(\vec{x}_0) = \underline{J}_f(\vec{x}_0)
+		\end{align*}
+	
+	Diese ergibt sich als $(1 \times 2)$-Matrix wie folgt:
+		\begin{align*}
+			\underline{J}_f(\vec{x}_0) =
+			\left.
 			\begin{pmatrix}
-				\frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y} \\[0.5em]
-				\frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y} \\[0.5em]
-				\frac{\partial f_3}{\partial x} & \frac{\partial f_3}{\partial y}
+				\frac{\partial f}{\partial x} & \frac{\partial f}{\partial y}
+			\end{pmatrix}
+			\right|_{(1,-1,)}
+			=
+			\left.
+			\begin{pmatrix}
+				-2x \cdot e^{-(x^2 + y^2)} & -2y \cdot e^{-(x^2 + y^2)}
+			\end{pmatrix}
+			\right|_{(1,-1)}
+			=
+			\begin{pmatrix}
+				-2e^{-2} & +2e^{-2}
+			\end{pmatrix}
+			=
+			2e^{-2}
+			\begin{pmatrix}
+				-1 & 1
 			\end{pmatrix}
 		\end{align*}
-		
-	Die Elemente ergeben sich durch partielles Ableiten zu:
+	
+	Einsetzen liefert das totale Differential::
 		\begin{align*}
-			\frac{\partial f_1}{\partial x} = 2x,\
-			\frac{\partial f_2}{\partial x} = 1,\
-			\frac{\partial f_3}{\partial x} = 0,\
-			\frac{\partial f_1}{\partial y} = 2y,\
-			\frac{\partial f_2}{\partial y} = 0,\
-			\frac{\partial f_3}{\partial y} = 1
-		\end{align*}
-		
-	Somit lautet die allgemeine Jacobi-Matrix:
-		\begin{align*}
-			\underline{J}_{\vec{f}}(\vec{x})
+			\diff f(1,-1) 
 			=
+			2e^{-2}
+			\begin{pmatrix}
+				-1 & 1
+			\end{pmatrix}
+		\end{align*}
+	
+	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (1,-1)^T$:
+		\begin{align*}
+			f(x,y) &\approx f(1,-1) + \diff f(1,-1) \cdot (\vec{x} - (1,-1)^T) \\
+			&= e^{-(1^2+(-1)^2)}
+			+
+			2e^{-2}
+			\cdot
+			\begin{pmatrix}
+				-1 & +1
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				x-1 \\
+				y+1
+			\end{pmatrix} \\
+			&= e^{-2} + 2e^{-2} \cdot \lreck{ -(x-1) + (y+1) } \\
+			&= e^{-2}(-2x + 2y + 5)
+		\end{align*}
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/differentiation.pdf}
+		}
+		\caption{Darstellung der Funktion $f(x,y)$ sowie ihrer Linearisierung $f_\text{lin}(x,y)$ um den Entwicklungspunkt $\vec{x}_0 = (1,-1)^T$, der in der Grafik rot eingezeichnet ist}
+	\end{figure}
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: $\vec{f}:\mathbb{R}^2 \to \mathbb{R}^3, (x,y) \mapsto (x^2+y^2, x, y)$\\
+	ges: $\diff \vec{f}(\vec{x}_0)$ mit $\vec{x}_0 = (1,-1)^T$; Linearisierung\\
+	\\
+	Das totale Differential einer vektorwertigen Funktion entspricht ihrer Jacobi-Matrix:
+		\begin{align*}
+			\diff \vec{f}(\vec{x}_0) = \underline{J}_{\vec{f}}(\vec{x}_0)
+		\end{align*}
+	
+	Diese ergibt sich als $(3 \times 2)$-Matrix wie folgt:
+		\begin{align*}
+			\underline{J}_{\vec{f}}(\vec{x}_0) =
+			\left.
+			\begin{pmatrix}
+				\frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y} \\[4pt]
+				\frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y} \\[4pt]
+				\frac{\partial f_3}{\partial x} & \frac{\partial f_3}{\partial y}
+			\end{pmatrix}
+			\right|_{(1,-1)}
+			=
+			\left.
 			\begin{pmatrix}
 				2x & 2y \\
 				1 & 0 \\
 				0 & 1
 			\end{pmatrix}
-		\end{align*}
-
-	Somit ergibt sich für die Linearisierung um den Punkt $\vec{x}_0 = (x_0, y_0)^T$:
-		\begin{align*}
-			\vec{f}(x,y) &\approx \vec{f}(\vec{x}_0) + \underline{J}_{\vec{f}}(\vec{x}_0) \cdot (\vec{x} - \vec{x}_0) \\
-			&=
+			\right|_{(1,-1)}
+			=
 			\begin{pmatrix}
-				x_0^2 + y_0^2 \\ x_0 \\ y_0
+				2 & -2 \\
+				1 & 0 \\
+				0 & 1
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen liefert das totale Differential:
+		\begin{align*}
+			\diff \vec{f}(1,-1) 
+			=
+			\begin{pmatrix}
+				2 & -2 \\
+				1 & 0 \\
+				0 & 1
+			\end{pmatrix}
+		\end{align*}
+	
+	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (1,-1)^T$:
+		\begin{align*}
+			\vec{f}(x,y) &\approx \vec{f}(1,-1) + \diff \vec{f}(1,-1) \cdot (\vec{x} - (1,-1)^T) \\
+			&= 
+			\begin{pmatrix}
+				1^2 + (-1)^2 \\
+				1 \\
+				-1
 			\end{pmatrix}
 			+
 			\begin{pmatrix}
-				2x_0 & 2y_0 \\
+				2 & -2 \\
 				1 & 0 \\
 				0 & 1
 			\end{pmatrix}
 			\cdot
 			\begin{pmatrix}
-				x - x_0 \\
-				y - y_0
+				x-1 \\
+				y+1
 			\end{pmatrix} \\
-			&=
+			&= 
 			\begin{pmatrix}
-				x_0^2 + y_0^2 \\ x_0 \\ y_0
+				2 \\
+				1 \\
+				-1
 			\end{pmatrix}
 			+
 			\begin{pmatrix}
-				2x_0(x-x_0) + 2y_0(y-y_0) \\
-				x-x_0 \\
-				y-y_0
+				\lreck{ 2(x-1) - 2(y+1) } \\
+				1(x-1) + 0(y+1) \\
+				0(x-1) + 1(y+1)
 			\end{pmatrix} \\
-			&=
+			&= 
 			\begin{pmatrix}
-				2x_0x + 2y_0y - x_0^2 - y_0^2 \\
+				2x - 2y - 2 \\
 				x \\
 				y
 			\end{pmatrix}
@@ -359,74 +513,81 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 			f:\mathbb{R}^3 &\to \mathbb{R}, \qquad (x,y,z) &&\mapsto x + yz
 		\end{alignat*}
 	
-	ges: $\diff(f \circ \vec{g})(t)$ mittels Kettenregel; Linearisierung\\
+	ges: $\diff(f \circ \vec{g})(t_0)$ mit $t_0=2$ mittels Kettenregel; Linearisierung\\
 	\\
-	Gemäß Kettenregel ergibt sich das totale Differential über
+	Gemäß Kettenregel ergibt sich das totale Differential über:
 		\begin{align*}
-			\diff(f \circ \vec{g})(t) &= \diff f(\vec{g}(t)) \circ \diff \vec{g}(t) \\
-			&\equiv \underline{J}_f(\vec{g}(t)) \cdot \underline{J}_{\vec{g}}(t),
+			\diff(f \circ \vec{g})(t_0) &= \diff f(\vec{g}(t_0)) \circ \diff \vec{g}(t_0) \\
+			&\equiv \underline{J}_f(\vec{g}(t_0)) \cdot \underline{J}_{\vec{g}}(t_0)
 		\end{align*}
-	wobei die totalen Differentiale im zweiten Schritt durch ihre Jacobi-Matrizen dargestellt wurden.\\
-	Letztere ergeben sich als $(1 \times 3)$- bzw. $(3 \times 1)$-Matrix wie folgt:	
+	
+	Bestimme die Jacobi-Matrizen. Gemäß der Dimensionen des entsprechenden Start- und Zielvektorraums handelt es sich um eine $(1 \times 3)$- bzw. $(3 \times 1)$-Matrix:	
 		\begin{align*}
-			\bullet \ \underline{J}_f(\vec{x}) &=
+			\bullet \ \underline{J}_f(\vec{g}(t_0)) &=
+			\left.
 			\begin{pmatrix}
 				\frac{\partial f}{\partial x} &
 				\frac{\partial f}{\partial y} &
 				\frac{\partial f}{\partial z}
 			\end{pmatrix}
+			\right|_{\vec{g}(t_0) = (cos \pi, \sin \pi, \pi)^T = (-1,0,\pi)^T}
 			=
-			\begin{pmatrix}
-				1 & z & y
-			\end{pmatrix} \\
-			\bullet \ \underline{J}_{\vec{g}}(t) &=
-			\begin{pmatrix}
-				\frac{\diff g_1}{\diff t} \\
-				\frac{\diff g_2}{\diff t} \\
-				\frac{\diff g_3}{\diff t}
-			\end{pmatrix}
-			=
-			\begin{pmatrix}
-				-\sin t \\
-				\cos t \\
-				1
-			\end{pmatrix}
-		\end{align*}
-	
-	Einsetzen liefert (unter Identifikation der $(1 \times 1)$-Matrix mit einem Skalar):
-		\begin{align*}
-			\diff(f \circ \vec{g})(t)
-			&=
 			\left.
 			\begin{pmatrix}
 				1 & z & y
 			\end{pmatrix}
-			\right|_{\vec{g}(t)}
-			\cdot
-			\begin{pmatrix}
-				-\sin t \\
-				\cos t \\
-				1
-			\end{pmatrix} \\
+			\right|_{(-1,0,\pi)^T} \\
 			&=
 			\begin{pmatrix}
-				1 & t & \sin t
+				1 & \pi & 0
+			\end{pmatrix} \\
+			\bullet \ \underline{J}_{\vec{g}}(t_0) 
+			&=
+			\left.
+			\begin{pmatrix}
+				\frac{\diff g_1}{\diff t}(t_0) \\
+				\frac{\diff g_2}{\diff t}(t_0) \\
+				\frac{\diff g_3}{\diff t}(t_0)
+			\end{pmatrix}
+			\right|_{t_0=\pi}
+			=
+			\left.
+			\begin{pmatrix}
+				-\sin t_0 \\
+				\cos t_0 \\
+				1
+			\end{pmatrix}
+			\right|_{t_0=\pi}
+			=
+			\begin{pmatrix}
+				0 \\
+				-1 \\
+				1
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen in das totale Differential liefert:
+		\begin{align*}
+			\diff(f \circ \vec{g})(\pi)
+			&=
+			\begin{pmatrix}
+				1 & \pi & 0
 			\end{pmatrix}
 			\cdot
 			\begin{pmatrix}
-				-\sin t \\
-				\cos t \\
+				0 \\
+				-1 \\
 				1
 			\end{pmatrix} \\
-			&= -\sin t + t\cos t + \sin t \\
-			&= t \cos t
+			&=
+			-\pi
 		\end{align*}
 	
-	Somit ergibt sich für die Linearisierung um den Punkt $t_0$:
+	Somit ergibt sich für die Linearisierung um den Punkt $t_0 = \pi$:
 		\begin{align*}
-			(f\circ\vec{g})(t) &\approx (f\circ\vec{g})(t_0) + \underline{J}_{f \circ \vec{g}}(t) \cdot (t-t_0) \\
-			&= \lr{ \cos t_0 + t_0 \sin t_0 } + t_0 \cos t_0 \cdot (t-t_0) \\
-			&= \cos t_0 \lr{ 1 - t_0^2 + t_0 t } + t_0 \sin t_0
+			(f\circ\vec{g})(t) &\approx (f\circ\vec{g})(\pi) + \diff(f \circ \vec{g})(\pi) \cdot (t-\pi) \\
+			&= -1 -\pi(t-\pi) \\
+			&= -\pi \cdot t + ( \pi^2 - 1 )
 		\end{align*}
 
 
@@ -438,7 +599,7 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 		\fbox{
 			\includegraphics[width=0.6\textwidth]{Grafiken/differentiation kettenregel.pdf}
 		}
-		\caption{Darstellung der verketteten Funktion $f(g(t))$ sowie dessen Linearisierung um den Entwicklungspunkt $t_0=2$}
+		\caption{Darstellung der verketteten Funktion $f(g(t))$ sowie dessen Linearisierung um den Entwicklungspunkt $t_0=\pi$}
 	\end{figure}
 
 
@@ -459,7 +620,7 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 			g:\mathbb{R}^2 \to \mathbb{R}, \qquad (x,y) \mapsto 2x - 3y \\
 		\end{align*}
 
-	ges: $\diff (f \cdot g)(\vec{x}_0)$ mit $\vec{x}_0 = (1,2)^T$; Linearisierung\\
+	ges: $\diff (f \cdot g)(\vec{x}_0)$ mit $\vec{x}_0 = (1,2)^T$ mittels Produktregel; Linearisierung\\
 	\\
 	Gemäß Produktregel bestimmt sich das totale Differential über:
 		\begin{align*}
@@ -820,25 +981,6 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 				\end{pmatrix}
 			\end{equation}
 	\end{itemize}
-
-
-\newpage
-
-
-\subsection{Funktionsdiskussion}
-Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensionale Funktionen mithilfe der Differential- und Grenzwertrechnung auf Nullpunkte, Extrem- und Wendepunkte sowie deren Verhalten an den Definitionsrändern untersucht werden.\\
-\\
-\fbox{Definitionen}
-	\begin{itemize}
-		\item \textbf{kritischer Punkt}\\
-		Ein \textit{kritischer Punkt} $\vec{x}^\star$ ist derjenige Punkt, für den der Gradient bzw. die Divergenz verschwindet:
-			\begin{align}
-				\vec{\nabla} f(\vec{x}) \stackrel{!}{=} \vec{0} \\
-				\vec{\nabla} \vec{f}(\vec{x}) \stackrel{!}{=} 0
-			\end{align}
-	
-		\item \textbf{•}
-	\end{itemize}
 	
 	
 \newpage
@@ -851,7 +993,7 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 	\item \textbf{Taylor-Reihe}\\
 	...
 		\begin{equation}
-			f(\vec{x}) = \sum_{k=0}^\infty D^{(k)}\vec{f}(\vec{x}_0)(\vec{x} - \vec{x}_0),
+			f(\vec{x}) = \sum_{k=0}^\infty D^{(k)}f(\vec{x}_0)(\vec{x} - \vec{x}_0),
 		\end{equation}
 	
 	mit dem sogenannten Differential $k$-ter Ordnung $D^{(k)}\vec{f}(\vec{x}_0)$.
@@ -860,13 +1002,24 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 	\item \textbf{Taylor-Polynom} (2. Ordnung)\\
 	...
 		\begin{align}
-			T_{\vec{f},\vec{x}_0,2}(\vec{x}) &= f(\vec{x}_0) + \underline{J}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) + \frac{1}{2} (\vec{x} - \vec{x}_0)^T \underline{H}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0),
+			T_{\vec{f},\vec{x}_0,2}(\vec{x}) &= f(\vec{x}_0) + \underline{J}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) + \frac{1}{2} (\vec{x} - \vec{x}_0)^T \underline{H}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) \\
+			&= f(\vec{x}_0) + \sum_{i=1}^n \frac{\partial f}{\partial x_i} \cdot (x_i - x_{0i}) + \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n \frac{\partial^2 f}{\partial x_i \partial x_j} (x_i - x_{0i}) (x_j - x_{0j})
 		\end{align}
 	
 	mit der Jacobi-Matrix $\underline{J}_{\vec{f}}(\vec{x}_0)$ und der Hesse-Matrix $\underline{H}_{\vec{f}}(\vec{x}_0)$.
+	
+	
+	\item \textbf{Hesse-Matrix}
+		\begin{equation}
+			\underline{H}_f(\vec{x}_0)
+			:=
+			\begin{pmatrix}
+				\frac{\partial^2f}{\partial x_1^2} & \dots & \frac{\partial^2f}{\partial x_1 \partial x_n} \\
+				\vdots & \ddots & \vdots \\
+				\frac{\partial^2 f}{\partial x_n \partial x_1} & \dots & \frac{\partial^2 f}{\partial x_n^2}
+			\end{pmatrix}
+		\end{equation}
 \end{itemize}
-
-
 
 
 \newpage
@@ -937,7 +1090,7 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 			\end{pmatrix}
 		\end{align*}
 
-	Somit folgt für das Taylor-Polynom:
+	Somit folgt für das Taylor-Polynom 2. Ordnung am Entwicklungspunkt $\vec{x}_0 = (0,0)^T$:
 		\begin{align*}
 			T_{f,(0,0),2}(x,y) &= 1 +
 			\begin{pmatrix}
@@ -971,11 +1124,60 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.45\textwidth]{Grafiken/Ana II Mehrdimensionale Taylor-Entwicklung.pdf}
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/mehrdimensionale taylor-entwicklung.pdf}
+		}
+		\caption{Darstellung der Funktion $f(x,y) = e^{xy}$ und dessen Taylor-Polynom 2. Ordnung $T_{f,(0,0),2}(x,y) = 1 + xy$ mit dem Entwicklungspunkt $\vec{x}_0 = (0,0)^T$}
 	\end{figure}
 \hrule
 }
 
+
+\newpage
+
+
+\subsection{Lokale Extrema skalarer Abbildungen}
+Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensionale Funktionen mithilfe der Differential- und Grenzwertrechnung auf Nullpunkte, Extrem- und Wendepunkte sowie deren Verhalten an den Definitionsrändern untersucht werden.\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{kritischer Punkt}\\
+		Ein \textit{kritischer Punkt} $\vec{x}^\star$ ist derjenige Punkt, für den der Gradient bzw. die Divergenz verschwindet:
+			\begin{equation}
+				\vec{\nabla} f(\vec{x}) \stackrel{!}{=} \vec{0}
+			\end{equation}
+	
+	
+		\item \textbf{lokales Minimum/Maximum/Sattelpunkt}\\
+		Aus den Eigenwerten der Hesse-Matrix lässt sich wie folgt zuordnen, ob es sich bei einem kritischen Punkt $\vec{x}^\star$ um ein lokales Minimum, lokales Maximum oder einen Sattelpunkt handelt:
+			\begin{equation}
+				\begin{cases}
+					\forall \lambda_i: \lambda_i < 0, & \text{lokales Maximum} \\
+					\forall \lambda_i: \lambda_i > 0, & \text{lokales Minimum} \\
+					\text{min. 1 $\lambda_i > 0$ und 1 $\lambda_j < 0$}, & \text{Sattelpunkt} \\
+					\text{min. 1 $\lambda_i = 0$}, & \text{keine Aussage}
+				\end{cases}
+			\end{equation}
+	\end{itemize}
+
+
+\fbox{Algorithmus}
+	\begin{enumerate}
+		\item \textbf{kritische Punkte bestimmen}
+		
+	
+		\item \textbf{allgemeine Hesse-Matrix bestimmen}
+		
+		
+		\item \textbf{Eigenwerte der Hesse-Matrix eines kritischen Punkts bestimmen}
+		
+		
+		\item \textbf{Zuordnung lokales Minimum/Maximum/Sattelpunkt}
+		
+		
+		\item \textbf{Wiederhole 3. für nächsten kritischen Punkt}
+	\end{enumerate}
+	
 
 \newpage
 
@@ -985,68 +1187,80 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 	\fbox{Beispiel}\\
 	geg: $f(x,y) = x^2+y^2+xy+1$\\
 	\\
-	Finde zunächst die kritischen Punkte. Berechne also den Gradienten und setze ihn null.
+	Bitte zunächst die kritischen Punkte:
 		\begin{align*}
-			f'(x,y) &=
+			\vec{\nabla}f 
+			&=
 			\begin{pmatrix}
-				\partial_x f(x,y)\\
-				\partial_y f(x,y)
+				\frac{\partial f}{\partial x} \\
+				\frac{\partial f}{\partial y}
 			\end{pmatrix}
 			=
 			\begin{pmatrix}
-				2x + y\\
+				2x + y \\
 				2y + x
 			\end{pmatrix}
 			\stackrel{!}{=}
-			\begin{pmatrix}
-				0\\
-				0
-			\end{pmatrix}
+			\vec{0} \\
+			\Leftrightarrow
+			&\phantom{=}
+			\begin{cases}
+				2x + y &= 0 \\
+				2y + x &= 0
+			\end{cases}
 		\end{align*}
 	
-	Dies wird erfüllt für den Punkt $a = (0,0)$.\\
-	Berechne also die Hesse-Matrix für diesen Punkt.
+	Dieses Gleichungssystem hat offensichtlich nur den kritischen Punkt $\vec{x}^\star = (0,0)^T$ als Lösung.\\
+	\\
+	Bestimme die Hesse-Matrix am kritischen Punkt:
 		\begin{align*}
-			Hf(x,y) &=
+			\underline{H}_f(0,0)
+			&=
+			\left.
 			\begin{pmatrix}
-				\partial_x^2f(0,0) & \partial_x\partial_y f(x,y)\\
-				\partial_y^2f(0,0) & \partial_y\partial_x f(x,y)		
+				\frac{\partial^2f}{\partial x^2} & \frac{\partial^2f}{\partial x \partial y} \\
+				\frac{\partial^2f}{\partial x \partial y} & \frac{\partial^2f}{\partial y^2}
 			\end{pmatrix}
+			\right|_{(0,0)}
 			=
+			\left.
 			\begin{pmatrix}
-				2 & 1\\
-				1 & 2
-			\end{pmatrix}\\
-			\Rightarrow \braket{x, Hf(x,y)x} &=
-			\begin{pmatrix}
-				x & y
-			\end{pmatrix}
-			\begin{pmatrix}
-				2 & 1\\
+				2 & 1 \\
 				1 & 2
 			\end{pmatrix}
-			\begin{pmatrix}
-				x\\
-				y
-			\end{pmatrix}
+			\right|_{(0,0)}
 			=
 			\begin{pmatrix}
-				x & y
+				2 & 1 \\
+				1 & 2
 			\end{pmatrix}
-			\begin{pmatrix}
-				2x + y\\
-				2y + x
-			\end{pmatrix}
+		\end{align*}
+
+	Bestimme die Eigenwerte der Hesse-Matrix mittels charakteristischem Polynom:
+		\begin{align*}
+			\det(\underline{H}_f(0,0) - \lambda \mathbb{1}_2) &=
+			\begin{vmatrix}
+				2 - \lambda & 1 \\
+				1 & 2 - \lambda
+			\end{vmatrix}
 			=
-			2x^2 + yx + xy + 2y^2 = \\
-			&= (x + y)^2 + x^2 + y^2 > 0
+			(2-\lambda)^2 - 1
+			=
+			\lambda^2 - 4\lambda + 3 \stackrel{!}{=} 0 \\
+			\Rightarrow \lambda_{1,2} &= -\frac{-4}{2} \pm \sqrt{ \lr{ \frac{-4}{2} }^2 - 3 } = 2 \pm \sqrt{ \frac{16}{4} - \frac{12}{4} } = 2 \pm 1
 		\end{align*}
 	
-	Somit ist $a=(0,0)$ ein lokales Minimum.
+	Die Eigenwerte sind somit $\lambda_1 = 3, \lambda_2 = 1$.\\
+	\\
+	Da alle Eigenwerte positiv sind, handelt es sich bei $\vec{x}^\star = (0,0)^T$ um ein lokales Minimum.
+	
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.45\textwidth]{Grafiken/Ana II Lokale Extrema.pdf}
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/lokale extrema.pdf}
+		}
+		\caption{Darstellung der Funktion $f(x,y) = x^2 + y^2 + xy + 1$ sowie dem kritischen Punkt}
 	\end{figure}
 \hrule
 }
@@ -1055,72 +1269,50 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 \newpage
 
 
-\subsection{Lagrange-Multiplikatoren}
-Betrachte eine Funktion $g$, die unter $m$ Nebenbedingungen $f_i$ extremal, d.h. minimal oder maximal, werden soll.\\
+\subsection{Methode der Lagrange-Multiplikatoren}
+Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $f:\mathbb{R}^n \to \mathbb{R}, (x_1, ..., x_n) \mapsto f(x_1, ..., x_n)$ unter $m$ Nebenbedingungen $g_1(x_1, ..., x_n) = 0, ..., g_m(x_1, ..., x_n) = 0$ zu minimieren/maximieren.\\
 \\
-Die hinreichende Bedingung für Extremalität ist
-	\begin{enumerate}
-		\item Verschwinden des Gradienten (notwendige Bedingung)
-			\begin{equation}
-				\nabla G := \nabla g - \sum_{i=1}^m \lambda_i \nabla f_i = 0
-			\end{equation}
-		
-		\item Für alle Vektoren $v$, die senkrecht auf dem Gradienten an der Extremalstelle stehen, gilt
-			\begin{equation}
-				\braket{v,HG(z^\star) v}
-				\begin{cases}
-					> 0, & \text{Minimum}\\
-					< 0, & \text{Maximum}
-				\end{cases}
-			\end{equation}
-	\end{enumerate}
-
-
 \fbox{Algorithmus}
 	\begin{enumerate}
-		\item \textbf{Funktionen aufstellen}\\
-		Stelle die zu minimierende (maximierende) Funktion $g$, die Nebenbedingungen $f_i$, sowie die Funktion
+		\item \textbf{Lagrange-Funktion formulieren}
 			\begin{equation}
-				G = g - \sum_{i=1}^m \lambda_i f_i
-			\end{equation}
-		auf.
-
-
-		\item \textbf{Notwendige Bedingung für Extremalität}\\
-		Setze $g$ und die $f_i$ in die Gl.
-			\begin{equation}
-				\nabla G = \nabla g - \sum_{i=1}^m \lambda_i \nabla f_i = 0
-			\end{equation}
-
-		 ein und gewinne daraus durch Elimination der Lagrange-Multiplikatoren $\lambda_i$ und Verwendung der Nebenbedingung(en)
-		 	\begin{equation}
-				 f_i = 0
-		 	\end{equation}
-
-		die lokale(n) Extremstelle(n) $z^\star = (x^\star,y^\star,...)$.
-
-
-		\item \textbf{Lagrange-Multiplikatoren}\\
-		Bestimme die zu den Extremalstellen $z^\star$ gehörenden Lagrange-Multiplikatoren.
-
-
-		\item \textbf{Senkrechte Vektoren zu $\nabla f_i$}\\
-		Bestimme die zum Gradienten der Nebenbedingungen $f_i$ an der Extremalstelle $z^\star$ senkrechten Vektoren $v$ über die Bedingung
-			\begin{align*}
-				\braket{v,\nabla f(z^\star)} = 0
-			\end{align*}	
-
-
-		\item \textbf{Hesse-Matrix}\\
-		Bestimme die Hesse-Matrix
-			\begin{equation}
-				HG(z^\star)
+				\mathcal{L}(\vec{x},\lambda_1, ..., \lambda_m) := f(\vec{x}) - \sum_{i=1} \lambda_i^m g_i(\vec{x}),
 			\end{equation}
 		
-		und berechne
-			\begin{equation}
-				\braket{v,HG(z^\star) v}
-			\end{equation}
+		mit den sogenannten \textit{Lagrange-Multiplikatoren} $\lambda_i$.
+
+		
+		\item \textbf{Gradienten der Lagrange-Funktion bestimmen}
+			\begin{align*}
+				\vec{\nabla}\mathcal{L}(\vec{x},\lambda_1, ..., \lambda_m)
+			\end{align*}
+		
+		
+		\item \textbf{Gleichungssystem notieren}\\
+		Schreibe das Gleichungssystem, bestehend aus allen zu null gesetzten partiellen Ableitungen der Lagrange-Funktion sowie allen Nebenbedingungen auf:
+			\begin{align*}
+				\begin{cases}
+					\frac{\partial \mathcal{L}}{\partial x_1}(\vec{x},\lambda_1, ..., \lambda_m) & \stackrel{!}{=} 0 \\
+					\vdots & \vdots \\
+					\frac{\partial \mathcal{L}}{\partial x_n}(\vec{x},\lambda_1, ..., \lambda_m) & \stackrel{!}{=} 0 \\
+					g_1(\vec{x}) &= 0 \\
+					\vdots & \vdots \\
+					g_m(\vec{x}) &= 0
+				\end{cases}
+			\end{align*}
+		
+		
+		\item \textbf{Gleichungssystem nach $\vec{x}^\star$ lösen}\\
+		Zweckmäßig: Eleminiere alle Lagrange-Multiplikatoren $\lambda_i$ und finde die kritischen Punkte $\vec{x}_j^\star$. Bestimme anschließend für jeden kritischen Punkt $\vec{x}_i^\star$ separat die dazugehörigen Lagrange-Multiplikatoren $\lambda_i^{(j)}$
+		
+		
+		{\color{red}
+		\item \textbf{Vektor senkrecht zu Nebenbedingung-Gradienten bestimmen}
+		
+		
+		\item \textbf{Hesse-Matrix an $\vec{x}^\star$}\\
+		Bestimme schließlich mittels Hesse-Matrix, ob es sich bei den $\vec{x}^\star$ um Minima oder Maxima der Funktion $f$ handelt.
+		}
 	\end{enumerate}
 
 
@@ -1130,28 +1322,32 @@ Die hinreichende Bedingung für Extremalität ist
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $g(x,y) = xy + 14$, $f(x,y) = x^2 + y^2 - 18$\\
+	geg: $f(x,y) = xy + 14$, $g_1(x,y) = x^2 + y^2 - 18$\\
 	\\
-	Stelle zunächst $G(x,y)$ auf
-		$$G(x,y) = xy + 14 - \lambda(x^2 + y^2 - 18)$$
+	Stelle zunächst die Lagrange-Funktion auf:
+		$$\mathcal{L}(x,y,\lambda) = xy + 14 - \lambda(x^2 + y^2 - 18)$$
 	
-	Bestimme nun die Extremalstellen über 
+	Bestimme den Gradienten der Lagrange-Funktion: 
 		\begin{align*}
-			\nabla G(x,y) &=
+			\vec{\nabla} \mathcal{L}(x,y,\lambda) &=
 			\begin{pmatrix}
-				\partial_x G(x,y)\\
-				\partial_y G(x,y)
+				\partial_x \mathcal{L}(x,y,\lambda)\\
+				\partial_y \mathcal{L}(x,y,\lambda)
 			\end{pmatrix}
 			=
 			\begin{pmatrix}
 				y - 2\lambda x\\
 				x - 2\lambda y
 			\end{pmatrix}
-			\stackrel{!}{=}
-			\begin{pmatrix}
-				0\\
-				0
-			\end{pmatrix}
+		\end{align*}
+	
+	Das Gleichungssystem lautet:
+		\begin{align*}
+			\begin{cases}
+				y - 2\lambda x &\stackrel{!}{=} 0 \\
+				x - 2\lambda y &\stackrel{!}{=} 0 \\
+				x^2 + y^2 - 18 &\stackrel{!}{=} 0
+			\end{cases}
 		\end{align*}
 	
 	Eliminiere $\lambda$
@@ -1169,6 +1365,8 @@ Die hinreichende Bedingung für Extremalität ist
 			\frac{y}{2x} = \frac{x}{2y}
 			\Leftrightarrow
 			x^2 = y^2
+			\Leftrightarrow
+			x = \pm y
 		\end{align*}
 	
 	Verwende nun die Nebenbedingung $f=0$, um die Extremalstellen final zu bestimmen.
@@ -1176,92 +1374,76 @@ Die hinreichende Bedingung für Extremalität ist
 			x^2 + y^2 - 18 &= 0 \Leftrightarrow x^2 + x^2 -18 = 0 \Leftrightarrow x = \pm 3
 		\end{align*}
 	
-	Somit sind die Extremalstellen $z_1^\star = (3,3), z_2^\star = (-3,3), z_3^\star = (3,-3), z_4^\star = (-3,-3)$.\\
-	Die dazugehörigen Lagrange-Multiplikatoren sind
+	Somit sind die Extremalstellen $\vec{x}_1^\star = (3,3)^T, \vec{x}_2^\star = (-3,3)^T, \vec{x}_3^\star = (3,-3)^T, \vec{x}_4^\star = (-3,-3)^T$.\\
+	\\
+	Die dazugehörigen Lagrange-Multiplikatoren ergeben sich durch Umstellen der 1. oder 2. Gleichung des Gleichungssystems:
 		\begin{align*}
-			\lambda_1 = \lambda_4 &= \frac{3}{2\cdot 3} = \frac{1}{2}\\
-			\lambda_2 = \lambda_3 &= -\frac{3}{2\cdot 3} = -\frac{1}{2}
+			\Leftrightarrow \lambda &= \frac{y}{2x}
+		\end{align*}
+	
+	Somit ergibt sich für die Lagrange-Multiplikatoren der Extremalstellen $\vec{x}_i^\star$:
+		\begin{align*}
+			\lambda_1^\star = \frac{1}{2}, \qquad \lambda_2^\star = -\frac{1}{2}, \qquad \lambda_3^\star= -\frac{1}{2}, \qquad \lambda_4^\star = \frac{1}{2}
 		\end{align*}
 
-	Bestimme nun die zu den Gradienten an den Extremalstellen senkrechten Vektoren.
+	Bestimme nun die Hesse-Matrix der Abbildung $f$ an einem kritischen Punkt:
 		\begin{align*}
-			\bullet \braket{v, \nabla f(3,3)} =
-			\begin{pmatrix}
-				v_1 & v_2
-			\end{pmatrix}
-			\cdot
+			\underline{H}_f(\vec{x}^\star,\lambda^\star) &=
 			\left.
 			\begin{pmatrix}
-				2x\\
-				2y
+				\frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial x^2} & \frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial y \partial x} \\
+				\frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial x \partial y}  & \frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial y^2}
 			\end{pmatrix}
-			\right|_{(\pm 3,\pm 3)}
-			=
-			\pm 6v_1 + \pm 6v_2 \stackrel{!}{=} 0 \\
-			\Rightarrow v_1 &= v_2\\
-			\bullet \braket{v, \nabla f(3,3)} =
-			\begin{pmatrix}
-				v_1 & -v_2
-			\end{pmatrix}
-			\cdot
-			\left.
-			\begin{pmatrix}
-				2x\\
-				2y
-			\end{pmatrix}
-			\right|_{(\pm 3,\mp 3)}
-			=
-			\pm 6v_1 \mp 6v_2 \stackrel{!}{=} 0\\
-			\Rightarrow v_1 &= v_2
-		\end{align*}
-	
-	
-	Bestimme die Hesse-Matrix
-		\begin{align*}
-			HG(x,y) &=
-			\begin{pmatrix}
-				\partial_x^2 G(x,y) & \partial_x\partial_y G(x,y) \\
-				\partial_y\partial_x G(x,y)  & \partial_y^2 G(x,y) 
-			\end{pmatrix}
+			\right|_{\vec{x}^\star,\lambda^\star}
 			=
 			\begin{pmatrix}
-				-2\lambda & 1 \\
-				1 & -2\lambda
+				-2\lambda^\star & 1 \\
+				1 & -2\lambda^\star
 			\end{pmatrix}
 		\end{align*}
-	
-	Bestimme, ob die Extremalstellen Minima oder Maxima sind.
-		\begin{align*}
-			\bullet \braket{v, HG(3,3) v} = \braket{v, HG(-3,-3) v} &=
-			\begin{pmatrix}
-				v_1 & -v_1
-			\end{pmatrix}
-			\cdot
-			\begin{pmatrix}
-				-2\frac{1}{2} & 1\\
-				1 & -2\frac{1}{2}
-			\end{pmatrix}
-			=
-			-2v_1^2 < 0\\
-			\bullet \braket{v, HG(-3,3) v} = \braket{v, HG(3,-3) v} &=
-			\begin{pmatrix}
-				v_1 & v_1
-			\end{pmatrix}
-			\cdot
-			\begin{pmatrix}
-				-2\lr{-\frac{1}{2}} & 1\\
-				1 & -2\lr{-\frac{1}{2}}
-			\end{pmatrix}
-			=
-			2v_1^2 > 0
-		\end{align*}
-	
-	Somit sind $(3,3),(-3,-3)$ Maxima, während $(-3,3),(3,-3)$ Minima.
+
+
+\newpage
+
+
+\textcolor{red}{ERGÄNZEN Vektor senkrecht zum Gradienten}
+\\
+%	Da die Hesse-Matrix lediglich von den Lagrange-Multiplikatoren abhängt und diese für $\vec{x}_1^\star$ und $\vec{x}_4^\star$ bzw. $\vec{x}_2^\star$ und $\vec{x}_3^\star$ identisch sind, genügt es jeweils einen kritischen Punkt des jeweiligen Paars zu untersuchen:
+%		\begin{align*}
+%			\bullet \ \underline{H}_f(\vec{x}_1^\star, \lambda_1^\star)
+%			&=
+%			\begin{pmatrix}
+%				-2 \cdot \frac{1}{2} & 1 \\
+%				1 & -2 \cdot \frac{1}{2}
+%			\end{pmatrix}
+%			=
+%			\begin{pmatrix}
+%				-1 & 1 \\
+%				1 & -1
+%			\end{pmatrix} \\
+%			\Rightarrow \det( \underline{H}_f(\vec{x}_1^\star, \lambda_1^\star) ) - \tilde{\lambda} \cdot \mathbb{1}_{2 \times 2} )
+%			&=
+%			\begin{vmatrix}
+%				-1 - \tilde{\lambda} & 1 \\
+%				1 & -1 - \tilde{\lambda}
+%			\end{vmatrix}
+%			=
+%			(-1 - \tilde{\lambda})^2 - 1
+%			= \tilde{\lambda}^2 - 2 \tilde{\lambda} + 1 - 1 \\
+%			&= \tilde{\lambda}(\tilde{\lambda} - 2) \\
+%			\Rightarrow \tilde{\lambda}_{1,2} &= 0, 2 \\
+%			\bullet \ \underline{H}_f(\vec{x}_2^\star, \lambda_2^\star) &= ...
+%		\end{align*}
+
+	Somit sind $\vec{x}_1^\star = (3,3), \vec{x}_4^\star = (-3,-3)$ lokale Maxima und $\vec{x}_2^\star = (-3,3), \vec{x}_3^\star = (3,-3)$ lokale Minima.
 	
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.75\textwidth]{Grafiken/Ana II Lokale Extrema mit Nebenbedingungen.pdf}
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/Ana II Lokale Extrema mit Nebenbedingungen.pdf}
+		}
+		\caption{Darstellung der Funktion $f(x,y)$, der Nebenbedingung $g(x,y) = 0$ sowie der kritischen Punkte $\vec{x}_i^\star$}
 	\end{figure}
 \hrule
 }
@@ -1273,30 +1455,54 @@ Die hinreichende Bedingung für Extremalität ist
 
 \section{Integralrechnung im $\mathbb{R}^n$}
 \subsection{Definition}
-...\\
-\\
 \fbox{Definitionen}
 	\begin{itemize}
-		\item \textbf{•}
+		\item \textbf{Quader}\\
+		...
+			\begin{equation}
+				Q := \bigtimes_{i=1}^n [a_i,b_i)
+			\end{equation}
 	
-		\item \textbf{•}
+	
+		\item \textbf{Volumen}\\
+		...
+			\begin{equation}
+				\text{Vol}(Q) = \prod_{i=1}^n (b_i-a_i)
+			\end{equation}
+		
+		
+		\item \textbf{Treppenfunktion}\\
+		...
+			\begin{equation}
+				...
+			\end{equation}
+		
+		
+		
+		\item \textbf{Riemann-Integral}\\
+		...
+			\begin{equation}
+				\int_{\mathbb{R^n}} f(x) \, \diff^n x = \sum_{j=1}^N c_j \cdot \text{Vol}(Q_j),
+			\end{equation}
+		
+		wobei $N$ die Anzahl der Quader im Integrationsgebiet ist.
 	\end{itemize}
 
 
-\fbox{Resultate}
+\fbox{Rechentechniken}
 	\begin{itemize}
-		\item \textbf{Rotationsvolumen}\\
-		Das Volumen eines Rotationskörpers, der durch die Rotation der Funktion $r:[a,b]\to \mathbb{R}, x\mapsto r(x)$ um die $x$-Achse erzeugt wird, ist
+		\item \textbf{Vertauschungsregel (Satz von Fubini)}\\
+		...
 			\begin{equation}
-				\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x
+				...
 			\end{equation}
-		
-		{\color{red}
-		Die Oberfläche eines Rotationskörpers ergibt sich aus
+
+	
+		\item \textbf{Koordinatentransformation}\\
+		Sei $\vec{\Phi}:\mathbb{R}^n \to \mathbb{R}^n, \vec{u} \mapsto \Phi(\vec{u}) = \vec{x}$ eine Abbildung, die die neuen Koordinaten $\vec{u}$ auf die alten $\vec{x}$ abbildet. Dann kann das Integral im $\vec{x}$-Raum wie folgt im $\vec{u}$-Raum berechnet werden:
 			\begin{equation}
-				\text{surf}(K) = 2\pi \int_a^b r(x)\cdot \sqrt{1 + r'(x)^2}\,\diff x
+				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^n} f( \vec{\Phi}(\vec{u}) ) \cdot | \det \underline{J}_{\vec{\Phi}}(\vec{u}) | \, \diff^n u
 			\end{equation}
-		}
 	\end{itemize}
 
 
@@ -1306,12 +1512,96 @@ Die hinreichende Bedingung für Extremalität ist
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	Berechne den Rotationskörper, der durch die Rotation der Fläche $\{(x,y,z)\in \mathbb{R}^3, x\in[0,8], y\in[0,\sqrt[3]{x}], z=0\}$ um die $x$-Achse entsteht.\\
+	ges: $I = \int_{\mathbb{R}^2} e^{-\alpha (x^2 + y^2)} \, \diff^2 x$ mittels Koordinatentransformation \\
 	\\
-	Für die zu rotierende Funktion gilt $r(x) = y = \sqrt[3]{x}$ und dessen Grenzen $r:[0,8]\to\mathbb{R}$.
+	Transformiere die kartesischen Koordinaten in Polarkoordinaten. Das zugehörige kommutative Diagramm sieht wie folgt aus:
 		\begin{align*}
-			\text{vol}(K) &= \pi \int_0^8 (\sqrt[3]{x})^2\,\diff x = \pi \int_0^8 x^{3/2}\,\diff x = \pi \frac{3}{5} \left. x^{\frac{5}{3}} \right|_0^8 = \pi \frac{3}{5} 8^{\frac{5}{3}} = \pi \frac{3}{5} (2^3)^{\frac{5}{3}} = \\
-			&= \pi \frac{3}{5} 2^5 = \frac{96\pi}{5}
+			\begin{matrix}
+				\mathbb{R}_\mathcal{P}^2 & \stackrel{\vec{\Phi}}{\longrightarrow} & \mathbb{R}_\mathcal{K}^2 &\stackrel{f}{\longrightarrow} & \mathbb{R} \\
+				\begin{pmatrix}
+					r \\
+					\varphi
+				\end{pmatrix}				
+				& \mapsto
+				&
+				\vec{\Phi}(r,\varphi)
+				=
+				\begin{pmatrix}
+					r\cos\varphi \\
+					r\sin\varphi
+				\end{pmatrix}				
+				=
+				\begin{pmatrix}
+					x \\
+					y
+				\end{pmatrix}
+				& \mapsto & f(x,y) = e^{-\alpha(x^2 + y^2)}
+			\end{matrix}
+		\end{align*}
+
+	Bestimme die Jacobi-Matrix der Abbildung $\Phi$ sowie dessen Determinante:
+		\begin{align*}
+			\underline{J}_{\vec{\Phi}}(r,\varphi)
+			&=
+			\begin{pmatrix}
+				\frac{\partial x}{\partial r} & \frac{\partial x}{\partial \varphi} \\
+				\frac{\partial y}{\partial r} & \frac{\partial y}{\partial \varphi}
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				\cos\varphi & -r\sin\varphi \\
+				\sin\varphi & r\cos\varphi
+			\end{pmatrix} \\
+			\Rightarrow \det \underline{J}_{\vec{\Phi}}(r,\varphi) &= r^2\cos^2\varphi + r\sin^2\varphi = r \underbrace{\cos^2\varphi + \sin^2\varphi}_{=1} = r
+		\end{align*}
+	
+	Einsetzen in die Formel der Koordinatentransformation ergibt:
+		\begin{align*}
+			I = \int_{-\infty}^{+\infty} e^{-\alpha(x^2 + y^2)} \, \diff x \diff y &= \int_{0}^{2\pi} \int_0^{\infty} e^{-\alpha r^2} \cdot |\det \underline{J}_\Phi(r,\varphi)| \, \diff r \diff \varphi \\
+		&= \int_0^{2\pi} \diff \varphi \cdot \int_0^\infty e^{-\alpha r^2} \cdot r \, \diff r
+		\end{align*}
+	
+	Substituiere $u = r^2$ im eindimensionalen Integral:
+		\begin{align*}
+			\Rightarrow I &= 2\pi \cdot \int_0^\infty e^{-\alpha u} \, \lr{ \frac{\diff u}{2} } = \pi \cdot \lreck{ \frac{1}{-\alpha} e^{-\alpha u} }_0^\infty = \frac{\pi}{\alpha}
+		\end{align*}
+\hrule
+}
+
+
+\newpage
+
+
+\subsection{Rotationsvolumen}
+...\\
+\\
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Rotationsvolumen}\\
+		Das Volumen eines Rotationskörpers, der durch die Rotation der Funktion $r:[a,b]\to \mathbb{R}, x\mapsto r(x)$ um die $x$-Achse erzeugt wird, ist
+			\begin{equation}
+				V = \pi \cdot \int_a^b r^2(x)\,\diff x
+			\end{equation}
+		
+		{\color{red}
+		\item \textbf{Oberfläche}\\
+		Die Oberfläche eines Rotationskörpers ergibt sich mittels:
+			\begin{equation}
+				A = 2\pi \cdot \int_a^b r(x)\cdot \sqrt{1 + r'(x)^2}\,\diff x
+			\end{equation}
+		}
+	\end{itemize}
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: $r:[0,8] \subset \mathbb{R} \to \mathbb{R}, x \mapsto r(x) = \sqrt[3]{x} = y$\\
+	ges: Rotationsvolumen $V$ für Rotation um $x$-Achse\\
+	\\
+	Das Rotationsvolumen ergibt sich mittels:
+		\begin{align*}
+			V &= \pi \cdot \int_0^8 (\sqrt[3]{x})^2\,\diff x = \pi \int_0^8 x^{3/2}\,\diff x = \pi \frac{3}{5} \left. x^{\frac{5}{3}} \right|_0^8 = \pi \frac{3}{5} 8^{\frac{5}{3}} = \pi \frac{3}{5} (2^3)^{\frac{5}{3}} = \pi \frac{3}{5} 2^5 = \frac{96\pi}{5}
 		\end{align*}
 		
 	\begin{figure}[H]
@@ -1331,7 +1621,10 @@ Die hinreichende Bedingung für Extremalität ist
 	zz: $\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x$
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.8\textwidth]{Grafiken/Ana II Rotationskörper Herleitung.pdf}
+		\fbox{
+			\includegraphics[width=0.8\textwidth]{Grafiken/Ana II Rotationskörper Herleitung.pdf}
+		}
+		\caption{Skizzen zur Veranschaulichung der Herleitung zum Rotationsvolumen}
 	\end{figure}
 
 
@@ -1354,37 +1647,6 @@ Die hinreichende Bedingung für Extremalität ist
 
 \hrule
 }
-
-
-\newpage
-
-
-\subsection{Rechentechniken}
-	\begin{itemize}
-		\item \textbf{Vertauschung von Integration und Differentiation}\\
-		Für überall stetige und in $y$ partiell differenzierbare Funktionen $f$ gilt
-			\begin{equation}
-				\frac{\partial}{\partial y_k} \int_Q f(x,y)\, \diff x\diff y = \int_Q \frac{\partial f}{\partial y_k}(x,y)\, \diff x\diff y
-			\end{equation}
-		
-		
-		\item \textbf{Satz von Fubini (Vertauschung von Integralen)}\\
-		Die Integrationsreihenfolge darf bei der Integration über kompakte Quader \textcolor{gruen}{(d.h. abgeschlossen und beschränkte Quader, z.B. $[a,b], [c,d]$)} vertauscht werden darf
-			\begin{align}
-				\int_{[a,b]\times [c,d]} f(x,y)\, \diff x\diff y &= \int_a^b \lr{ \int_c^d f(x,y)\,\diff y }\diff x = \int_c^d \lr{ \int_a^b f(x,y)\,\diff x }\diff y
-			\intertext{bzw. allgemeiner für zwei Quader $Q_1\in\mathbb{R}^p, Q_2\in\mathbb{R}^q$}
-				\int_{Q_1\times Q_2} f(x,y)\, \diff^{p\times q} (x,y) &= \int_{Q_1} \lr{ \int_{Q_2} f(x,y)\,\diff^q y }\diff^p x = \int_{Q_2} \lr{ \int_{Q_1} f(x,y)\,\diff^p  }\diff^q y 
-			\end{align}
-		
-		
-		\item \textbf{Transformationssatz}\\
-		Sei $\varphi: U\to V, u\mapsto \varphi(u)$ eine Koordinatentransformation und $f:V$ eine stetige Funktion
-			\begin{equation}
-				\int_V f(x) \diff^n x = \int_U f(\varphi(u)) \cdot |\det J_\varphi(u)|\, \diff^n u
-			\end{equation}
-	\end{itemize}
-
-	\textcolor{gruen}{Notation: $U$: Vektorraum der substituierten Variablen mit Elementen $u$; $V$: Vektorraum der Koordinaten zu Beginn mit Elementen $x$; $\varphi$: Funktion, die die substituierten Elemente auf die Elemente zu Beginn abbildet.}
 
 
 \newpage
@@ -1462,7 +1724,7 @@ Die hinreichende Bedingung für Extremalität ist
 		mit dem sog. skalaren Bogenelement $\diff s$.
 		
 	
-		\item \textbf{Kurvenintegral (vektorielle Abbildung)}	
+		\item \textbf{Kurvenintegral (vektorwertige Abbildung)}	
 			\begin{equation}
 				\int_C f \, \diff s := \int_a^b \braket{f(\alpha(t)),\dot{\alpha}(t)}\,\diff t
 			\end{equation}
@@ -1531,7 +1793,7 @@ Die hinreichende Bedingung für Extremalität ist
 \newpage
 
 
-\section{Appendix: Visualisierung mittels Mathematica}
+\section{Appendix A: Visualisierung mittels Mathematica}
 	\begin{table}[H]
 		\centering
 		\caption{Einige Befehle zur Visualisierung mehrdimensionaler Funktionen}
@@ -1539,13 +1801,13 @@ Die hinreichende Bedingung für Extremalität ist
 			\hline\hline
 				\texttt{Plot3D[f[x,y], \{x,xmin,xmax\},\{y,ymin,max\}]} & Stellt eine skalare Funktion mit 2 Argumenten dar \\
 			\hline
-				\texttt{VectorPlot3D[\{$f_1(x,y,z)$, $f_2(x,y,z)$, $f_3(x,y,z)$\}, \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Stellt eine dreidimensionale vektorielle Funktion $\vec{f}(x,y,z)$ mit bis zu 3 Variablen dar \\
+				\texttt{VectorPlot3D[\{$f_1(x,y,z)$, $f_2(x,y,z)$, $f_3(x,y,z)$\}, \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Stellt eine vektorwertige Funktion mit bis zu 3 Argumenten $\vec{f}(x,y,z)$ dar \\
 			\hline
 				\texttt{DensityPlot3D[f(x,y,z), \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Stellt eine skalare Funktion mit bis zu 3 Variablen $f(x,y,z)$ dar \\
 			\hline
 		\texttt{SliceDensityPlot3D[f(x,y,z),cond, \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Erstellt einen Querschnitt des DensityPlot3D gemäß der Bedingung \texttt{cond} (z.B. \texttt{x==0})\\
 			\hline
-				\texttt{ParametricPlot3D[\{$f_1(t)$,$f_2(t)$,$f_3(t)$\}, \{t,tmin,tmax\}]} & Stellt die Trajektorie einer vektoriellen Funktion mit einem Argument dar\\
+				\texttt{ParametricPlot3D[\{$f_1(t)$,$f_2(t)$,$f_3(t)$\}, \{t,tmin,tmax\}]} & Stellt die Trajektorie einer vektorwertigen Funktion mit einem Argument dar\\
 			\hline\hline
 		\end{tabularx}
 	\end{table}
@@ -1559,6 +1821,8 @@ Die hinreichende Bedingung für Extremalität ist
 	\hline\hline
 		Begriff & Erklärung \\
 	\hline
+		Diffeomorphismus &  \\
+	\hline
 		Divergenz (Grenzwertverhalten) &  \\
 	\hline
 		Divergenz (Vektoranalysis) &  \\
@@ -1568,6 +1832,8 @@ Die hinreichende Bedingung für Extremalität ist
 		Hesse-Matrix &  \\
 	\hline
 		Jacobi-Matrix &  \\
+	\hline
+		Koordinatentransformation &  \\
 	\hline
 		Kurvenintegral &  \\
 	\hline
