@@ -230,6 +230,10 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \begin{itemize}
 	\item \textbf{Konvergenz}\\
 	...
+		\begin{align}
+			\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = f(\vec{a}) \qquad &:\Leftrightarrow \qquad \forall \varepsilon > 0 \exists \delta > 0 \text{ s.d. } \forall \vec{x} \in \mathbb{R}^n: \|\vec{x} - \vec{a}\| < \delta \Rightarrow | f(\vec{x}) - f(\vec{a}) | < \varepsilon \\
+			\lim_{\vec{x} \to \infty} f(\vec{x}) = \vec{l} \qquad &:\Leftrightarrow \qquad ...
+		\end{align}
 
 
 	\item \textbf{Divergenz}\\
@@ -1458,31 +1462,30 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{Quader}\\
-		...
+		$n$-dimensionale Teilmenge des $\mathbb{R}^n$ bestehend aus Intervallen:
 			\begin{equation}
 				Q := \bigtimes_{i=1}^n [a_i,b_i)
 			\end{equation}
 	
 	
 		\item \textbf{Volumen}\\
-		...
+		$n$-dimensionaler Inhalt eines Quaders $Q$, gegeben als Produkt seiner Kantenlängen:
 			\begin{equation}
 				\text{Vol}(Q) = \prod_{i=1}^n (b_i-a_i)
 			\end{equation}
 		
 		
 		\item \textbf{Treppenfunktion}\\
-		...
+		Eine \textit{Treppenfunktion} $f$ ist eine auf einem Teilintervall $(t_i,t_{i+1}) \in [a,b]$ stückweise konstante Funktion:
 			\begin{equation}
-				...
+				f:[a;b] \to \mathbb{R}, \qquad x \mapsto f(x) = c_i \quad \forall x \in (t_i,t_{i+1})
 			\end{equation}
 		
 		
-		
 		\item \textbf{Riemann-Integral}\\
-		...
+		Für eine Treppenfunktion $f$, die auf paarweise disjunkten Quadern $Q_j \subseteq \mathbb{R}^n$ jeweils den konstanten Wert $c_j \in \mathbb{R}$ annimmt, ist das Integral als Summe der gewichteten Quadervolumen definiert (darauf aufbauend wird das allgemeine Riemann-Integral über Ober- und Untersummen erklärt):
 			\begin{equation}
-				\int_{\mathbb{R^n}} f(x) \, \diff^n x = \sum_{j=1}^N c_j \cdot \text{Vol}(Q_j),
+				\int_{\mathbb{R^n}} f(x) \, \diff^n x = \sum_{i=1}^N c_i \cdot \text{Vol}(Q_i),
 			\end{equation}
 		
 		wobei $N$ die Anzahl der Quader im Integrationsgebiet ist.
@@ -1492,9 +1495,9 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \fbox{Rechentechniken}
 	\begin{itemize}
 		\item \textbf{Vertauschungsregel (Satz von Fubini)}\\
-		...
+		Der \textit{Satz von Fubini} erlaubt es, ein $n$-dimensionales Integral schrittweise in Teilintegrale aufzuspalten, indem zuerst über $m$ Variablen und anschließend über die übrigen $n-m$ Variablen integriert wird. Insbesondere darf dabei die Integrationsreihenfolge der einzelnen Koordinaten beliebig vertauscht werden:
 			\begin{equation}
-				...
+				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^{n-m}} \lr{ \int_{\mathbb{R}^m} f(\vec{x}) \, \diff^m x } \diff^{n-m} x
 			\end{equation}
 
 	
@@ -1504,6 +1507,38 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^n} f( \vec{\Phi}(\vec{u}) ) \cdot | \det \underline{J}_{\vec{\Phi}}(\vec{u}) | \, \diff^n u
 			\end{equation}
 	\end{itemize}
+
+
+\newpage
+
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Jacobi-Determinanten}
+			\begin{itemize}
+				\item \textbf{Polarkoordinaten}\\
+				$\vec{\Phi}:\mathbb{R}^2 \to \mathbb{R}^2, (r, \varphi) \mapsto (r\cos\varphi, r\sin\varphi)$
+					\begin{equation}
+						|\det \underline{J}_{\vec{\Phi}}(r,\varphi)| = r
+					\end{equation}
+			
+			
+				\item \textbf{Zylinderkoordinaten}\\
+				$\vec{\Phi}:\mathbb{R}^3 \to \mathbb{R}^3, (r,\varphi,z) \mapsto (r\cos\varphi, r\sin\varphi, z)$
+					\begin{equation}
+						|\det \underline{J}_{\vec{\Phi}}(r, \varphi, z)| = r 
+					\end{equation}
+
+
+				\item \textbf{Kugelkoordinaten}\\
+				$\vec{\Phi}:\mathbb{R}^3 \to \mathbb{R}^3, (r,\theta,\varphi) \mapsto (r\sin\theta\cos\varphi, r\sin\theta\sin\varphi,r\cos\theta)$
+					\begin{equation}
+						|\det \underline{J}_{\vec{\Phi}}(r,\theta\varphi)| = r^2\sin\theta
+					\end{equation}
+			\end{itemize}
+	\end{itemize}
+
+\textcolor{red}{ERGÄNZEN Geometrische Interpretation Koordinaten}
 
 
 \newpage
@@ -1564,6 +1599,88 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	Substituiere $u = r^2$ im eindimensionalen Integral:
 		\begin{align*}
 			\Rightarrow I &= 2\pi \cdot \int_0^\infty e^{-\alpha u} \, \lr{ \frac{\diff u}{2} } = \pi \cdot \lreck{ \frac{1}{-\alpha} e^{-\alpha u} }_0^\infty = \frac{\pi}{\alpha}
+		\end{align*}
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	ges: $I = \int_{V} (x^2 + y^2) \, \diff^3 x$ mit $V = \{(x,y,z) \in \mathbb{R}^3 \mid x^2 + y^2 + z^2 \leq R^2 \}$ mittels Koordinatentransformation
+	\medskip
+
+	Drücke die kartesischen Koordinaten durch Kugelkoordinaten aus. Das dazugehörige kommutative Diagramm sieht wie folgt aus:
+		\begin{align*}
+			\begin{matrix}
+				\mathbb{R}_{\mathcal{KK}}^3 & \stackrel{\vec{\Phi}}{\longrightarrow} & \mathbb{R}_{\mathcal{K}}^3 & \stackrel{f}{\longrightarrow} & \mathbb{R} \\
+				\begin{pmatrix}
+					r \\
+					\theta \\
+					\varphi
+				\end{pmatrix}				
+				& \mapsto
+				&
+				\vec{\Phi}(r,\theta,\varphi)
+				=
+				\begin{pmatrix}
+					r \sin\theta \cos\varphi \\
+					r \sin\theta \sin\varphi \\
+					r \cos\theta
+				\end{pmatrix}				
+				=
+				\begin{pmatrix}
+					x \\
+					y \\
+					z
+				\end{pmatrix}
+				& \mapsto & f(x,y,z) = x^2 + y^2
+			\end{matrix}
+		\end{align*}
+	
+	Bestimme die Jacobi-Matrix der Abbildung $\vec{\Phi}$ sowie deren Determinante:
+		\begin{align*}
+			\underline{J}_{\vec{\Phi}}(r,\theta,\varphi) =
+			\begin{pmatrix}
+				\frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} & \frac{\partial x}{\partial \varphi} \\[0.4em]
+				\frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} & \frac{\partial y}{\partial \varphi} \\[0.4em]
+				\frac{\partial z}{\partial r} & \frac{\partial z}{\partial \theta} & \frac{\partial z}{\partial \varphi}
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				\sin\theta \cos\varphi & r \cos\theta \cos\varphi & -r \sin\theta \sin\varphi \\
+				\sin\theta \sin\varphi & r \cos\theta \sin\varphi & r \sin\theta \cos\varphi \\
+				\cos\theta & -r \sin\theta & 0
+			\end{pmatrix}
+		\end{align*}
+	Entwickeln nach der dritten Zeile liefert die Jacobi-Determinante:
+		\begin{align*}
+			\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi) 
+			&= \cos\theta \cdot \big(r^2 \cos\theta \sin\theta \cos^2\varphi + r^2 \cos\theta \sin\theta \sin^2\varphi\big) \\
+			&\quad - (-r\sin\theta) \cdot \big(r \sin^2\theta \cos^2\varphi + r \sin^2\theta \sin^2\varphi\big) \\
+			&= r^2 \cos^2\theta \sin\theta \underbrace{(\cos^2\varphi + \sin^2\varphi)}_{=\,1} + r^2 \sin^3\theta \underbrace{(\cos^2\varphi + \sin^2\varphi)}_{=\,1} \\
+			&= r^2 \sin\theta \underbrace{(\cos^2\theta + \sin^2\theta)}_{=\,1} = r^2 \sin\theta
+		\end{align*}
+	
+	Das Integrationsgebiet $V$ entspricht in Kugelkoordinaten (bis auf eine Nullmenge) dem Quader $U = (0, R) \times (0, \pi) \times (0, 2\pi)$. Da auf $U$ sowohl $r > 0$ als auch $\sin\theta > 0$ gilt, folgt $\left|\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi)\right| = r^2 \sin\theta$. Einsetzen in die Formel der Koordinatentransformation und Anwenden des Satzes von Fubini ergibt:
+		\begin{align*}
+			I = \int_V (x^2 + y^2) \, \diff^3x 
+			&= \int_U (r^2\sin^2\theta\cos^2\varphi + r^2\sin^2\theta\sin^2\varphi) \cdot r^2\sin\theta \, \diff r \, \diff \theta \, \diff \varphi \\
+			&= \int_0^{2\pi} \int_0^\pi \int_0^R r^4 \sin^3\theta \, \diff r \, \diff \theta \, \diff \varphi \\
+			&= \left(\int_0^{2\pi} 1 \, \diff \varphi\right) \cdot \left(\int_0^\pi \sin^3\theta \, \diff \theta\right) \cdot \left(\int_0^R r^4 \, \diff r\right)
+		\end{align*}
+
+	Das $\theta$-Integral löst sich wie folgt:
+		\begin{align*}
+			\int_0^\pi \sin^3\theta \, \diff \theta &= \int_0^\pi (1 - \cos^2\theta)\sin\theta \, \diff \theta = \left[-\cos\theta + \frac{1}{3}\cos^3\theta\right]_0^\pi = \left(1 - \frac{1}{3}\right) - \left(-1 + \frac{1}{3}\right) = \frac{4}{3}
+		\end{align*}
+
+	Somit ist das Integral:
+		\begin{align*}
+			I = 2\pi \cdot \frac{4}{3} \cdot \frac{1}{5}R^5 = \frac{8\pi}{15}R^5
 		\end{align*}
 \hrule
 }
@@ -1652,81 +1769,33 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \newpage
 
 
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	ges: $\int\ln(x^2+y^2)\,\diff x\diff y$ mit $a\leq \sqrt{x^2 + y^2} \leq b$ und $x,y\geq 0$\\
-	\\
-	Das Integral entspricht der Integration über eine Kreisscheibe.\\
-	Gehe daher in Zylinderkoordinaten über.\\
-	Die Koordinatentrafo ist $\varphi:U = [a,b]\times[0,\frac{\pi}{2}]\to \mathbb{R}^2,
-	u
-	=
-	\begin{pmatrix}
-		r\\ \theta
-	\end{pmatrix}	
-	\mapsto
-	\varphi\lr{
-	\begin{pmatrix}
-		r\\ \theta
-	\end{pmatrix}}
-	=
-	\begin{pmatrix}
-		x\\ y
-	\end{pmatrix}
-	=
-	\begin{pmatrix}
-		r\cos\theta \\
-		r\sin\theta
-	\end{pmatrix}$.\\
-	\textcolor{gruen}{$U$ ergibt sich aus den Beschränkungen für $x,y$.}
-		\begin{align*}
-			\int\ln(x^2+y^2)\,\diff x\diff y &= \int_a^b \lr{ \int_0^{\pi/2} \ln(r^2)\cdot
-			\begin{vmatrix}
-				\frac{\partial\varphi_1}{\partial r} & \frac{\partial\varphi_1}{\partial \theta} \\
-				\frac{\partial\varphi_2}{\partial r} & \frac{\partial\varphi_2}{\partial \theta}
-			\end{vmatrix}
-			\,\diff \theta
-			}
-			\diff r
-			= \frac{\pi}{2} \int_a^b 2\ln r \cdot
-			\begin{vmatrix}
-				\cos\theta & -r\sin\theta \\
-				\cos\theta & r\cos\theta
-			\end{vmatrix}
-			\,\diff r = \\
-			&= \pi \int_a^b \ln r\cdot r\,\diff r = ... = \pi \lr{ \frac{b^2\ln b - a^2\ln a}{2} - \frac{b^2 - a^2}{4}}
-		\end{align*}
-
-
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.5\textwidth]{Grafiken/Ana II Transformationssatz.pdf}
-	\end{figure}
-\hrule
-}
-
-
-\newpage
-
-
 
 \subsection{Kurvenintegrale}
 ...\\
 \\
 \fbox{Definitionen}
 	\begin{itemize}
-		\item \textbf{Kurvenintegral (skalare Funktion)}
+		\item \textbf{Parametrisierung}\\
+		Abbildung $\vec{\alpha}:I \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto \vec{\alpha}(t)$
+		
+		
+		\item \textbf{Kurve}\\
+		Bildmenge einer Parametrisierung
+		
+		
+		\item \textbf{Kurvenintegral (skalare Funktion)}\\
+		\textcolor{red}{ERGÄNZEN Dimensionen Vektorräume}
 			\begin{equation}
-				\int_C f\,\diff s = \int_a^b f(\alpha(t))\cdot ||\dot{a}(t)||\,\diff t
+				\int_C f\,\diff s = \int_a^b f(\vec{\alpha}(t))\cdot \| \dot{\vec{\alpha}}(t) \| \, \diff t
 			\end{equation}
 		
-		mit dem sog. skalaren Bogenelement $\diff s$.
+		mit dem sogenannten skalaren Bogenelement $\diff s$.
 		
 	
-		\item \textbf{Kurvenintegral (vektorwertige Abbildung)}	
+		\item \textbf{Kurvenintegral (vektorwertige Abbildung)}	\\
+		\textcolor{red}{ERGÄNZEN Dimensionen Vektorräume}
 			\begin{equation}
-				\int_C f \, \diff s := \int_a^b \braket{f(\alpha(t)),\dot{\alpha}(t)}\,\diff t
+				\int_C \vec{f} \, \diff \vec{s} := \int_a^b \braket{ \vec{f}(\vec{\alpha}(t)),\dot{\vec{\alpha}}(t)} \, \diff t
 			\end{equation}
 	\end{itemize}
 
@@ -1734,12 +1803,10 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \fbox{Resultate}
 	\begin{itemize}
 		\item \textbf{Länge einer Kurve}\\
-		Die Länge einer Kurve $C$ lässt sich über die zugehörige Parametrisierung $\alpha:[a,b]\to\mathbb{R}^n,t\mapsto \alpha(t)$ durch die folgende Formel berechnen
+		Die Länge einer Kurve $C$ lässt sich über eine zugehörige Parametrisierung $\alpha:[a,b]\to\mathbb{R}^n,t\mapsto \alpha(t)$ mittels der folgenden Formel berechnen:
 			\begin{equation}
-				L(C) = \int_a^b ||\dot{\alpha}(t)||\,\diff t
+				L(C) = \int_a^b \|\dot{\alpha}(t)\|\,\diff t
 			\end{equation}
-		
-		\textcolor{gruen}{Anschaulich: $s=v\cdot t$ mit $v = ||\dot{a}(t)||$.}
 	\end{itemize}
 
 
@@ -1749,35 +1816,49 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $f(x,y) = 1 + \frac{y}{3}$, $\alpha(t) = (-3\cos^2(t), 3\sin(t)^2)$
+	geg: $f:\mathbb{R}^2 \to \mathbb{R}, \ (x,y) \mapsto f(x,y) = 1 + \frac{y}{3}$, Parametrisierung $\vec{\alpha}:\left[0,\frac{\pi}{2}\right] \to \mathbb{R}^2, \ t \mapsto (-3\cos^3(t), 3\sin^3(t)) $\\
+	ges: skalares Kurvenintegral\\
+	\\
+	Die Formel des skalaren Kurvenintegrals lautet:
 		\begin{align*}
-			\int_C f\,\diff s &= \int_0^{2\pi} \lr{ 1 + \frac{3\sin^3(t)}{3} } \cdot
-		||
-		\begin{pmatrix}
-			-9\cos^2(t)\sin(t)\\
-			9\sin^2(t)\cos(t)
-		\end{pmatrix}
-		||\,\diff t
-		= \int_0^{2\pi} \lr{ 1 + \frac{3\sin^3(t)}{3} } 9\sin t\cos t = ... = \frac{63}{5}
+			\int_C f \, \diff s &= \int_a^b f(\vec{\alpha}(t)) \cdot \|\dot{\vec{\alpha}}(t)\| \, \diff t
+		\end{align*}
+	
+	Bestimme zunächst den Tangentialvektor $\dot{\vec{\alpha}}(t)$:
+		\begin{align*}
+			\dot{\vec{\alpha}}(t)
+			=
+			\begin{pmatrix}
+				9 \cos^2(t) \sin(t) \\
+				9 \sin^2(t) \cos(t)
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen in das Kurvenintegral (mit $\sin(t), \cos(t) \ge 0$ auf $\left[0, \frac{\pi}{2}\right]$):
+		\begin{align*}
+			\int_C f\,\diff s &= \int_0^{\frac{\pi}{2}} \lr{ 1 + \frac{3\sin^3(t)}{3} } \cdot
+			\left\|
+			\begin{pmatrix}
+				9\cos^2(t)\sin(t) \\
+				9\sin^2(t)\cos(t)
+			\end{pmatrix}
+			\right\|
+			\, \diff t \\
+			&= \int_0^{\frac{\pi}{2}} \lr{ 1 + \sin^3(t) } \cdot 9\sin(t) \cos(t) \, \diff t \\
+			&= 9 \int_0^{\frac{\pi}{2}} \lr{ \sin(t) + \sin^4(t) } \cdot \cos(t) \, \diff t
+		\end{align*}
+	
+	Substituiere $u = \sin(t)$:
+		\begin{align*}
+			\Rightarrow \int_C f \, \diff s &= 9 \int_0^1 (u + u^4) \, \diff u = 9 \left. \lr{ \frac{u^2}{2} + \frac{u^5}{5} }\right|_0^1 = \frac{63}{10}
 		\end{align*}
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.75\textwidth]{Grafiken/Ana II skalares Kurvenintegral.pdf}
-	\end{figure}
-\hrule
-}
-
-\vspace{0.5cm}
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	geg: Vektorfeld $K(x) = -x/||x||^3$, Parametrisierung $\alpha(t)$
-
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.75\textwidth]{Grafiken/Ana II vektorielles Kurvenintegral.pdf}
+		\fbox{
+			\includegraphics[width=0.5\textwidth]{Grafiken/skalares Kurvenintegral.pdf}
+		}
+		\caption{Darstellung der skalaren Funktion $f(x,y) = 1 + \frac{y}{3}$ sowie der Kurve $C$ mit der Parametrisierung $\vec{\alpha}(t) = (-3\cos^3(t),3\sin^3(t))$}
 	\end{figure}
 \hrule
 }
@@ -1786,7 +1867,242 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \newpage
 
 
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: $\vec{f}:\mathbb{R}^3 \to \mathbb{R}^3, \vec{x} \mapsto \vec{f}(\vec{x}) = \frac{1}{x^2 + y^2}(-y,x,0)$, Parametrisierung $\vec{\alpha}:[0,2\pi] \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto (\sin t, \cos t, 0)$ \\
+	ges: vektorielles Kurvenintegral \\
+	\\
+	Die Formel des vektoriellen Kurvenintegrals lautet:
+		\begin{align*}
+			\int_C \vec{f} \cdot \diff \vec{s} = \int_I \braket{ \vec{f}(\dot{\vec{\alpha}}(t)), \dot{\vec{\alpha}}(t) } \, \diff t
+		\end{align*}
+	
+	Bestimme den Tangentialvektor:
+		\begin{align*}
+			\dot{\vec{\alpha}}
+			=
+			\begin{pmatrix}
+				\cos(t) \\
+				-\sin(t) \\
+				0
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen in das Kurvenintegral:
+		\begin{align*}
+			\int_C \vec{f} \cdot \diff \vec{s} &= \int_0^{2\pi} \frac{1}{\cos^2(t) + \sin^2(t)}
+			\begin{pmatrix}
+				-\cos(t) \\
+				\sin(t) \\
+				0
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				\cos(t) \\
+				-\sin(t) \\
+				0
+			\end{pmatrix}
+			\, \diff t \\
+			&= - \int_0^{2\pi} \diff t = -2\pi
+		\end{align*}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/vektorielles kurvenintegral.pdf	}
+		}
+		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y,z) = \frac{1}{x^2 + y^2}(-y,x,0)$ sowie der Parametrisierung $\vec{\alpha}(t) = (\sin(t),\cos(t),0)$}
+	\end{figure}
+	
+	
+\hrule
+}
+
+
+\newpage
+
+
+\subsection{Potential} % ÜB10A4
+...
+
+
+\newpage
+
+
 \subsection{Oberflächenintegrale}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Flächenparametrisierung}\\
+		...
+			\begin{align}
+				\vec{\Phi} : \mathbb{R}^2 &\longrightarrow \mathbb{R}^3 \\
+				\vec{u} &\mapsto \vec{\Phi}(\vec{u})
+			\end{align}
+		
+		
+		\item \textbf{Gram-Matrix}\\
+		...
+			\begin{equation}
+				\underline{G}_{ \vec{\Phi} }(\vec{u})
+				:=
+				\begin{pmatrix}
+					\braket{ \partial_{u_1}\Phi_1, \partial_{u_1}\Phi_1 } & \braket{ \partial_{u_1}\Phi_1, \partial_{u_2}\Phi_1 } \\
+					\braket{ \partial_{u_2}\Phi_2, \partial_{u_1}\Phi_2 } & \braket{ \partial_{u_2}\Phi_2, \partial_{u_2}\Phi_2 }
+				\end{pmatrix}
+			\end{equation}
+		
+		\item \textbf{Oberflächenintegral (skalare Abbildung)}\\
+		...
+			\begin{equation}
+				\int_A f \, \diff \vec{A} := \int_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u
+			\end{equation}
+		
+		
+		\item \textbf{Oberflächenintegral (vektorwertige Abbildung)}\\
+		...
+			\begin{equation}
+				\int_A \vec{f} \cdot \diff \vec{A} := \int_A \left\langle \vec{f}(\vec{\Phi}(\vec{u})), \frac{ \partial \vec{\Phi} }{ \partial u_1 } \times \frac{ \partial \vec{\Phi} }{ \partial u_2 } \right\rangle \, \diff^2 u
+			\end{equation}
+	\end{itemize}
+
+\textcolor{red}{ERGÄNZEN Skizze}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg:
+		\begin{align*}
+			f : \mathbb{R}^3 &\longrightarrow \mathbb{R}^3 \\
+			\vec{x} &\mapsto \sqrt{ x^2 + y^2 } \\
+			\vec{\Phi} : [0,1) \times [0,2\pi) &\longrightarrow \mathbb{R}^3 \\
+			\vec{u} \equiv (r, \theta) &\mapsto (r\cos\theta, r\sin\theta, \theta)
+		\end{align*}
+	
+	ges: Oberflächenintegral \\
+	\\
+	Die Formel für das Oberflächenintegral einer skalaren Abbildung lautet:
+		\begin{align*}
+			\int_A f \, \diff \vec{A} &:= \int_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u \\
+			&= \int_A f( \vec{\Phi}(r, \theta) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(r, \theta) } \, \diff r \diff \theta
+		\end{align*}
+	
+	Bestimme zunächst die Gram-Matrix:
+		\begin{align*}
+			\vec{G}_{ \vec{\Phi} }(r, \theta)
+			&=
+			\begin{pmatrix}
+					\braket{ \partial_r \Phi_1, \partial_r \Phi_1 } & \braket{ \partial_r \Phi_1, \partial_\theta \Phi_1 } \\
+					\braket{ \partial_\theta \Phi_2, \partial_r \Phi_2 } & \braket{ \partial_\theta \Phi_2, \partial_\theta \Phi_2 }
+				\end{pmatrix} \\
+				&=
+				\begin{pmatrix}
+					\begin{pmatrix}
+						\cos\theta \\
+						\sin\theta \\
+						0
+					\end{pmatrix}^2
+					&
+					\begin{pmatrix}
+						\cos\theta \\
+						\sin\theta \\
+						0
+					\end{pmatrix}
+					\cdot
+					\begin{pmatrix}
+						-r\sin\theta \\
+						r\cos\theta \\
+						1
+					\end{pmatrix}
+					\\
+					\begin{pmatrix}
+						-r\sin\theta \\
+						r\cos\theta \\
+						1
+					\end{pmatrix}
+					\cdot
+					\begin{pmatrix}
+						\cos\theta \\
+						\sin\theta \\
+						0
+					\end{pmatrix}
+					&
+					\begin{pmatrix}
+						-r\sin\theta \\
+						r\cos\theta \\
+						1
+					\end{pmatrix}^2
+				\end{pmatrix}
+				\\
+				&=
+				\begin{pmatrix}
+					1 & 0 \\
+					0 & 1 + r^2
+				\end{pmatrix}
+		\end{align*}
+	
+	Somit folgt für die Determinante:
+		\begin{align*}
+			\det \underline{G}_{ \vec{\Phi} }(r, \theta) &= 1 + r^2
+		\end{align*}
+	
+	Einsetzen in das Oberflächenintegral ergibt:
+		\begin{align*}
+			\int_A f \, \diff\vec{A}
+			&=
+			\int_0^1 \int_0^{2\pi} \sqrt{ r^2\cos^2\theta + r^2\sin^2\theta } \cdot \sqrt{ 1 + r^2 } \, \diff r \diff \theta \\
+			&= \lr{ \int_0^{2\pi} 1 \, \diff\theta } \cdot \lr{ \int_0^1 r \cdot \sqrt{ 1 + r^2 } \diff r }
+		\end{align*}
+	
+	Substituiere $u = 1 + r^2$, $\frac{\diff u}{\diff r} = 2r$:
+		\begin{align*}
+			\int_A f \, \diff\vec{A} &= \cancel{2}\pi \cdot \int_1^2 \cancel{r} \cdot \sqrt{u} \cdot \lr{ \frac{1}{ \cancel{2r} } \, \diff u } \\
+			&= \pi \cdot \int_1^2 u^{1/2} \, \diff u \\
+			&= \pi \cdot \frac{2}{3} \left. u^{3/2} \right|_1^2 = \frac{2\pi}{3} \lr{ \sqrt{8} - 1 }
+		\end{align*}
+
+
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/oberflächenintegral skalar.pdf}
+		}
+		\caption{Darstellung der skalaren Abbildung $f(x,y,z) = \sqrt{x^2 + y^2}$ sowie der Fläche, über die integriert wird $\vec{\Phi}(r, \theta) = (r\cos\theta, r\sin\theta, \theta)$}
+	\end{figure}
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg:
+		\begin{align*}
+			\vec{f} : \mathbb{R}^3 &\longrightarrow \mathbb{R}^3 \\
+			\vec{x} &\mapsto (-2x, -2y, -2z) \\
+			\vec{\Phi} : [0,1) \times [-\pi, \pi) &\longrightarrow \mathbb{R}^3 \\
+			(r, \varphi) &\mapsto ( r\cos\varphi, r\sin\varphi, \varphi )
+		\end{align*}
+
+
+
+\hrule
+}
+
+
+\newpage
+
+
 \subsection{Satz von Gauß, Stokes und Green}
 
 
@@ -1835,6 +2151,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	\hline
 		Koordinatentransformation &  \\
 	\hline
+		Kurve & Bildmenge eines \textit{Weges} \\
+	\hline
 		Kurvenintegral &  \\
 	\hline
 		Lagrange-Multiplikator &  \\
@@ -1843,23 +2161,14 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	\hline
 		Norm &  \\
 	\hline
-		Parametrisierung & Abbildung, die ein Intervall auf die Punkte einer Kurve abbildet
-			$$\alpha: I = [\bullet,\bullet] \to \mathbb{R}^n$$
-		{\color{gruen}
-		Beispiel: Archimedische Spirale
-			$$\alpha:[0,T] \to \mathbb{R}^2, t\mapsto
-			\begin{pmatrix}
-				t\cos t\\
-				t\sin t
-			\end{pmatrix}
-			$$}
-		
-		\includegraphics[width=0.5\textwidth]{Grafiken/Ana II Archimedische Spirale.pdf} \\
-		\hline
-			regulär & Eine Kurve $\alpha:I\to\mathbb{R}^n, t\mapsto\alpha(t)$ ist regulär, wenn
-				$$\dot{\alpha}(t) \neq 0$$ \\
-		\hline
-			Rotation &  \\
+		Parametrisierung & Die zu einer \textit{Kurve} passenden \textit{Wege} \\
+	\hline
+		Rotation &  \\
+	\hline
+		Satz von Fubini & Satz, der es erlaubt, ein $n$-dimensionales Integral schrittweise in Teilintegrale aufzuspalten, indem zuerst über $m$ Variablen und anschließend über die übrigen $n-m$ Variablen integriert wird. Insbesondere darf dabei die Integrationsreihenfolge der einzelnen Koordinaten beliebig vertauscht werden:
+			\begin{align*}
+				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^{n-m}} \lr{ \int_{\mathbb{R}^m} f(\vec{x}) \, \diff^m x } \diff^{n-m} x
+			\end{align*} \\
 		\hline
 			Satz von Gauß &  \\
 		\hline
@@ -1867,11 +2176,18 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		\hline
 			Satz von Stokes &  \\
 		\hline
-			Tangentenvektor &  \\
+			Tangentenvektor & totales Differential eines \textit{Weges} \\
 		\hline
 			Taylor-Entwicklung &  \\
 		\hline
+			Vektorfeld & mehrdimensionale vektorwertige Abbildung, bei der Start- und Zielvektorraum dieselbe Dimension besitzen
+				$$\vec{f}:\mathbb{R}^n \to \mathbb{R}^n, \vec{x} \mapsto \vec{f}(\vec{x})$$ \\
+		\hline
 			Vektorraum &  \\
+		\hline
+			Vertauschungssatz & \textcolor{blue}{siehe \textit{Satz von Fubini}} \\
+		\hline
+			Weg & Stetige Abbildung $\vec{\varphi}: I \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto \vec{\varphi}(t)$ \\
 	\hline\hline
 \end{xltabular}
 \end{document}
