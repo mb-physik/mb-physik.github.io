@@ -935,7 +935,7 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \newpage
 
 
-\subsection{Nabla, Gradient, Divergenz und Rotation}
+\subsection{Nabla, Gradient, Divergenz, Rotation und Laplace-Operator}
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{Nabla-Operator}\\
@@ -964,29 +964,43 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 	
 	
 		\item \textbf{Divergenz}\\
-		...
+		Sei $f:\mathbb{R}^n \to \mathbb{R}^m$ eine vektorwertige Abbildung, dann ist die \textit{Divergenz} am Punkt $\vec{x}_0$ definiert als:
 			\begin{equation}
-				\operatorname{div}\vec{F}(\vec{x}_0) 
-				:= \vec{\nabla} \cdot \vec{F}(\vec{x}_0) 
-				= \sum_{i=1}^n \frac{\partial F_i}{\partial x_i}(\vec{x}_0)
-				= \operatorname{Sp}\!\big(\underline{J}_{\vec{F}}(\vec{x}_0)\big)
+				\operatorname{div}\vec{f}(\vec{x}_0) 
+				\equiv
+				\vec{\nabla} \cdot \vec{f}(\vec{x}_0) 
+				= \sum_{i=1}^n \frac{\partial f_i}{\partial x_i}(\vec{x}_0)
+				= \text{Sp} \lr{ \underline{J}_{ \vec{f} }(\vec{x}_0) }
+			\end{equation}
+			
+		Anschaulich ...
+		
+		
+		\item \textbf{Laplace-Operator}\\
+		Der \textit{Laplace-Operator} ist die Divergenz des Gradienten einer skalaren Abbildung $f$:
+			\begin{equation}
+				\Delta f := \vec{\nabla} \cdot ( \vec{\nabla} f ) = \frac{\partial^2 f_1}{\partial x_1} + ... + \frac{\partial^2 f_N}{\partial x_N^2}
 			\end{equation}
 		
+		
 		\item \textbf{Rotation}\\
-		...
+		Sei $\Omega \subset \mathbb{R}^3$ und $f:\Omega \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld, dann ist die Rotation am Ort $\vec{x}_0 \in \Omega$ definiert als:
 			\begin{equation}
-				\operatorname{rot}\vec{F}(\vec{x}_0) 
-				:= \vec{\nabla} \times \vec{F}(\vec{x}_0) 
-				=
+				\text{rot}\vec{f}(\vec{x}_0) 
+				\equiv
+				\vec{\nabla} \times \vec{f}(\vec{x}_0) 
+				:=
 				\begin{pmatrix}
-					\frac{\partial F_3}{\partial x_2}(\vec{x}_0) - \frac{\partial F_2}{\partial x_3}(\vec{x}_0) \\[0.4em]
-					\frac{\partial F_1}{\partial x_3}(\vec{x}_0) - \frac{\partial F_3}{\partial x_1}(\vec{x}_0) \\[0.4em]
-					\frac{\partial F_2}{\partial x_1}(\vec{x}_0) - \frac{\partial F_1}{\partial x_2}(\vec{x}_0)
+					\frac{\partial f_3}{\partial x_2}(\vec{x}_0) - \frac{\partial f_2}{\partial x_3}(\vec{x}_0) \\
+					\frac{\partial f_1}{\partial x_3}(\vec{x}_0) - \frac{\partial f_3}{\partial x_1}(\vec{x}_0) \\
+					\frac{\partial f_2}{\partial x_1}(\vec{x}_0) - \frac{\partial f_1}{\partial x_2}(\vec{x}_0)
 				\end{pmatrix}
 			\end{equation}
+		
+		Anschaulich bedeutet eine nicht verschwindende Rotation, dass das Vektorfeld $\vec{f}$ am Punkt $\vec{x}_0$ eine lokale Drehtendenz (Wirbelstärke) aufweist. Verschwindet die Rotation auf ganz $\Omega$, so nennt man das Feld \textit{wirbelfrei}.
 	\end{itemize}
-	
-	
+
+
 \newpage
 
 
@@ -1786,7 +1800,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		\item \textbf{Kurvenintegral (skalare Funktion)}\\
 		\textcolor{red}{ERGÄNZEN Dimensionen Vektorräume}
 			\begin{equation}
-				\int_C f\,\diff s = \int_a^b f(\vec{\alpha}(t))\cdot \| \dot{\vec{\alpha}}(t) \| \, \diff t
+				\int_C f\,\diff l = \int_a^b f(\vec{\alpha}(t))\cdot \| \dot{\vec{\alpha}}(t) \| \, \diff t
 			\end{equation}
 		
 		mit dem sogenannten skalaren Bogenelement $\diff s$.
@@ -1795,7 +1809,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		\item \textbf{Kurvenintegral (vektorwertige Abbildung)}	\\
 		\textcolor{red}{ERGÄNZEN Dimensionen Vektorräume}
 			\begin{equation}
-				\int_C \vec{f} \, \diff \vec{s} := \int_a^b \braket{ \vec{f}(\vec{\alpha}(t)),\dot{\vec{\alpha}}(t)} \, \diff t
+				\int_C \vec{f} \cdot \diff \vec{l} := \int_a^b \braket{ \vec{f}(\vec{\alpha}(t)),\dot{\vec{\alpha}}(t)} \, \diff t
 			\end{equation}
 	\end{itemize}
 
@@ -1816,12 +1830,84 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
+	geg: Parametrisierung
+		\begin{align*}
+			\vec{\alpha}:\mathbb{R} &\longrightarrow \mathbb{R}^3, \qquad t \mapsto (2t, t^2, \ln t)
+		\end{align*}
+	
+	ges: Länge der Kurve zwischen $(2,1,0)$ und $(4,4,\ln 2)$ \\
+	\\
+	Die Länge des Kurvenintegrals:
+		\begin{align*}
+			L(C) = \int_C \| \dot{\vec{\alpha}} \| \, \diff t
+		\end{align*}
+		
+	Bestimme den Tangentenvektor:
+		\begin{align*}
+			\dot{\vec{\alpha}}(t)
+			&=
+			\begin{pmatrix}
+				\frac{\partial (2t)}{\partial t} \\
+				\frac{\partial t^2}{\partial t} \\
+				\frac{\partial \ln t}{\partial t}
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				2 \\
+				2t \\
+				\frac{1}{t}
+			\end{pmatrix}
+		\end{align*}
+	
+	Die angegebenen Punkte im $\mathbb{R}^3$ entsprechen offenkundig den Werten $t=1$ und $t=2$ im Startvektorraum $\textbf{R}$ der Parametrisierung.\\
+	Einsetzen in die Formel der Kurvenlänge ergibt schließlich:
+		\begin{align*}
+			L(C) &= \int_0^1
+			\left|\left|
+			\begin{pmatrix}
+				2 \\
+				2t \\
+				\frac{1}{t}
+			\end{pmatrix}
+			\right|\right|
+			\, \diff t
+			=
+			\int_1^2 \sqrt{ 4 + 4t^4 + \frac{1}{t^2}} \, \diff t
+			=
+			\int_1^2 \frac{1}{t} \underbrace{ \sqrt{  4t^2 + 4t^4 + 1 } }_{ = \sqrt{ (2t + 1)^2 } = |2t^2 + 1| } \, \diff t
+		\end{align*}
+	
+	Substituiere $u = t^2$, $\frac{\diff u}{\diff t} = 2t$:
+		\begin{align*}
+			\int_1^4 \frac{1}{t} \cdot |2u + 1| \cdot \lr{ \frac{1}{2t} \, \diff t } &= \frac{1}{2} \int_1^4 |2u + 1| \frac{1}{u} \, \diff u = \frac{1}{2} \int_1^4 \lr{ 2 + \frac{1}{u} } \, \diff u = \frac{1}{2} \lr{ 2 \cdot 3 + \ln 4 } \\
+			&= \frac{1}{2} \lr{ 2 \cdot 3 + 2 \ln 2 } = 3 + \ln 2 \approx 3,7
+		\end{align*}
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/kurvenlänge.pdf}
+		}
+		\caption{Darstellung der Kurve $\vec{\alpha}(t) = (2t, t^2, \ln t)$}
+	\end{figure}
+
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
 	geg: $f:\mathbb{R}^2 \to \mathbb{R}, \ (x,y) \mapsto f(x,y) = 1 + \frac{y}{3}$, Parametrisierung $\vec{\alpha}:\left[0,\frac{\pi}{2}\right] \to \mathbb{R}^2, \ t \mapsto (-3\cos^3(t), 3\sin^3(t)) $\\
 	ges: skalares Kurvenintegral\\
 	\\
 	Die Formel des skalaren Kurvenintegrals lautet:
 		\begin{align*}
-			\int_C f \, \diff s &= \int_a^b f(\vec{\alpha}(t)) \cdot \|\dot{\vec{\alpha}}(t)\| \, \diff t
+			\int_C f \, \diff l &= \int_a^b f(\vec{\alpha}(t)) \cdot \|\dot{\vec{\alpha}}(t)\| \, \diff t
 		\end{align*}
 	
 	Bestimme zunächst den Tangentialvektor $\dot{\vec{\alpha}}(t)$:
@@ -1875,7 +1961,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	\\
 	Die Formel des vektoriellen Kurvenintegrals lautet:
 		\begin{align*}
-			\int_C \vec{f} \cdot \diff \vec{s} = \int_I \braket{ \vec{f}(\dot{\vec{\alpha}}(t)), \dot{\vec{\alpha}}(t) } \, \diff t
+			\int_C \vec{f} \cdot \diff \vec{l} = \int_I \braket{ \vec{f}(\dot{\vec{\alpha}}(t)), \dot{\vec{\alpha}}(t) } \, \diff t
 		\end{align*}
 	
 	Bestimme den Tangentialvektor:
@@ -1988,7 +2074,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	Die Formel für das Oberflächenintegral einer skalaren Abbildung lautet:
 		\begin{align*}
 			\int_A f \, \diff \vec{A} &:= \int_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u \\
-			&= \int_A f( \vec{\Phi}(r, \theta) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(r, \theta) } \, \diff r \diff \theta
+			&= \int_{[0,1) \times [0,2\pi)} f( \vec{\Phi}(r, \theta) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(r, \theta) } \, \diff r \diff \theta
 		\end{align*}
 	
 	Bestimme zunächst die Gram-Matrix:
@@ -2089,11 +2175,104 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	geg:
 		\begin{align*}
 			\vec{f} : \mathbb{R}^3 &\longrightarrow \mathbb{R}^3 \\
-			\vec{x} &\mapsto (-2x, -2y, -2z) \\
+			\vec{x} &\mapsto (y, -x, z) \\
 			\vec{\Phi} : [0,1) \times [-\pi, \pi) &\longrightarrow \mathbb{R}^3 \\
 			(r, \varphi) &\mapsto ( r\cos\varphi, r\sin\varphi, \varphi )
 		\end{align*}
+	
+	ges: Oberflächenintegral\\
+	\\
+	Die Formel für das Oberflächenintegral einer vektorwertigen Abbildung lautet:
+		\begin{align*}
+			\int_A \vec{f} \cdot \diff \vec{A}
+			&:=
+			\int_A \left\langle \vec{f}(\vec{\Phi}(\vec{u})), \frac{ \partial \vec{\Phi} }{ \partial u_1 } \times \frac{ \partial \vec{\Phi} }{ \partial u_2 } \right\rangle \, \diff^2 u \\
+			&= \int_0^1 \int_{-\pi}^\pi \left\langle \vec{f}(\vec{\Phi}(r,\varphi)), \frac{\partial \vec{\Phi}}{\partial r} \times \frac{\partial \vec{\Phi}}{\partial \varphi} \right\rangle \, \diff r \diff \varphi
+		\end{align*}
+	
+	Bestimme zunächst die partiellen Ableitungen der Flächenparametrisierung:
+		\begin{align*}
+			\bullet \ \frac{\partial \vec{\Phi}}{\partial r}
+			&=
+			\begin{pmatrix}
+				\cos\varphi \\
+				\sin\varphi \\
+				0
+			\end{pmatrix} \\
+			\bullet \ \frac{\partial \vec{\Phi}}{\partial \varphi} &=
+			\begin{pmatrix}
+				-r\sin\varphi \\
+				r\cos\varphi \\
+				1
+			\end{pmatrix}
+		\end{align*}
+	
+	Das Kreuzprodukt dieser Vektoren lautet:
+		\begin{align*}
+			\frac{\partial \vec{\Phi}}{\partial r}
+			\times
+			\frac{\partial \vec{\Phi}}{\partial \varphi}
+			&=
+			\begin{pmatrix}
+				\cos\varphi \\
+				\sin\varphi \\
+				0
+			\end{pmatrix}
+			\times
+			\begin{pmatrix}
+				-r\sin\varphi \\
+				r\cos\varphi \\
+				1
+			\end{pmatrix}
+			=
+			\left(
+			\begin{matrix}
+				&\sin\varphi \cdot 1 &- &0 \cdot ... \\
+				&0 \cdot ... &- &\cos\varphi \cdot 1 \\
+				&\cos\varphi \cdot r\cos\varphi &- &\sin\varphi \cdot (-r\sin\varphi)
+			\end{matrix}
+			\right)
+			=
+			\begin{pmatrix}
+				\sin\varphi \\
+				-\cos\varphi \\
+				r
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen in das Oberflächenintegral ergibt:
+		\begin{align*}
+			\int_A \vec{f} \cdot \diff \vec{A} &= \int_{-\pi}^\pi \int_0^1
+			(-2)
+			\begin{pmatrix}
+				r\sin\varphi \\
+				-r\cos\varphi \\
+				\varphi
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				\sin\varphi \\
+				-\cos\varphi \\
+				r
+			\end{pmatrix}
+			\diff r \diff \varphi \\
+			&= \int_{-\pi}^\pi \int_0^1 \lr{ r\sin^2\varphi + r \cos^2\varphi + r \varphi } \, \diff r \diff \varphi \\
+			&= \int_{-\pi}^\pi \int_0^1 r \cdot (1 + \varphi) \, \diff r \diff \varphi \\
+			&= \frac{1}{2} \cdot \int_{-\pi}^\pi ( 1 + \varphi ) \, \diff \varphi \\
+			&= \frac{1}{2} \cdot 2\pi = \pi
+		\end{align*}
 
+
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/oberflächenintegral vektoriell.pdf}
+		}
+		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y,z) = (y,-x,z)$ sowie der Fläche, über die integriert wird $\vec{\Phi}(r,\varphi)(r,\varphi) = (r\cos\varphi, r\sin\varphi, \varphi)$}
+	\end{figure}
 
 
 \hrule
@@ -2104,6 +2283,120 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 
 
 \subsection{Satz von Gauß, Stokes und Green}
+\fbox{Sätze}
+	\begin{itemize}
+		\item \textbf{Satz von Gauß}\\
+		Sei $\vec{f}:\Omega \subset \mathbb{R}^3 \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld und $V \subset \Omega$ ein kompaktes Volumen mit stückweise glattem Rand $\partial V$ ($\diff \vec{A}$ zeigt nach außen), dann gilt:
+			\begin{equation}
+				\int_V (\vec{\nabla} \cdot \vec{f}) \, \diff V = \int_{\partial V} \vec{f} \cdot \diff \vec{A}
+			\end{equation}
+		
+		
+		\item \textbf{Satz von Stokes}\\
+		Sei $\vec{f}:\Omega \subset \mathbb{R}^3 \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld und $A \subset \Omega$ eine kompakte, orientierbare, stückweise glatte Fläche mit stückweise glattem Rand $\partial A$ (Orientierung von $\diff \vec{A}$ und $\diff \vec{l}$ nach der Rechte-Hand-Regel), dann gilt:
+			\begin{equation}
+				\int_A (\vec{\nabla} \times \vec{f}) \cdot \diff \vec{A} = \int_{\partial A} \vec{f} \cdot \diff \vec{l}
+			\end{equation}
+		
+		
+		\item \textbf{Satz von Green} (2D-Spezialfall von Stokes)\\
+		Sei $\vec{f}:A \subset \mathbb{R}^2 \to \mathbb{R}^2$ ein $\mathcal{C}^1$-Vektorfeld und $\partial A$ der Rand des Integrationsbereichs, dann gilt:
+			\begin{equation}
+				\oint_{\partial A} \lr{ f_1 \, \diff x + f_2 \, \diff y } = \int_A \lr{ \frac{\partial f_2}{\partial x} - \frac{\partial f_1}{\partial y} } \, \diff x \diff y
+			\end{equation}
+	\end{itemize}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: Vektorwertige Abbildung
+		\begin{align*}
+			\vec{f}:\mathbb{R}^3 &\longrightarrow \mathbb{R}^3 \\
+			(x,y,z) &\mapsto (2x, y^2, z^2)
+		\end{align*}
+	
+	Menge $V = \{ (x,y,z) \ | \ x^2 + y^2 + z^2 \leq 1 \}$\\
+	\\
+	ges: Oberflächenintegral $\int_{\partial V} \vec{f} \cdot \diff\vec{A}$ mittels Satz von Gauß \\
+	\\
+	Verwende den Satz von Gauß, um das Oberflächenintegral in ein Volumenintegral zu überführen:
+		\begin{align*}
+			\int_{\partial V} \vec{f} \cdot \diff \vec{A} &= \int_V \vec{\nabla} \cdot \vec{f} \, \diff V
+		\end{align*}
+	
+	Bestimme die Divergenz:
+		\begin{align*}
+			\vec{\nabla} \cdot \vec{f} &= \frac{\partial (2x)}{\partial x} + \frac{\partial y^2}{\partial y} + \frac{\partial z^2}{\partial z} = 2 + 2y + 2z
+		\end{align*}
+	
+	Setze die Divergenz in das Oberflächenintegral ein und gehe zu Kugelkoordinaten über, um das Integrationsgebiet einfacher integrieren zu können:
+		\begin{align*}
+			\int_{\partial V} \vec{f} \cdot \diff \vec{A} &= 2 \int_V 1 \, \diff V + 2 \int_V y \, \diff V + 2 \int_V z \, \diff z \\
+			&= 2 \int_0^{2\pi} \int_0^\pi \int_0^1 r\sin\theta \, \diff r \diff \theta \diff \varphi \\
+			&\phantom{=} + 2 \int_0^{2\pi} \int_0^\pi \int_0^1 r\sin\theta\sin\varphi \cdot r\sin\theta \, \diff r \diff \theta \diff \varphi \\
+			 &\phantom{=} + 2 \int_0^{2\pi} \int_0^\pi \int_0^1 r\cos\theta \cdot r\sin\theta \, \diff r \diff \theta \diff \varphi
+		\end{align*}
+	
+	Der zweite Term verschwindet, da $\sin\varphi$ über $\varphi \in [0, 2\pi]$ eine Bilanz von null aufweist.\\
+	Analog verschwindet $\sin\theta\cos\theta$ über $\theta \in [0,\pi]$.\\
+	Das erste Inegral ergibt, da der Integrand in kartesischen Koordinaten 1 war, einfach das Kugelvolumen mit Radius 1:
+		\begin{align*}
+			\int_{\partial V} \vec{f} \cdot \diff \vec{A} &= 2 \cdot \frac{4\pi}{3} \cdot 1^3 = \frac{8\pi}{3}
+		\end{align*}
+
+
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/satz von gauß.pdf}
+		}
+		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y,z) = (2x,y^2,z^2)$ und dem Integrationsgebiet $V = \{ (x,y,z) \ | \ x^2 + y^2 + z^2 \leq 1 \}$}
+	\end{figure}
+
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: vektorwertige Abbildung $\vec{f}:A \subset \mathbb{R}^2 \longrightarrow \mathbb{R}^2, (x,y) \mapsto (y^3,-x^3)$, Integrationsbereich $A = \{ (x,y) \in \mathbb{R}^2 \ | \ 1 \leq x^2 + y^2 \leq 4 \}$ \\
+	\\
+	ges: Linienintegral $\int_{\partial A} \lr{ y^3 \diff x - x^3 \, \diff y }$ mittels Satz von Green \\
+	\\
+	Der Satz von Green erlaubt es, das Kurvenintegral in ein Oberflächenintegral umzuschreiben:
+		\begin{align*}
+			\oint_{\partial A} \lr{ f_1 \, \diff x + f_2 \, \diff y } &= \int_A \lr{ \frac{\partial f_2}{\partial x} - \frac{\partial f_1}{\partial y} } \, \diff x \, \diff y \\
+			\Rightarrow \oint_{\partial A} \lr{ y^3 \, \diff x - x^3 \, \diff y } &= \int_A \lr{ \frac{\partial (-x)^3}{\partial x} - \frac{\partial (y^3)}{\partial y} } \, \diff x \, \diff y \\
+			&= \int_A \lr{ -3x^2 - 3y^2 } \, \diff x \, \diff y \\
+			&= -3 \int_A (x^2 + y^2) \, \diff x \, \diff y
+		\end{align*}
+	
+	Gehe zu Polarkoordinaten über:
+		\begin{align*}
+			\oint_{\partial A} \lr{ y^3 \, \diff x - x^3 \, \diff y } &= -3 \int_0^{2\pi} \int_1^2 r^2 \cdot r \, \diff r \, \diff \varphi = (-3) \cdot 2\pi \cdot \left. \frac{r^4}{4} \right|_1^2 = \frac{-6\pi}{4} (2^4 - 1) = -\frac{45\pi}{2}
+		\end{align*}
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/satz von green.pdf}
+		}
+		\caption{Darstellung des Vektorfeldes $\vec{f}(x,y) = (y^3, -x^3)$ und des Integrationsbereiches $A = \{ (x,y) \in \mathbb{R}^2 \ | \ 1 \leq x^2 + y^2 \leq 4 \}$}
+	\end{figure}
+\hrule
+}
 
 
 \newpage
@@ -2124,6 +2417,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		\texttt{SliceDensityPlot3D[f(x,y,z),cond, \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Erstellt einen Querschnitt des DensityPlot3D gemäß der Bedingung \texttt{cond} (z.B. \texttt{x==0})\\
 			\hline
 				\texttt{ParametricPlot3D[\{$f_1(t)$,$f_2(t)$,$f_3(t)$\}, \{t,tmin,tmax\}]} & Stellt die Trajektorie einer vektorwertigen Funktion mit einem Argument dar\\
+			\hline
+				\texttt{ RegionPlot3D[cond, \{x,-xmin,xmax\}, \{y,-ymin,ymax\}, \{z,-zmin,zmax\}] } &  \\
 			\hline\hline
 		\end{tabularx}
 	\end{table}
@@ -2144,6 +2439,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		Divergenz (Vektoranalysis) &  \\
 	\hline
 		Gradient &  \\
+	\hline
+		Gram-Matrix &  \\
 	\hline
 		Hesse-Matrix &  \\
 	\hline
