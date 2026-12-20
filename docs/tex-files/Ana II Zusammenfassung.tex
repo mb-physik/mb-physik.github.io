@@ -22,9 +22,10 @@
 \usepackage{mathtools}
 \usepackage{xltabular}
 \usepackage{float}
-\usepackage{MnSymbol}
+%\usepackage{MnSymbol}
 \usepackage{multirow}
 \usepackage{chemformula}
+\usepackage{esint}
 
 \renewcommand{\cellalign}{tl}
 
@@ -936,69 +937,189 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 
 
 \subsection{Nabla, Gradient, Divergenz, Rotation und Laplace-Operator}
+In diesem Abschnitt werden die \textit{Differentialoperatoren} Gradient, Divergenz, Rotation und der Laplace-Operator eingeführt sowie deren Formulierungen in kartesischen mittels Nabla-Operator aufgelistet.\\
+\\
 \fbox{Definitionen}
 	\begin{itemize}
-		\item \textbf{Nabla-Operator}\\
-		...
-			\begin{equation}
-				\vec{\nabla} :=
-				\begin{pmatrix}
-					\frac{\partial}{\partial x_1} \\
-					\vdots \\
-					\frac{\partial}{\partial x_n}
-				\end{pmatrix}
-			\end{equation}
-			
-			
 		\item \textbf{Gradient}\\
-		Der \textit{Gradient} $\vec{\nabla}f(\vec{x}) $ einer skalaren Funktion $f:\mathbb{R}^n \to \mathbb{R}$ ist ein Vektorfeld, das an jedem Punkt in Richtung des größten Anstiegs der Funktion zeigt. In kartesischen Koordinaten kann er wie folgt dargestellt werden:
-			\begin{equation}
-				\vec{\nabla}f(\vec{x}_0)
-				=
-				\begin{pmatrix}
-					\frac{\partial f}{\partial x_1}(\vec{x}_0) \\
-					\vdots \\
-					\frac{\partial f}{\partial x_n}(\vec{x}_0)
-				\end{pmatrix}
-			\end{equation}
+		Der \textit{Gradient} $\vec{\nabla}f(\vec{x}_0) $ einer skalaren Abbildung $f:\Omega \subseteq \mathbb{R}^n \to \mathbb{R}$ am Punkt $\vec{x}_0 \in \Omega$ ist ein Vektor, der in die Richtung zeigt, in die der Funktionswert $f(\vec{x})$ zunimmt.
 	
 	
 		\item \textbf{Divergenz}\\
-		Sei $f:\mathbb{R}^n \to \mathbb{R}^m$ eine vektorwertige Abbildung, dann ist die \textit{Divergenz} am Punkt $\vec{x}_0$ definiert als:
+		Die \textit{Divergenz} einer vektorwertigen Abbildung $\vec{f}:\Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$ am Punkt $\vec{x}_0$ ist ein Skalar, der die lokale Quelldichte des Vektorfeldes beschreibt. Ist sie positiv, liegt bei $\vec{x}_0$ eine Quelle vor (Feldlinien laufen auseinander); ist sie negativ, eine Senke (Feldlinien laufen zusammen).
 			\begin{equation}
-				\operatorname{div}\vec{f}(\vec{x}_0) 
-				\equiv
-				\vec{\nabla} \cdot \vec{f}(\vec{x}_0) 
-				= \sum_{i=1}^n \frac{\partial f_i}{\partial x_i}(\vec{x}_0)
-				= \text{Sp} \lr{ \underline{J}_{ \vec{f} }(\vec{x}_0) }
-			\end{equation}
-			
-		Anschaulich ...
-		
-		
-		\item \textbf{Laplace-Operator}\\
-		Der \textit{Laplace-Operator} ist die Divergenz des Gradienten einer skalaren Abbildung $f$:
-			\begin{equation}
-				\Delta f := \vec{\nabla} \cdot ( \vec{\nabla} f ) = \frac{\partial^2 f_1}{\partial x_1} + ... + \frac{\partial^2 f_N}{\partial x_N^2}
+				\text{div} \vec{f}(\vec{x}_0) = \vec{\nabla} \cdot \vec{f}(\vec{x}_0)
 			\end{equation}
 		
+		Ist sie überall null, heißt das Feld \textit{quellenfrei}.
+
 		
 		\item \textbf{Rotation}\\
-		Sei $\Omega \subset \mathbb{R}^3$ und $f:\Omega \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld, dann ist die Rotation am Ort $\vec{x}_0 \in \Omega$ definiert als:
+		Die \textit{Rotation} einer vektorwertigen Abbildung $\vec{f}:\Omega \subseteq \mathbb{R}^3 \to \mathbb{R}^3$ am Punkt $\vec{x}_0$ ist ein Vektor, der die lokale Wirbeldichte des Feldes beschreibt. Er zeigt gemäß der Rechte-Hand-Regel entlang der Achse der stärksten Zirkulation und sein Betrag gibt die Wirbelstärke an. 
 			\begin{equation}
-				\text{rot}\vec{f}(\vec{x}_0) 
-				\equiv
-				\vec{\nabla} \times \vec{f}(\vec{x}_0) 
-				:=
-				\begin{pmatrix}
-					\frac{\partial f_3}{\partial x_2}(\vec{x}_0) - \frac{\partial f_2}{\partial x_3}(\vec{x}_0) \\
-					\frac{\partial f_1}{\partial x_3}(\vec{x}_0) - \frac{\partial f_3}{\partial x_1}(\vec{x}_0) \\
-					\frac{\partial f_2}{\partial x_1}(\vec{x}_0) - \frac{\partial f_1}{\partial x_2}(\vec{x}_0)
-				\end{pmatrix}
+				\text{rot} \vec{f}(\vec{x}_0) = \vec{\nabla} \times \vec{f}(\vec{x}_0)
 			\end{equation}
 		
-		Anschaulich bedeutet eine nicht verschwindende Rotation, dass das Vektorfeld $\vec{f}$ am Punkt $\vec{x}_0$ eine lokale Drehtendenz (Wirbelstärke) aufweist. Verschwindet die Rotation auf ganz $\Omega$, so nennt man das Feld \textit{wirbelfrei}.
+		
+		Ist sie überall null, heißt das Feld \textit{wirbelfrei}.
+		
+		
+		\item \textbf{Laplace-Operator} (skalare Abbildung)\\
+		Der \textit{Laplace-Operator} ist die Divergenz des Gradienten einer skalaren Abbildung $f:\Omega \subseteq \mathbb{R}^n \to \mathbb{R}$:
+			\begin{equation}
+				\Delta f(\vec{x}_0) := \vec{\nabla} \cdot ( \vec{\nabla} f )(\vec{x}_0)
+			\end{equation}
+		
+		
+		\item \textbf{Nabla-Operator}\\
+		Der \textit{Nabla-Operator} $\vec{\nabla}$ ist ein Spaltenvektor mit partielle Ableitungen, der die Berechnung von Gradient, Divergenz und Rotation durch Vektormultiplikation und Kreuzprodukt ermöglicht. 
 	\end{itemize}
+
+
+\newpage
+
+
+\fbox{Darstellungen}
+	\begin{itemize}
+		\item \textbf{Nabla-Operator}
+			\begin{itemize}
+				\item \textbf{kartesische Koordinaten}
+					\begin{equation}
+						\vec{\nabla}_{x,y,z}
+						=
+						\vec{e}_x \cdot \frac{\partial}{\partial x} + \vec{e}_y \cdot \frac{\partial}{\partial y} + \vec{e}_z \cdot \frac{\partial}{\partial z}
+					\end{equation}
+
+				\item \textbf{Zylinderkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\varphi,z}
+						=
+						\vec{e}_r \cdot \frac{\partial}{\partial r} + \vec{e}_\varphi \cdot \frac{1}{r} \cdot \frac{\partial}{\partial\varphi} + \vec{e}_z \cdot \frac{\partial}{\partial z}
+					\end{equation}
+
+				\item \textbf{Kugelkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\theta,\varphi}
+						=
+						\vec{e}_r \cdot \frac{\partial}{\partial r} + \vec{e}_\theta \cdot \frac{1}{r} \cdot \frac{\partial}{\partial\theta} + \vec{e}_\varphi \cdot \frac{1}{r\sin\theta} \cdot \frac{\partial}{\partial\varphi}
+					\end{equation}
+			\end{itemize}
+
+
+		\item \textbf{Gradient}
+			\begin{itemize}
+				\item \textbf{kartesische Koordinaten}
+					\begin{equation}
+						\vec{\nabla}_{x,y,z} f
+						=
+						\vec{e}_x \cdot \frac{\partial f}{\partial x} + \vec{e}_y \cdot \frac{\partial f}{\partial y} + \vec{e}_z \cdot \frac{\partial f}{\partial z}
+					\end{equation}
+
+				\item \textbf{Zylinderkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\varphi,z} f
+						=
+						\vec{e}_r \cdot \frac{\partial f}{\partial r} + \vec{e}_\varphi \cdot \frac{1}{r} \cdot \frac{\partial f}{\partial\varphi} + \vec{e}_z \cdot \frac{\partial f}{\partial z}
+					\end{equation}
+
+				\item \textbf{Kugelkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\theta,\varphi} f
+						=
+						\vec{e}_r \cdot \frac{\partial f}{\partial r} + \vec{e}_\theta \cdot \frac{1}{r} \cdot \frac{\partial f}{\partial\theta} + \vec{e}_\varphi \cdot \frac{1}{r\sin\theta} \cdot \frac{\partial f}{\partial\varphi}
+					\end{equation}
+			\end{itemize}
+
+
+		\item \textbf{Divergenz}
+			\begin{itemize}
+				\item \textbf{kartesische Koordinaten}
+					\begin{equation}
+						\vec{\nabla}_{x,y,z} \cdot \vec{f}
+						=
+						\frac{\partial f_x}{\partial x} + \frac{\partial f_y}{\partial y} + \frac{\partial f_z}{\partial z}
+					\end{equation}
+
+				\item \textbf{Zylinderkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\varphi,z} \cdot \vec{f}
+						=
+						\frac{1}{r} \cdot \frac{\partial}{\partial r}\left(r f_r\right) + \frac{1}{r} \cdot \frac{\partial f_\varphi}{\partial\varphi} + \frac{\partial f_z}{\partial z}
+					\end{equation}
+
+				\item \textbf{Kugelkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\theta,\varphi} \cdot \vec{f}
+						=
+						\frac{1}{r^2} \cdot \frac{\partial}{\partial r}\left(r^2 f_r\right) + \frac{1}{r\sin\theta} \cdot \frac{\partial}{\partial\theta}\left(\sin\theta \cdot f_\theta\right) + \frac{1}{r\sin\theta} \cdot \frac{\partial f_\varphi}{\partial\varphi}
+					\end{equation}
+			\end{itemize}
+
+
+		\item \textbf{Rotation}
+			\begin{itemize}
+				\item \textbf{kartesische Koordinaten}
+					\begin{equation}
+						\vec{\nabla}_{x,y,z} \times \vec{f}
+						=
+						\begin{pmatrix}
+							\frac{\partial f_z}{\partial y} - \frac{\partial f_y}{\partial z} \\[0.6em]
+							\frac{\partial f_x}{\partial z} - \frac{\partial f_z}{\partial x} \\[0.6em]
+							\frac{\partial f_y}{\partial x} - \frac{\partial f_x}{\partial y}
+						\end{pmatrix}_{ \{ \vec{e}_x,\vec{e}_y,\vec{e}_z \} }
+					\end{equation}
+		
+		
+				\item \textbf{Zylinderkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\varphi,z} \times \vec{f}
+						=
+						\begin{pmatrix}
+							\frac{1}{r} \cdot \frac{\partial f_z}{\partial\varphi} - \frac{\partial f_\varphi}{\partial z} \\[0.6em]
+							\frac{\partial f_r}{\partial z} - \frac{\partial f_z}{\partial r} \\[0.6em]
+							\frac{1}{r} \left(\frac{\partial}{\partial r}\left(r f_\varphi\right) - \frac{\partial f_r}{\partial\varphi}\right)
+						\end{pmatrix}_{ \{ \vec{e}_r,\,\vec{e}_\varphi,\,\vec{e}_z \} }
+					\end{equation}
+		
+		
+				\item \textbf{Kugelkoordinaten}
+					\begin{equation}
+						\vec{\nabla}_{r,\theta,\varphi} \times \vec{f}
+						=
+						\begin{pmatrix}
+							\frac{1}{r\sin\theta} \left(\frac{\partial}{\partial\theta}\left(\sin\theta \cdot f_\varphi\right) - \frac{\partial f_\theta}{\partial\varphi}\right) \\[0.6em]
+							\frac{1}{r} \left(\frac{1}{\sin\theta} \cdot \frac{\partial f_r}{\partial\varphi} - \frac{\partial}{\partial r}\left(r f_\varphi\right)\right) \\[0.6em]
+							\frac{1}{r} \left(\frac{\partial}{\partial r}\left(r f_\theta\right) - \frac{\partial f_r}{\partial\theta}\right)
+						\end{pmatrix}_{\!(\vec{e}_r,\,\vec{e}_\theta,\,\vec{e}_\varphi)}
+					\end{equation}
+			\end{itemize}
+		
+
+		\item \textbf{Laplace-Operator}
+			\begin{itemize}
+				\item \textbf{kartesische Koordinaten}
+					\begin{equation}
+						\Delta f
+						=
+						\frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}
+					\end{equation}
+
+				\item \textbf{Zylinderkoordinaten}
+					\begin{equation}
+						\Delta f
+						=
+						\frac{1}{r} \cdot \frac{\partial}{\partial r}\left(r \frac{\partial f}{\partial r}\right) + \frac{1}{r^2} \cdot \frac{\partial^2 f}{\partial\varphi^2} + \frac{\partial^2 f}{\partial z^2}
+					\end{equation}
+
+				\item \textbf{Kugelkoordinaten}
+					\begin{equation}
+						\Delta f
+						=
+						\frac{1}{r^2} \cdot \frac{\partial}{\partial r}\left(r^2 \frac{\partial f}{\partial r}\right) + \frac{1}{r^2\sin\theta} \cdot \frac{\partial}{\partial\theta}\left(\sin\theta \cdot \frac{\partial f}{\partial\theta}\right) + \frac{1}{r^2\sin^2\theta} \cdot \frac{\partial^2 f}{\partial\varphi^2}
+					\end{equation}
+			\end{itemize}
+	\end{itemize}
+
 
 
 \newpage
@@ -1942,7 +2063,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	\begin{figure}[H]
 		\centering
 		\fbox{
-			\includegraphics[width=0.5\textwidth]{Grafiken/skalares Kurvenintegral.pdf}
+			\includegraphics[width=0.45\textwidth]{Grafiken/skalares Kurvenintegral.pdf}
 		}
 		\caption{Darstellung der skalaren Funktion $f(x,y) = 1 + \frac{y}{3}$ sowie der Kurve $C$ mit der Parametrisierung $\vec{\alpha}(t) = (-3\cos^3(t),3\sin^3(t))$}
 	\end{figure}
@@ -2017,6 +2138,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 
 
 \subsection{Oberflächenintegrale}
+...\\
+\\
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{Flächenparametrisierung}\\
@@ -2041,14 +2164,14 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		\item \textbf{Oberflächenintegral (skalare Abbildung)}\\
 		...
 			\begin{equation}
-				\int_A f \, \diff \vec{A} := \int_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u
+				\iint_A f \, \diff \vec{A} := \iint_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u
 			\end{equation}
 		
 		
 		\item \textbf{Oberflächenintegral (vektorwertige Abbildung)}\\
 		...
 			\begin{equation}
-				\int_A \vec{f} \cdot \diff \vec{A} := \int_A \left\langle \vec{f}(\vec{\Phi}(\vec{u})), \frac{ \partial \vec{\Phi} }{ \partial u_1 } \times \frac{ \partial \vec{\Phi} }{ \partial u_2 } \right\rangle \, \diff^2 u
+				\iint_A \vec{f} \cdot \diff \vec{A} := \iint_A \left\langle \vec{f}(\vec{\Phi}(\vec{u})), \frac{ \partial \vec{\Phi} }{ \partial u_1 } \times \frac{ \partial \vec{\Phi} }{ \partial u_2 } \right\rangle \, \diff^2 u
 			\end{equation}
 	\end{itemize}
 
@@ -2073,8 +2196,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	\\
 	Die Formel für das Oberflächenintegral einer skalaren Abbildung lautet:
 		\begin{align*}
-			\int_A f \, \diff \vec{A} &:= \int_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u \\
-			&= \int_{[0,1) \times [0,2\pi)} f( \vec{\Phi}(r, \theta) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(r, \theta) } \, \diff r \diff \theta
+			\iint_A f \, \diff \vec{A} &:= \iint_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u \\
+			&= \iint_{[0,1) \times [0,2\pi)} f( \vec{\Phi}(r, \theta) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(r, \theta) } \, \diff r \diff \theta
 		\end{align*}
 	
 	Bestimme zunächst die Gram-Matrix:
@@ -2138,7 +2261,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	
 	Einsetzen in das Oberflächenintegral ergibt:
 		\begin{align*}
-			\int_A f \, \diff\vec{A}
+			\iint_A f \, \diff\vec{A}
 			&=
 			\int_0^1 \int_0^{2\pi} \sqrt{ r^2\cos^2\theta + r^2\sin^2\theta } \cdot \sqrt{ 1 + r^2 } \, \diff r \diff \theta \\
 			&= \lr{ \int_0^{2\pi} 1 \, \diff\theta } \cdot \lr{ \int_0^1 r \cdot \sqrt{ 1 + r^2 } \diff r }
@@ -2146,13 +2269,10 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	
 	Substituiere $u = 1 + r^2$, $\frac{\diff u}{\diff r} = 2r$:
 		\begin{align*}
-			\int_A f \, \diff\vec{A} &= \cancel{2}\pi \cdot \int_1^2 \cancel{r} \cdot \sqrt{u} \cdot \lr{ \frac{1}{ \cancel{2r} } \, \diff u } \\
+			\iint_A f \, \diff\vec{A} &= \cancel{2}\pi \cdot \int_1^2 \cancel{r} \cdot \sqrt{u} \cdot \lr{ \frac{1}{ \cancel{2r} } \, \diff u } \\
 			&= \pi \cdot \int_1^2 u^{1/2} \, \diff u \\
 			&= \pi \cdot \frac{2}{3} \left. u^{3/2} \right|_1^2 = \frac{2\pi}{3} \lr{ \sqrt{8} - 1 }
 		\end{align*}
-
-
-\newpage
 
 
 	\begin{figure}[H]
@@ -2184,9 +2304,9 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	\\
 	Die Formel für das Oberflächenintegral einer vektorwertigen Abbildung lautet:
 		\begin{align*}
-			\int_A \vec{f} \cdot \diff \vec{A}
+			\iint_A \vec{f} \cdot \diff \vec{A}
 			&:=
-			\int_A \left\langle \vec{f}(\vec{\Phi}(\vec{u})), \frac{ \partial \vec{\Phi} }{ \partial u_1 } \times \frac{ \partial \vec{\Phi} }{ \partial u_2 } \right\rangle \, \diff^2 u \\
+			\iint_A \left\langle \vec{f}(\vec{\Phi}(\vec{u})), \frac{ \partial \vec{\Phi} }{ \partial u_1 } \times \frac{ \partial \vec{\Phi} }{ \partial u_2 } \right\rangle \, \diff^2 u \\
 			&= \int_0^1 \int_{-\pi}^\pi \left\langle \vec{f}(\vec{\Phi}(r,\varphi)), \frac{\partial \vec{\Phi}}{\partial r} \times \frac{\partial \vec{\Phi}}{\partial \varphi} \right\rangle \, \diff r \diff \varphi
 		\end{align*}
 	
@@ -2242,7 +2362,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	
 	Einsetzen in das Oberflächenintegral ergibt:
 		\begin{align*}
-			\int_A \vec{f} \cdot \diff \vec{A} &= \int_{-\pi}^\pi \int_0^1
+			\iint_A \vec{f} \cdot \diff \vec{A} &= \int_{-\pi}^\pi \int_0^1
 			(-2)
 			\begin{pmatrix}
 				r\sin\varphi \\
@@ -2283,27 +2403,49 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 
 
 \subsection{Satz von Gauß, Stokes und Green}
+Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}^2$ formuliert sind, eignen sich, um Flächen- in geschlossene Kurven- bzw.\ Volumen- in geschlossene Flächenintegrale und umgekehrt zu übersetzen, welche u. U.\ einfacher zu berechnen sind.\\
+\\
 \fbox{Sätze}
 	\begin{itemize}
 		\item \textbf{Satz von Gauß}\\
-		Sei $\vec{f}:\Omega \subset \mathbb{R}^3 \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld und $V \subset \Omega$ ein kompaktes Volumen mit stückweise glattem Rand $\partial V$ ($\diff \vec{A}$ zeigt nach außen), dann gilt:
+		Sei $\vec{f}:\Omega \subseteq \mathbb{R}^3 \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld, $V \subseteq \Omega$ ein Integrationsvolumen und $\partial V$ dessen Oberfläche. Dann gilt:
 			\begin{equation}
-				\int_V (\vec{\nabla} \cdot \vec{f}) \, \diff V = \int_{\partial V} \vec{f} \cdot \diff \vec{A}
+				\iiint_V (\vec{\nabla} \cdot \vec{f}) \, \diff V = \oiint_{\partial V} \vec{f} \cdot \diff \vec{A},
 			\end{equation}
-		
-		
+		wobei $\diff \vec{A}$ aus dem Volumen heraus zeigt.
+
 		\item \textbf{Satz von Stokes}\\
-		Sei $\vec{f}:\Omega \subset \mathbb{R}^3 \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld und $A \subset \Omega$ eine kompakte, orientierbare, stückweise glatte Fläche mit stückweise glattem Rand $\partial A$ (Orientierung von $\diff \vec{A}$ und $\diff \vec{l}$ nach der Rechte-Hand-Regel), dann gilt:
+		Sei $\vec{f}:\Omega \subseteq \mathbb{R}^3 \to \mathbb{R}^3$ ein $\mathcal{C}^1$-Vektorfeld, $A \subseteq \Omega$ eine Integrationsfläche und $\partial A$ deren Rand. Dann gilt:
 			\begin{equation}
-				\int_A (\vec{\nabla} \times \vec{f}) \cdot \diff \vec{A} = \int_{\partial A} \vec{f} \cdot \diff \vec{l}
+				\iint_A (\vec{\nabla} \times \vec{f}) \cdot \diff \vec{A} = \oint_{\partial A} \vec{f} \cdot \diff \vec{l},
 			\end{equation}
-		
-		
+		wobei $\diff \vec{l}$ gemäß der Rechte-Hand-Regel in Fingerrichtung zeigt, während der Daumen in Richtung von $\diff \vec{A}$ zeigt.
+
 		\item \textbf{Satz von Green} (2D-Spezialfall von Stokes)\\
-		Sei $\vec{f}:A \subset \mathbb{R}^2 \to \mathbb{R}^2$ ein $\mathcal{C}^1$-Vektorfeld und $\partial A$ der Rand des Integrationsbereichs, dann gilt:
+		Sei $\vec{f} \equiv (f_1,f_2):\Omega \subseteq \mathbb{R}^2 \to \mathbb{R}^2$ ein $\mathcal{C}^1$-Vektorfeld, $A \subseteq \Omega$ eine Integrationsfläche und $\partial A$ deren Rand. In kartesischen Koordinaten $(x, y)$ gilt dann:
 			\begin{equation}
-				\oint_{\partial A} \lr{ f_1 \, \diff x + f_2 \, \diff y } = \int_A \lr{ \frac{\partial f_2}{\partial x} - \frac{\partial f_1}{\partial y} } \, \diff x \diff y
+				\iint_A \lr{ \frac{\partial f_2}{\partial x} - \frac{\partial f_1}{\partial y} } \, \diff x \, \diff y = \oint_{\partial A} \lr{ f_1 \, \diff x + f_2 \, \diff y },
 			\end{equation}
+		wobei sich die Integrationsrichtung über die Rechte-Hand-Regel mit Daumen aus der $xy$-Ebene heraus ergibt ($A$ liegt links vom Umlaufsinn).
+	\end{itemize}
+
+
+\fbox{Anwendungsbeispiele}
+	\begin{itemize}
+		\item \textbf{Gaußsches Gesetz der Elektrodynamik}\\
+		Der Satz von Gauß überführt die 1. Maxwell-Gleichung in ein Oberflächenintegral, was z.B. die Berechnung der Sprungbedingung an Grenzflächen oder des E-Felds von Zylinder- und Kugelkondensatoren ermöglicht:
+			\begin{equation*}
+				\iiint_V (\vec{\nabla} \cdot \vec{D}) \, \diff V = \oiint_{\partial V} \vec{D} \cdot \diff \vec{A} = Q_{\text{frei}}
+			\end{equation*}
+%		mit der elektrischen Flussdichte $\vec{D} = \varepsilon_0 \varepsilon_r \vec{E}$, der eingeschlossenen freien Ladung $Q_{\text{frei}}$, der Vakuumpermittivität $\varepsilon_0$ und der relativen Permittivität $\varepsilon_r$.
+
+
+		\item \textbf{Faradaysches Induktionsgesetz}\\
+		Der Satz von Stokes überführt die 3. Maxwell-Gleichung für eine ruhende Fläche $A$ in ein Linienintegral, was z.B. die Berechnung der Induktionsspannung einer Leiterschleife bzw.\ Spule (bei $N$ Windungen mit Faktor $N$) oder die Stetigkeitsbedingung der Tangentialkomponente von $\vec{E}$ an Grenzflächen ermöglicht:
+			\begin{equation*}
+				\iint_A (\vec{\nabla} \times \vec{E}) \cdot \diff \vec{A} = \oint_{\partial A} \vec{E} \cdot \diff \vec{l} = -\frac{\diff \Phi_m}{\diff t}
+			\end{equation*}
+%		mit dem magnetischen Fluss $\Phi_m(t) := \iint_A \vec{B} \cdot \diff \vec{A}$.
 	\end{itemize}
 
 
@@ -2321,11 +2463,11 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	
 	Menge $V = \{ (x,y,z) \ | \ x^2 + y^2 + z^2 \leq 1 \}$\\
 	\\
-	ges: Oberflächenintegral $\int_{\partial V} \vec{f} \cdot \diff\vec{A}$ mittels Satz von Gauß \\
+	ges: Oberflächenintegral $\oiint_{\partial V} \vec{f} \cdot \diff\vec{A}$ mittels Satz von Gauß \\
 	\\
 	Verwende den Satz von Gauß, um das Oberflächenintegral in ein Volumenintegral zu überführen:
 		\begin{align*}
-			\int_{\partial V} \vec{f} \cdot \diff \vec{A} &= \int_V \vec{\nabla} \cdot \vec{f} \, \diff V
+			\oiint_{\partial V} \vec{f} \cdot \diff \vec{A} &= \iiint_V \vec{\nabla} \cdot \vec{f} \, \diff V
 		\end{align*}
 	
 	Bestimme die Divergenz:
@@ -2335,7 +2477,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	
 	Setze die Divergenz in das Oberflächenintegral ein und gehe zu Kugelkoordinaten über, um das Integrationsgebiet einfacher integrieren zu können:
 		\begin{align*}
-			\int_{\partial V} \vec{f} \cdot \diff \vec{A} &= 2 \int_V 1 \, \diff V + 2 \int_V y \, \diff V + 2 \int_V z \, \diff z \\
+			\oiint_{\partial V} \vec{f} \cdot \diff \vec{A} &= 2 \iiint_V 1 \, \diff V + 2 \iiint_V y \, \diff V + 2 \iiint_V z \, \diff z \\
 			&= 2 \int_0^{2\pi} \int_0^\pi \int_0^1 r\sin\theta \, \diff r \diff \theta \diff \varphi \\
 			&\phantom{=} + 2 \int_0^{2\pi} \int_0^\pi \int_0^1 r\sin\theta\sin\varphi \cdot r\sin\theta \, \diff r \diff \theta \diff \varphi \\
 			 &\phantom{=} + 2 \int_0^{2\pi} \int_0^\pi \int_0^1 r\cos\theta \cdot r\sin\theta \, \diff r \diff \theta \diff \varphi
@@ -2345,7 +2487,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	Analog verschwindet $\sin\theta\cos\theta$ über $\theta \in [0,\pi]$.\\
 	Das erste Inegral ergibt, da der Integrand in kartesischen Koordinaten 1 war, einfach das Kugelvolumen mit Radius 1:
 		\begin{align*}
-			\int_{\partial V} \vec{f} \cdot \diff \vec{A} &= 2 \cdot \frac{4\pi}{3} \cdot 1^3 = \frac{8\pi}{3}
+			\oiint_{\partial V} \vec{f} \cdot \diff \vec{A} &= 2 \cdot \frac{4\pi}{3} \cdot 1^3 = \frac{8\pi}{3}
 		\end{align*}
 
 
@@ -2359,6 +2501,23 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		}
 		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y,z) = (2x,y^2,z^2)$ und dem Integrationsgebiet $V = \{ (x,y,z) \ | \ x^2 + y^2 + z^2 \leq 1 \}$}
 	\end{figure}
+
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: $\vec{f}:A \subset \mathbb{R}^3 \longrightarrow \mathbb{R}^3, (x,y,z) \mapsto (..., ..., ...)$, Integrationsbereich $A = \{ ... \}$\\
+	ges: ...\\
+	\\
+	...
+
+
 
 \hrule
 }
@@ -2402,7 +2561,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \newpage
 
 
-\section{Appendix A: Visualisierung mittels Mathematica}
+\section{Appendix A: Visualisierungen mittels Mathematica}
 	\begin{table}[H]
 		\centering
 		\caption{Einige Befehle zur Visualisierung mehrdimensionaler Funktionen}
@@ -2418,7 +2577,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 			\hline
 				\texttt{ParametricPlot3D[\{$f_1(t)$,$f_2(t)$,$f_3(t)$\}, \{t,tmin,tmax\}]} & Stellt die Trajektorie einer vektorwertigen Funktion mit einem Argument dar\\
 			\hline
-				\texttt{ RegionPlot3D[cond, \{x,-xmin,xmax\}, \{y,-ymin,ymax\}, \{z,-zmin,zmax\}] } &  \\
+				\texttt{RegionPlot3D[cond, \{x,-xmin,xmax\}, \{y,-ymin,ymax\}, \{z,-zmin,zmax\}] } & Stellt die Menge dar, die die Bedinung \texttt{cond} (z.B. $x^2 + y^2 \leq 1$) erfüllt \\
 			\hline\hline
 		\end{tabularx}
 	\end{table}
@@ -2433,6 +2592,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		Begriff & Erklärung \\
 	\hline
 		Diffeomorphismus &  \\
+	\hline
+		Differentialoperator & Abbildung, die einer Funktion eine Funktion zuordnet, die deren Ableitung(en) involviert \\
 	\hline
 		Divergenz (Grenzwertverhalten) &  \\
 	\hline
@@ -2460,6 +2621,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 	\hline
 		Parametrisierung & Die zu einer \textit{Kurve} passenden \textit{Wege} \\
 	\hline
+		quellenfrei &  \\
+	\hline
 		Rotation &  \\
 	\hline
 		Satz von Fubini & Satz, der es erlaubt, ein $n$-dimensionales Integral schrittweise in Teilintegrale aufzuspalten, indem zuerst über $m$ Variablen und anschließend über die übrigen $n-m$ Variablen integriert wird. Insbesondere darf dabei die Integrationsreihenfolge der einzelnen Koordinaten beliebig vertauscht werden:
@@ -2485,6 +2648,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 			Vertauschungssatz & \textcolor{blue}{siehe \textit{Satz von Fubini}} \\
 		\hline
 			Weg & Stetige Abbildung $\vec{\varphi}: I \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto \vec{\varphi}(t)$ \\
+		\hline
+			wirbelfrei &  \\
 	\hline\hline
 \end{xltabular}
 \end{document}
