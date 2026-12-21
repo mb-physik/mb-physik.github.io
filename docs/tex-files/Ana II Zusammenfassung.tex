@@ -1910,13 +1910,13 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \\
 \fbox{Definitionen}
 	\begin{itemize}
-		\item \textbf{Parametrisierung}\\
-		Abbildung $\vec{\alpha}:I \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto \vec{\alpha}(t)$
-		
-		
-		\item \textbf{Kurve}\\
-		Bildmenge einer Parametrisierung
-		
+		\item \textbf{Kurvenparametrisierung}\\
+		Abbildung mit einem 1d Definitionsbereich, deren Bildmenge eine Kurve im Raum beschreibt:
+			\begin{align}
+				\vec{\alpha} : I \subseteq \mathbb{R} &\longrightarrow \mathbb{R}^n \notag \\
+				t &\mapsto \vec{\alpha}(t)
+			\end{align}
+
 		
 		\item \textbf{Kurvenintegral (skalare Funktion)}\\
 		\textcolor{red}{ERGÄNZEN Dimensionen Vektorräume}
@@ -2145,7 +2145,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		\item \textbf{Flächenparametrisierung}\\
 		...
 			\begin{align}
-				\vec{\Phi} : \mathbb{R}^2 &\longrightarrow \mathbb{R}^3 \\
+				\vec{\Phi} : U \subseteq \mathbb{R}^2 &\longrightarrow \mathbb{R}^3 \\
 				\vec{u} &\mapsto \vec{\Phi}(\vec{u})
 			\end{align}
 		
@@ -2512,11 +2512,101 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $\vec{f}:A \subset \mathbb{R}^3 \longrightarrow \mathbb{R}^3, (x,y,z) \mapsto (..., ..., ...)$, Integrationsbereich $A = \{ ... \}$\\
-	ges: ...\\
+	geg: vektorwertige Abbildung
+		\begin{align*}
+			\vec{f} : A \subset \mathbb{R}^3 &\longrightarrow \mathbb{R}^3 \\
+			(x,y,z) &\mapsto (-y, x^2, x+2y),
+		\end{align*}
+	
+	Integrationsbereich $A = \{ (x,y) \subseteq \mathbb{R}^2 \ | \ 0 \leq x \leq 2 \wedge 0 \leq y \leq 1 \wedge z=0 \}$ \\
+	ges: vektorielles Kurvenintegral $\oint_{\partial A} \vec{f} \cdot \diff\vec{l}$ mittels Satz von Stokes \\
 	\\
-	...
+	Schreibe das Kurvenintegral mittels Satz von Stokes in ein Flächenintegral um:
+		\begin{align*}
+			\oint_{\partial A} \vec{f} \cdot \diff \vec{l} &= \iint_A (\vec{\nabla} \times \vec{f}) \cdot \diff\vec{A} \\
+			&= \iint_U \left\langle \lr{ \vec{\nabla} \times \vec{f} }(\vec{\Phi}(\vec{u})), \frac{\partial\vec{\Phi}}{\partial u_1} \times \frac{\partial\vec{\Phi}}{\partial u_2} \right\rangle \, \diff^2 u
+		\end{align*}
 
+	Parametrisiere das Integrationsgebiet durch die Flächenparametrisierung:
+		\begin{align*}
+			\vec{\Phi} : [0,2] \times [0,1] \subseteq \mathbb{R}^2 &\longrightarrow \mathbb{R}^3 \\
+			(u_1, u_2) &\mapsto (u_1, u_2, 0)
+		\end{align*}
+	
+	Somit folgt für die Terme im Integral:
+		\begin{align*}
+			(\vec{\nabla} \times \vec{f})(\vec{x})
+			&=
+			\left(
+			\begin{matrix}
+				\partial_y (x+2y) &- &\partial_z (x^2) \\
+				\partial_z (-y) &- &\partial_x (x+2y) \\
+				\partial_x (x^2) &- &\partial_y (-y)
+			\end{matrix}
+			\right)
+			=
+			\begin{pmatrix}
+				0 \\
+				-1 \\
+				2x+1
+			\end{pmatrix} \\
+			\bullet \ (\vec{\nabla} \times \vec{f})(\vec{\Phi}(\vec{u}))
+			&=
+			\begin{pmatrix}
+				0 \\
+				-1 \\
+				2u_1+1
+			\end{pmatrix} \\
+			\bullet \ \frac{\partial\vec{\Phi}}{\partial u_1} \times \frac{\partial\vec{\Phi}}{\partial u_2}
+			&=
+			\begin{pmatrix}
+				1 \\
+				0 \\
+				0
+			\end{pmatrix}
+			\times
+			\begin{pmatrix}
+				0 \\
+				1 \\
+				0
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				0 \\
+				0 \\
+				1
+			\end{pmatrix}
+		\end{align*}
+
+	Somit ergibt sich für das Kurvenintegral:
+		\begin{align*}
+			\oint_{\partial A} \vec{f} \cdot \diff \vec{l} &= \int_0^1 \int_0^2
+			\begin{pmatrix}
+				0 \\
+				-1 \\
+				2u_1+1
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				0 \\
+				0 \\
+				1
+			\end{pmatrix}
+			\, \diff u_1 \diff u_2 = \int_0^1 \int_0^2 (2u_1 + 1) \, \diff u_1 \diff u_2 \\
+			&= \int_0^1 \lr{ 2 \cdot \frac{2^2}{2} + 2 } \, \diff u_2 = 4 + 2 = 6
+		\end{align*}
+
+
+\newpage
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/satz von stokes.pdf}
+		}
+		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y,z) = (-y,x^2,x+2y)$ und dem Integrationsbereich $A = \{ (x,y) \subseteq \mathbb{R}^2 \ | \ 0 \leq x \leq 2 \wedge 0 \leq y \leq 1 \wedge z=0 \}$}
+	\end{figure}
 
 
 \hrule
@@ -2625,7 +2715,7 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 	\hline
 		Rotation &  \\
 	\hline
-		Satz von Fubini & Satz, der es erlaubt, ein $n$-dimensionales Integral schrittweise in Teilintegrale aufzuspalten, indem zuerst über $m$ Variablen und anschließend über die übrigen $n-m$ Variablen integriert wird. Insbesondere darf dabei die Integrationsreihenfolge der einzelnen Koordinaten beliebig vertauscht werden:
+		Satz von Fubini & Satz, der es erlaubt, ein $n$-dimensionales Integral schrittweise in Teilintegrale aufzuspalten, indem zuerst über $m$ Variablen	 und anschließend über die übrigen $n-m$ Variablen integriert wird. Insbesondere darf dabei die Integrationsreihenfolge der einzelnen Koordinaten beliebig vertauscht werden:
 			\begin{align*}
 				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^{n-m}} \lr{ \int_{\mathbb{R}^m} f(\vec{x}) \, \diff^m x } \diff^{n-m} x
 			\end{align*} \\
