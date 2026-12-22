@@ -58,7 +58,8 @@
 
 
 \section*{Abstrakt}
-Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konvergenzverhalten von mehrdimensionalen Folgen, Reihen und reellen Funktionen sowie der Integral- und Differentialrechnung beschäftigt. Neben skalaren Funktionen mit mehreren Variablen werden im Teilbereich der Vektoranalysis ebenso 
+Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konvergenzverhalten von mehrdimensionalen Folgen, Reihen und reellen Funktionen sowie der Integral- und Differentialrechnung beschäftigt. Mehrdimensionale Abbildungen können dabei entweder skalar oder vektorwertig sein, d.h. auf eine Zahl oder einen Spaltenvektor abbilden.\\
+
 
 
 \newpage
@@ -68,8 +69,47 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 \subsection{Vektorraum}
 \fbox{Definitionen}
 	\begin{itemize}
-		\item \textbf{Vektorraum}\\
-		Ein \textit{$K$-Vektorraum} $(V, \oplus, \odot)$ besteht aus einer nichtleeren Menge $V$, einem Körper $(K,+,\cdot)$ (meist $\mathbb{R}$ oder $\mathbb{C}$) sowie einer Vektoraddition $\oplus: V \times V \to V$ und einer Skalarmultiplikation $\odot: K \times V \to V$, welche die Vektorraumaxiome (abelsche Gruppe bezüglich $\oplus$, Assoziativität, Distributivität und $1 \odot \vec{v} = \vec{v}$) erfüllen.
+		\item \textbf{$K$-Vektorraum}\\
+		Sei $V$ eine Menge, $(K, \cdot, +)$ ein Körper und $\oplus : V \times V \to V$, $\oplus : V \times V \to V$ Verknüpfungen (genannt \textit{Vektoraddition} und \textit{Skalarprodukt}).\\
+		Der \textit{$K$-Vektorraum} ist die \textit{algebraische Struktur} $(V,\oplus,\odot)$, das die folgenden Eigenschaften erfüllt, wobei $\vec{u}, \vec{v}, \vec{w} \in V$ und $\alpha, \beta \in K$:
+			\begin{enumerate}
+				\item \textbf{Assoziativgesetz}
+					\begin{equation}
+						\vec{u} \oplus ( \vec{v} \oplus \vec{w} ) = ( \vec{u} \oplus \vec{v} ) \oplus \vec{w}
+					\end{equation}
+				
+				
+				\item \textbf{neutrales Element}
+					\begin{equation}
+						\exists 0_V \in V \ \text{s.d.} \ \forall \vec{v} \in V : \vec{v} \oplus 0_V = 0_V \oplus \vec{v} = \vec{v}
+					\end{equation}
+				
+				
+				\item \textbf{inverses Element}
+					\begin{equation}
+						\forall \vec{v} \in V \ \exists -\vec{v} \in V : v \oplus (-\vec{v}) = (-\vec{v}) \oplus \vec{v} = 0_V
+					\end{equation}
+				
+				
+				\item \textbf{Kommutativgesetz}
+					\begin{equation}
+						\forall \vec{u}, \vec{v} \in V : \vec{v} \oplus \vec{u} = \vec{u} \oplus \vec{v}
+					\end{equation}
+				
+				
+				\item \textbf{Distributivgesetze}
+					\begin{align}
+						\alpha \odot ( \vec{u} \oplus \vec{v} ) &= ( \alpha \odot \vec{u} ) \oplus ( \alpha \odot \vec{v} ) \\
+						(\alpha + \beta) \odot \vec{v} &= (\alpha \odot \vec{v}) \oplus (\beta \odot \vec{v}) \\
+						(\alpha \cdot \beta) \odot \vec{v} &= \alpha \odot (\beta \odot \vec{v})
+					\end{align}
+				
+				
+				\item \textbf{Einselement}
+					\begin{equation}
+						\exists 1 \in K \ \text{s.d.} \ \forall \vec{v} \in V : 1 \odot \vec{v} = \vec{v}
+					\end{equation}
+			\end{enumerate}
 
 		
 		\item \textbf{Koordinatenraum}\\
@@ -93,12 +133,21 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 		\item \textbf{skalare Abbildung}\\
 		Mehrdimensionalen Abbildung, die auf einen eindimensionalen Vektorraum abbildet:
 			\begin{align}
-					f:K^n \to K, \qquad (x_1,...,x_2) \mapsto f(x_1, ..., x_n)
+					f : K^n &\to K, \\
+					(x_1,...,x_2) &\mapsto f(x_1, ..., x_n)
 			\end{align}
 		
 		
 		\item \textbf{vektorwertige Abbildung}\\
 		Mehrdimensionale Abbildung, die auf einen Vektorraum mit Dimension $>1$ abbildet
+		
+		
+		\item \textbf{Vektorfeld}\\
+		Vektorwertige Abbildung, deren Definitions- und Zielbereich dieselbe Dimension besitzen:
+			\begin{align}
+				\vec{f} : K^n &\to K^n \\
+				(x_1, ..., x_n) &\mapsto \vec{f}(x_1, ..., x_n)
+			\end{align}
 	\end{itemize}
 
 
@@ -205,7 +254,7 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 
 		\item \textbf{Summennorm}\\
 			\begin{equation}
-				\|\vec{x}\|_1 := \sum_{i=1}^n |x_i|^2
+				\|\vec{x}\|_1 := \sum_{i=1}^n |x_i|
 			\end{equation}
 			
 					
@@ -226,28 +275,127 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 
 
 \section{Konvergenz und Divergenz}
-\subsection{Definitionen}
+\subsection{Folgen \& Reihen}
 \fbox{Definitionen}
-\begin{itemize}
-	\item \textbf{Konvergenz}\\
-	...
-		\begin{align}
-			\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = f(\vec{a}) \qquad &:\Leftrightarrow \qquad \forall \varepsilon > 0 \exists \delta > 0 \text{ s.d. } \forall \vec{x} \in \mathbb{R}^n: \|\vec{x} - \vec{a}\| < \delta \Rightarrow | f(\vec{x}) - f(\vec{a}) | < \varepsilon \\
-			\lim_{\vec{x} \to \infty} f(\vec{x}) = \vec{l} \qquad &:\Leftrightarrow \qquad ...
-		\end{align}
+	\begin{itemize}
+		\item \textbf{Konvergenz} ($\varepsilon$-$n_0$-Kriterium) \\
+		Eine Folge $\vec{a} : I \subseteq \mathbb{N} \to \mathbb{R}^n, n\mapsto\vec{a}_n$ konvergiert für $n\to\infty$ gegen den Grenzwert $\vec{l}$, falls:
+			\begin{equation}
+				\vec{l} = \lim_{n\to\infty}\vec{a}_n \quad :\Leftrightarrow \quad \forall \varepsilon > 0 \ \exists n_0 \in \mathbb{N} \ \text{s.d.} \ \forall n \geq n_0: ||\vec{a}_n - \vec{l}|| \leq \varepsilon
+			\end{equation}
+	\end{itemize}
 
 
-	\item \textbf{Divergenz}\\
-	...
-\end{itemize}
+\subsection{Reelle Funktionen}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Konvergenz} ($\varepsilon$-$\delta$-Kriterium) \\
+		Eine Abbildung $\vec{f} : \Omega \subseteq X \to Y$ ist \textit{konvergent} für $\vec{x} \to \vec{x}_0$, falls:
+			\begin{equation}
+				\lim_{\vec{x}\to\vec{x}_0} \vec{f}(\vec{x}) = \vec{l} \quad :\Leftrightarrow \quad \forall \varepsilon > 0 \ \exists \delta > 0 \ \text{s.d.} \ \forall \vec{x} \in \Omega : \| \vec{x} - \vec{x}_0 \|_X \leq \delta \Rightarrow \| \vec{f}(\vec{x}) - \vec{l} \|_Y \leq \varepsilon
+			\end{equation}
+		
+		
+		\item \textbf{Stetigkeit}\\
+		Eine Abbildung $\vec{f} : \Omega \subseteq X \to Y$ ist \textit{stetig} im Punkt $\vec{x}_0$, falls:
+			\begin{equation}
+				\lim_{\vec{x}\to\vec{x}_0}\vec{f}(\vec{x}) = \vec{f}(\vec{x}_0) \qquad :\Leftrightarrow \qquad \forall \varepsilon > 0 \ \exists \delta > 0 \ \text{s.d.} \ \forall \vec{x} \in \Omega : \| \vec{x} - \vec{x}_0 \|_X \leq \delta \Rightarrow \| \vec{f}(\vec{x}) - \vec{f}(\vec{x}_0) \|_Y \leq \varepsilon
+			\end{equation}
+	\end{itemize}
+
+
+\fbox{Algorithmen}
+	\begin{itemize}
+		\item \textbf{Konvergenz}\\
+		Die prakitsche Bestimmung der Konvergenz einer Abbildung ergolt gemäß der folgenden Schritte:
+			\begin{enumerate}
+				\item ...
+				
+				
+				\item ...
+			\end{enumerate}
+
+
+		\item \textbf{Stetigkeit}\\
+		Zur praktischen Überprüfung der Stetigkeit werden die folgenden 3 Kriterien der Reihe nach überprüft. Schlägt eines Fehl, so ist die Abbildung am Punkt $\vec{x}_0$ nicht stetig:
+			\begin{enumerate}
+				\item \textbf{Funktionswert $f(\vec{x}_0)$ existiert}
+				
+				
+				\item \textbf{Konvergenz für $\vec{x}\to\vec{x}_0$}
+		
+		
+		\item \textbf{Grenzwert stimmt für alle Wege überein} (negatives Kriterium)
+			\end{enumerate}		
+	\end{itemize}
 
 
 \newpage
 
 
-\subsection{Folgen}
-\subsection{Reihen}
-\subsection{Reelle Funktionen}
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	zz: $\lim_{(x,y)\to(0,0)} \frac{y^3}{x^2 + y^2} = 0$ mittels Definition\\
+	\\
+	Per Definition ist die zu zeigende Aussage äquivalent zu:
+		\begin{align*}
+			\lim_{(x,y) \to (0,0)} \frac{y^3}{x^2 + y^2} = 0
+			\Leftrightarrow \forall\varepsilon > 0 \ \exists\delta > 0 \ \text{s.d.} \ \forall \vec{x} \in \Omega : 0 < \| \vec{x} - \vec{0} \|_2 \leq \delta \Rightarrow \left| \frac{y^3}{x^2 + y^2} - 0 \right| \leq \varepsilon
+		\end{align*}
+
+	Führe zunächst eine Nebenrechnung durch, um eine von $(x,y)$ unabhängige Wahl $\delta(\varepsilon)$ zu finden. Beginne dabei auf der rechten Seite der Folgerung und verwende $x^2 \geq 0$ (also $y^2 \leq x^2 + y^2$) sowie $x^2 + y^2 > 0$:
+		\begin{align*}
+			\left| \frac{y^3}{x^2 + y^2} - 0 \right|
+			= |y| \cdot \frac{y^2}{x^2 + y^2}
+			\leq |y| \cdot 1
+			= \sqrt{y^2}
+			\leq \sqrt{x^2 + y^2}
+			= \|\vec{x} - \vec{0}\|_2
+			\leq \delta \stackrel{!}{\leq} \varepsilon
+		\end{align*}
+
+	Daraus lässt sich direkt $\delta := \varepsilon$ ablesen.\\
+	\\
+	Sei $\varepsilon > 0$ beliebig. Wähle $\delta := \varepsilon > 0$.\\
+	Dann gilt für alle $(x,y) \in \Omega$ mit $\|\vec{x} - \vec{0}\|_2 \leq \delta$:
+		\begin{align*}
+			\left| \frac{y^3}{x^2 + y^2} - 0 \right|
+			= |y| \cdot \frac{y^2}{x^2 + y^2}
+			\leq |y|
+			= \sqrt{y^2}
+			\leq \sqrt{x^2 + y^2}
+			= \|\vec{x} - \vec{0}\|_2
+			\leq \delta
+			= \varepsilon \qquad \blacksquare
+		\end{align*}
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/konvergenz.pdf}
+		}
+		\caption{Darstellung der skalaren Abbildung $f(x,y) = \frac{y^3}{x^2 + y^2}$ sowie dem Punkt $\vec{x}_0$, für den die Konvergenz geprüft wird}
+	\end{figure}
+\hrule
+}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: 
+
+
+\vfill
+
+
+\hrule
+}
 
 
 \newpage
@@ -316,12 +464,6 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 			\begin{equation}
 				\diff(f \cdot g)(\vec{x}) = g(\vec{x}) \cdot \diff f(\vec{x}) + f(\vec{x}) \cdot \diff g(\vec{x})
 			\end{equation}
-		
-		
-		{\color{red}
-		\item \textbf{Produktregel (vektorwertige Funktionen)}\\
-		...
-		}
 			
 		
 		\item \textbf{Quotientenregel}\\
@@ -1128,27 +1270,8 @@ In diesem Abschnitt werden die \textit{Differentialoperatoren} Gradient, Diverge
 \subsection{Taylor-Entwicklung}
 \fbox{Definitionen}
 \begin{itemize}
-
-	\item \textbf{Taylor-Reihe}\\
-	...
-		\begin{equation}
-			f(\vec{x}) = \sum_{k=0}^\infty D^{(k)}f(\vec{x}_0)(\vec{x} - \vec{x}_0),
-		\end{equation}
-	
-	mit dem sogenannten Differential $k$-ter Ordnung $D^{(k)}\vec{f}(\vec{x}_0)$.
-		
-
-	\item \textbf{Taylor-Polynom} (2. Ordnung)\\
-	...
-		\begin{align}
-			T_{\vec{f},\vec{x}_0,2}(\vec{x}) &= f(\vec{x}_0) + \underline{J}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) + \frac{1}{2} (\vec{x} - \vec{x}_0)^T \underline{H}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) \\
-			&= f(\vec{x}_0) + \sum_{i=1}^n \frac{\partial f}{\partial x_i} \cdot (x_i - x_{0i}) + \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n \frac{\partial^2 f}{\partial x_i \partial x_j} (x_i - x_{0i}) (x_j - x_{0j})
-		\end{align}
-	
-	mit der Jacobi-Matrix $\underline{J}_{\vec{f}}(\vec{x}_0)$ und der Hesse-Matrix $\underline{H}_{\vec{f}}(\vec{x}_0)$.
-	
-	
-	\item \textbf{Hesse-Matrix}
+	\item \textbf{Hesse-Matrix}\\
+	Matrix, die der Taylor-Entwicklung vorkommt und die Krümmung der Funktion am Entwicklungspunkt beschreibt:
 		\begin{equation}
 			\underline{H}_f(\vec{x}_0)
 			:=
@@ -1158,6 +1281,25 @@ In diesem Abschnitt werden die \textit{Differentialoperatoren} Gradient, Diverge
 				\frac{\partial^2 f}{\partial x_n \partial x_1} & \dots & \frac{\partial^2 f}{\partial x_n^2}
 			\end{pmatrix}
 		\end{equation}
+
+
+	\item \textbf{Taylor-Reihe}\\
+	Entwicklung einer skalaren Abbildung $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}$ als unendliche Reihe der Verschiebung $\vec{x} - \vec{x}_0$:
+		\begin{equation}
+			f(\vec{x}) = \sum_{k=0}^\infty D^{(k)}f(\vec{x}_0)(\vec{x} - \vec{x}_0),
+		\end{equation}
+	
+	mit dem \textit{Differential} $k$-ter Ordnung $D^{(k)}\vec{f}(\vec{x}_0)$.
+		
+
+	\item \textbf{Taylor-Polynom} (2. Ordnung)\\
+	Polynom, das durch das Abbrechen der Taylor-Reihe nach der 2. Ordnung entsteht:
+		\begin{align}
+			T_{\vec{f},\vec{x}_0,2}(\vec{x}) &= f(\vec{x}_0) + \underline{J}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) + \frac{1}{2} (\vec{x} - \vec{x}_0)^T \underline{H}_{\vec{f}}(\vec{x}_0) (\vec{x} - \vec{x}_0) \\
+			&= f(\vec{x}_0) + \sum_{i=1}^n \frac{\partial f}{\partial x_i} \cdot (x_i - x_{0i}) + \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n \frac{\partial^2 f}{\partial x_i \partial x_j} (x_i - x_{0i}) (x_j - x_{0j})
+		\end{align}
+	
+	mit der Jacobi-Matrix $\underline{J}_{\vec{f}}(\vec{x}_0)$ und der Hesse-Matrix $\underline{H}_{\vec{f}}(\vec{x}_0)$.
 \end{itemize}
 
 
@@ -1409,7 +1551,7 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 
 
 \subsection{Methode der Lagrange-Multiplikatoren}
-Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $f:\mathbb{R}^n \to \mathbb{R}, (x_1, ..., x_n) \mapsto f(x_1, ..., x_n)$ unter $m$ Nebenbedingungen $g_1(x_1, ..., x_n) = 0, ..., g_m(x_1, ..., x_n) = 0$ zu minimieren/maximieren.\\
+Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine skalare Funktion $f:\mathbb{R}^n \to \mathbb{R}, (x_1, ..., x_n) \mapsto f(x_1, ..., x_n)$ unter $m$ Nebenbedingungen $g_1(x_1, ..., x_n) = 0, ..., g_m(x_1, ..., x_n) = 0$ extremalisiert.\\
 \\
 \fbox{Algorithmus}
 	\begin{enumerate}
@@ -1626,6 +1768,11 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		wobei $N$ die Anzahl der Quader im Integrationsgebiet ist.
 	\end{itemize}
 
+\textcolor{red}{ERGÄNZEN Skizze}
+
+
+\newpage
+
 
 \fbox{Rechentechniken}
 	\begin{itemize}
@@ -1642,9 +1789,6 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^n} f( \vec{\Phi}(\vec{u}) ) \cdot | \det \underline{J}_{\vec{\Phi}}(\vec{u}) | \, \diff^n u
 			\end{equation}
 	\end{itemize}
-
-
-\newpage
 
 
 \fbox{Resultate}
@@ -1825,15 +1969,16 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 
 
 \subsection{Rotationsvolumen}
-...\\
-\\
-\fbox{Resultate}
+\fbox{Definition}
 	\begin{itemize}
 		\item \textbf{Rotationsvolumen}\\
-		Das Volumen eines Rotationskörpers, der durch die Rotation der Funktion $r:[a,b]\to \mathbb{R}, x\mapsto r(x)$ um die $x$-Achse erzeugt wird, ist
+		Volumen eines Körpers, der durch invariant unter Rotationen um die Drehachse (hier in $x$-Richtung) ist
 			\begin{equation}
-				V = \pi \cdot \int_a^b r^2(x)\,\diff x
+				V = \pi \cdot \int_a^b r^2(x)\,\diff x,
 			\end{equation}
+		
+		wobei $r:[a,b] \subseteq \mathbb{R} \to \mathbb{R}, x \mapsto r(x)$ das Profil des Querschnitts entlang der $x$-$y$- oder $x$-$z$-Ebene beschreibt.
+	
 		
 		{\color{red}
 		\item \textbf{Oberfläche}\\
@@ -1844,21 +1989,40 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		}
 	\end{itemize}
 
+\textcolor{red}{ERGÄNZEN Skizze}
+
+
+\newpage
+
 
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $r:[0,8] \subset \mathbb{R} \to \mathbb{R}, x \mapsto r(x) = \sqrt[3]{x} = y$\\
-	ges: Rotationsvolumen $V$ für Rotation um $x$-Achse\\
+	geg: $r:[0,8] \subset \mathbb{R} \to \mathbb{R}, x \mapsto r(x) = \sqrt[3]{x}$\\
+	ges: Rotationsvolumen \\
 	\\
 	Das Rotationsvolumen ergibt sich mittels:
 		\begin{align*}
-			V &= \pi \cdot \int_0^8 (\sqrt[3]{x})^2\,\diff x = \pi \int_0^8 x^{3/2}\,\diff x = \pi \frac{3}{5} \left. x^{\frac{5}{3}} \right|_0^8 = \pi \frac{3}{5} 8^{\frac{5}{3}} = \pi \frac{3}{5} (2^3)^{\frac{5}{3}} = \pi \frac{3}{5} 2^5 = \frac{96\pi}{5}
+			V &= \pi \cdot \int_a^b r^2(x) \, \diff x
+		\end{align*}
+		
+	Einsetzen der Kontur $r(x)$ sowie der Grenzen $a=0, b=8$ liefert:
+		\begin{align*}
+			V &= \pi \cdot \int_0^8 (\sqrt[3]{x})^2 \, \diff x \\
+			&= \pi \cdot \int_0^8 x^{3/2} \, \diff x \\
+			&= \pi \cdot \frac{3}{5} \cdot \left. x^{\frac{5}{3}} \right|_0^8 \\
+			&= \pi \cdot \frac{3}{5} \cdot 8^{\frac{5}{3}} \\
+			&= \pi \cdot \frac{3}{5} \cdot (2^3)^{\frac{5}{3}} \\
+			&= \pi \cdot \frac{3}{5} \cdot 2^5 \\
+			&= \frac{96\pi}{5}
 		\end{align*}
 		
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.6\textwidth]{Grafiken/Ana II Rotationskörper.pdf}	
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/Ana II Rotationskörper.pdf}
+		}
+		\caption{Darstellung des Rotationsvolumens mit der Kontur $r(x) = \sqrt[3]{x}$ auf dem Intervall $x \in [0,8]$}
 	\end{figure}
 \hrule
 }
@@ -1867,38 +2031,38 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 \newpage
 
 
-{\color{violet}
-\hrule
-	\fbox{Herleitung}\\
-	zz: $\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x$
-	\begin{figure}[H]
-		\centering
-		\fbox{
-			\includegraphics[width=0.8\textwidth]{Grafiken/Ana II Rotationskörper Herleitung.pdf}
-		}
-		\caption{Skizzen zur Veranschaulichung der Herleitung zum Rotationsvolumen}
-	\end{figure}
-
-
-	Mittels des Satzes des Pythagoras für den Kreisradius ergibt sich:
-		\begin{align*}
-			r(x)^2 &= y^2 + z^2 \qquad\Leftrightarrow\qquad z_{1,2} = \pm \sqrt{r(x)^2 - y^2}
-		\end{align*}
-	
-	$y$ muss einfach von -$r(x)$ bis $r(x)$ integriert werden. Somit ergibt sich
-		\begin{align*}
-			\tilde{A} &= \int_{\tilde{A}} 1\,\diff y\diff z = \int_{-r(x)}^{r(x)} \lr{ \int_{-\sqrt{r(x)^2-y^2}}^{+\sqrt{r(x)^2-y^2}} 1\,\diff z}\diff y = 2\int_{-r(x)}^{r(x)} \sqrt{r(x)^2 - y^2}\,\diff y \\
-			&= 2\int_{-r(x)}^{r(x)} r \sqrt{1- \lr{ \frac{y}{r} }^2} =
-		\intertext{Löse dieses Integral mittels der trigonometrischen Substitution $\sin(u) = \frac{y}{r}$, um $\cos(u) = \sqrt{1 - \sin^2(u)}$ verwenden zu können.}
-			&= 2r \int_{\arcsin\lr{-\frac{r}{r}}}^{\arcsin\lr{\frac{r}{r}}} \underbrace{\sqrt{1 - \sin^2(u)}}_{=\cos u}\,(\diff u\cdot \cos u\cdot r) = 2r^2 \int_{-\pi/2}^{\pi/2} \cos^2u\,\diff u = \\
-			&= 2r^2 \int_{-\pi/2}^{\pi/2} \frac{1}{2}\lr{ \cos(2u) + 1 }\,\diff u = r^2 \lr{ \cancel{\left.\frac{1}{2}\sin(2u) \right|_{-\pi/2}^{\pi/2}} + \lr{\pi/2 - (-\pi/2} } = \\
-			&= \pi r(x)^2
-		\intertext{Es verbleibt alle Querschnitte von $a$ bis $b$ zu integrieren, was die gesuchte Formel ergibt.}
-			\text{vol}(K) &= \pi \int_a^b r(x)^2\,\diff x \qquad\blacksquare
-		\end{align*}
-
-\hrule
-}
+%{\color{violet}
+%\hrule
+%	\fbox{Herleitung}\\
+%	zz: $\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x$
+%	\begin{figure}[H]
+%		\centering
+%		\fbox{
+%			\includegraphics[width=0.8\textwidth]{Grafiken/Ana II Rotationskörper Herleitung.pdf}
+%		}
+%		\caption{Skizzen zur Veranschaulichung der Herleitung zum Rotationsvolumen}
+%	\end{figure}
+%
+%
+%	Mittels des Satzes des Pythagoras für den Kreisradius ergibt sich:
+%		\begin{align*}
+%			r(x)^2 &= y^2 + z^2 \qquad\Leftrightarrow\qquad z_{1,2} = \pm \sqrt{r(x)^2 - y^2}
+%		\end{align*}
+%	
+%	$y$ muss einfach von -$r(x)$ bis $r(x)$ integriert werden. Somit ergibt sich
+%		\begin{align*}
+%			\tilde{A} &= \int_{\tilde{A}} 1\,\diff y\diff z = \int_{-r(x)}^{r(x)} \lr{ \int_{-\sqrt{r(x)^2-y^2}}^{+\sqrt{r(x)^2-y^2}} 1\,\diff z}\diff y = 2\int_{-r(x)}^{r(x)} \sqrt{r(x)^2 - y^2}\,\diff y \\
+%			&= 2\int_{-r(x)}^{r(x)} r \sqrt{1- \lr{ \frac{y}{r} }^2} =
+%		\intertext{Löse dieses Integral mittels der trigonometrischen Substitution $\sin(u) = \frac{y}{r}$, um $\cos(u) = \sqrt{1 - \sin^2(u)}$ verwenden zu können.}
+%			&= 2r \int_{\arcsin\lr{-\frac{r}{r}}}^{\arcsin\lr{\frac{r}{r}}} \underbrace{\sqrt{1 - \sin^2(u)}}_{=\cos u}\,(\diff u\cdot \cos u\cdot r) = 2r^2 \int_{-\pi/2}^{\pi/2} \cos^2u\,\diff u = \\
+%			&= 2r^2 \int_{-\pi/2}^{\pi/2} \frac{1}{2}\lr{ \cos(2u) + 1 }\,\diff u = r^2 \lr{ \cancel{\left.\frac{1}{2}\sin(2u) \right|_{-\pi/2}^{\pi/2}} + \lr{\pi/2 - (-\pi/2} } = \\
+%			&= \pi r(x)^2
+%		\intertext{Es verbleibt alle Querschnitte von $a$ bis $b$ zu integrieren, was die gesuchte Formel ergibt.}
+%			\text{vol}(K) &= \pi \int_a^b r(x)^2\,\diff x \qquad\blacksquare
+%		\end{align*}
+%
+%\hrule
+%}
 
 
 \newpage
@@ -1906,12 +2070,12 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 
 
 \subsection{Kurvenintegrale}
-...\\
+Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorwertige Abbildungen entlang von Kurven integrieren.\\
 \\
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{Kurvenparametrisierung}\\
-		Abbildung mit einem 1d Definitionsbereich, deren Bildmenge eine Kurve im Raum beschreibt:
+		Abbildung mit einem eindimensionalen Definitionsbereich, deren Bildmenge eine Kurve im Raum beschreibt:
 			\begin{align}
 				\vec{\alpha} : I \subseteq \mathbb{R} &\longrightarrow \mathbb{R}^n \notag \\
 				t &\mapsto \vec{\alpha}(t)
@@ -1919,7 +2083,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 
 		
 		\item \textbf{Kurvenintegral (skalare Funktion)}\\
-		\textcolor{red}{ERGÄNZEN Dimensionen Vektorräume}
+		Integral, das eine skalare Abbildung $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}$ entlang einer Kurve summiert:
 			\begin{equation}
 				\int_C f\,\diff l = \int_a^b f(\vec{\alpha}(t))\cdot \| \dot{\vec{\alpha}}(t) \| \, \diff t
 			\end{equation}
@@ -1928,7 +2092,7 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 		
 	
 		\item \textbf{Kurvenintegral (vektorwertige Abbildung)}	\\
-		\textcolor{red}{ERGÄNZEN Dimensionen Vektorräume}
+		Integral, das die Tangentialkomponente einer vektorwertigen Abbildung $\vec{f} : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$ entlang einer orientierten Kurve summiert:
 			\begin{equation}
 				\int_C \vec{f} \cdot \diff \vec{l} := \int_a^b \braket{ \vec{f}(\vec{\alpha}(t)),\dot{\vec{\alpha}}(t)} \, \diff t
 			\end{equation}
@@ -1943,6 +2107,8 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 				L(C) = \int_a^b \|\dot{\alpha}(t)\|\,\diff t
 			\end{equation}
 	\end{itemize}
+
+	\textcolor{red}{ERGÄNZEN Skizze}
 
 
 \newpage
@@ -2131,45 +2297,78 @@ Die Methode der Lagrange-Multiplikatoren ergmöglicht es eine skalare Funktion $
 
 
 \subsection{Potential} % ÜB10A4
-...
+\fbox{Definition}
+	\begin{itemize}
+		\item \textbf{Potential}\\
+		Skalare Abbildung $v:\mathbb{R}^n \to \mathbb{R}$, die mit dem Vektorfeld $\vec{f} : \mathbb{R}^n \to \mathbb{R}^n$ wie folgt zusammenhängt und bis auf eine additive Konstante eindeutig ist:
+			\begin{equation}
+				\vec{f}(\vec{x}) = -(\vec{\nabla}v)(\vec{x})
+			\end{equation}
+	\end{itemize}
+
+
+\fbox{Algorithmen}
+	\begin{itemize}
+		\item \textbf{Potential im $\mathbb{R}^2$}\\
+		...
+	
+	
+		\item \textbf{Potential im $\mathbb{R}^3$}\\
+		...
+	\end{itemize}
 
 
 \newpage
 
 
-\subsection{Oberflächenintegrale}
-...\\
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: ... \\
+	ges: ...
+
+
+\vfill
+\hrule
+}
+
+
+\newpage
+
+
+\subsection{Oberflächenintegrale im $\mathbb{R}^3$}
+Unter \textit{Oberflächenintegralen} versteht man Integrale, die skalare oder vektorwertige Abbildungen entlang von Flächen integrieren.\\
 \\
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{Flächenparametrisierung}\\
-		...
+		Abbildung mit einem zweidimensionalen Definitionsbereich, dessen Bildmenge eine Fläche im $\mathbb{R}^3$ ist:
 			\begin{align}
-				\vec{\Phi} : U \subseteq \mathbb{R}^2 &\longrightarrow \mathbb{R}^3 \\
+				\vec{\Phi} : U \subseteq \mathbb{R}^2 &\longrightarrow \mathbb{R}^3 \notag \\
 				\vec{u} &\mapsto \vec{\Phi}(\vec{u})
 			\end{align}
 		
 		
-		\item \textbf{Gram-Matrix}\\
-		...
+		\item \textbf{Gram-Matrix}
 			\begin{equation}
-				\underline{G}_{ \vec{\Phi} }(\vec{u})
+				\underline{G}_{\vec{\Phi}}(\vec{u})
 				:=
 				\begin{pmatrix}
-					\braket{ \partial_{u_1}\Phi_1, \partial_{u_1}\Phi_1 } & \braket{ \partial_{u_1}\Phi_1, \partial_{u_2}\Phi_1 } \\
-					\braket{ \partial_{u_2}\Phi_2, \partial_{u_1}\Phi_2 } & \braket{ \partial_{u_2}\Phi_2, \partial_{u_2}\Phi_2 }
+					\braket{ \partial_{u_1}\vec{\Phi}, \partial_{u_1}\vec{\Phi} } & \braket{ \partial_{u_1}\vec{\Phi}, \partial_{u_2}\vec{\Phi} } \\
+					\braket{ \partial_{u_2}\vec{\Phi}, \partial_{u_1}\vec{\Phi} } & \braket{ \partial_{u_2}\vec{\Phi}, \partial_{u_2}\vec{\Phi} }
 				\end{pmatrix}
 			\end{equation}
-		
+
+
 		\item \textbf{Oberflächenintegral (skalare Abbildung)}\\
-		...
+		Integral, das eine skalare Abbildung $f : \Omega \subseteq \mathbb{R}^3 \to \mathbb{R}$ über die Integrationsfläche $A$ summiert:
 			\begin{equation}
 				\iint_A f \, \diff \vec{A} := \iint_A f( \vec{\Phi}(\vec{u}) ) \cdot \sqrt{ \det \underline{G}_{ \vec{\Phi} }(\vec{u}) } \, \diff^2 u
 			\end{equation}
 		
 		
 		\item \textbf{Oberflächenintegral (vektorwertige Abbildung)}\\
-		...
+		Integral, das den Fluss einer vektorwertigen Abbildung $\vec{f} : \Omega \subset	\mathbb{R}^3 \to \mathbb{R}^3$ durch eine orientierte Integrationsfläche $A$ berechnet:
 			\begin{equation}
 				\iint_A \vec{f} \cdot \diff \vec{A} := \iint_A \left\langle \vec{f}(\vec{\Phi}(\vec{u})), \frac{ \partial \vec{\Phi} }{ \partial u_1 } \times \frac{ \partial \vec{\Phi} }{ \partial u_2 } \right\rangle \, \diff^2 u
 			\end{equation}
@@ -2607,8 +2806,6 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 		}
 		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y,z) = (-y,x^2,x+2y)$ und dem Integrationsbereich $A = \{ (x,y) \subseteq \mathbb{R}^2 \ | \ 0 \leq x \leq 2 \wedge 0 \leq y \leq 1 \wedge z=0 \}$}
 	\end{figure}
-
-
 \hrule
 }
 
@@ -2680,66 +2877,100 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 \begin{xltabular}{\linewidth}{p{6cm}|X}
 	\hline\hline
 		Begriff & Erklärung \\
-	\hline
-		Diffeomorphismus &  \\
+	\hline\hline
+		algebraische Struktur & Menge versehen mit Verknüpfungen auf dieser Menge, z.B. der $K$-Vektorraum $(V, \oplus, \odot)$ \\
 	\hline
 		Differentialoperator & Abbildung, die einer Funktion eine Funktion zuordnet, die deren Ableitung(en) involviert \\
 	\hline
-		Divergenz (Grenzwertverhalten) &  \\
+		Divergenz & Die \textit{Divergenz} einer vektorwertigen Abbildung $\vec{f}:\Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$ am Punkt $\vec{x}_0$ ist ein Skalar, der die lokale Quelldichte des Vektorfeldes beschreibt. Ist sie positiv, liegt bei $\vec{x}_0$ eine Quelle vor (Feldlinien laufen auseinander); ist sie negativ, eine Senke (Feldlinien laufen zusammen).
+			\begin{equation*}
+				\text{div} \vec{f}(\vec{x}_0) = \vec{\nabla} \cdot \vec{f}(\vec{x}_0)
+			\end{equation*} \\
 	\hline
-		Divergenz (Vektoranalysis) &  \\
+		Gradient & Der \textit{Gradient} $\vec{\nabla}f(\vec{x}_0) $ einer skalaren Abbildung $f:\Omega \subseteq \mathbb{R}^n \to \mathbb{R}$ am Punkt $\vec{x}_0 \in \Omega$ ist ein Vektor, der in die Richtung zeigt, in die der Funktionswert $f(\vec{x})$ zunimmt. \\
 	\hline
-		Gradient &  \\
+		Gram-Matrix & Matrix, die zur Berechnung von Oberflächenintegralen skalarer Abbildungen $f : \Omega \subseteq \mathbb{R}^3 \to \mathbb{R}$ benötigt wird.
+		Deren Elemente bestehen aus den Skalarprodukten der partiellen Ableitungen der Flächenparametrisierungen
+			\begin{equation*}
+				\underline{G}_{\vec{\Phi}}(\vec{u})
+				:=
+				\begin{pmatrix}
+					\braket{ \partial_{u_1}\vec{\Phi}, \partial_{u_1}\vec{\Phi} } & \braket{ \partial_{u_1}\vec{\Phi}, \partial_{u_2}\vec{\Phi} } \\
+					\braket{ \partial_{u_2}\vec{\Phi}, \partial_{u_1}\vec{\Phi} } & \braket{ \partial_{u_2}\vec{\Phi}, \partial_{u_2}\vec{\Phi} }
+				\end{pmatrix}
+			\end{equation*} \\
 	\hline
-		Gram-Matrix &  \\
+		Hesse-Matrix & Matrix, die in der Taylor-Entwicklung vorkommt und die Krümmung der skalaren Abbildung beschreibt
+			\begin{equation*}
+				\underline{H}_f(\vec{x}_0)
+				:=
+				\begin{pmatrix}
+					\frac{\partial^2f}{\partial x_1^2} & \dots & \frac{\partial^2f}{\partial x_1 \partial x_n} \\
+					\vdots & \ddots & \vdots \\
+					\frac{\partial^2 f}{\partial x_n \partial x_1} & \dots & \frac{\partial^2 f}{\partial x_n^2}
+				\end{pmatrix}
+			\end{equation*} \\
 	\hline
-		Hesse-Matrix &  \\
+		Jacobi-Matrix & Darstellende Matrix des totalen Differentials in kartesischen Koordinaten \\
 	\hline
-		Jacobi-Matrix &  \\
+		Kurve & Bildmenge einer \textit{Kurvenparametrisierung} \\
 	\hline
-		Koordinatentransformation &  \\
+		Kurvenintegral & Integral, das eine skalare oder vektorwertige Abbildung entlang einer Kurve integriert \\
 	\hline
-		Kurve & Bildmenge eines \textit{Weges} \\
+		Kurvenparametrisierung & Stetige Abbildung $\vec{\varphi}: I \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto \vec{\varphi}(t)$ \\
 	\hline
-		Kurvenintegral &  \\
+		Lagrange-Multiplikator & Methode, die eine skalare Funktion $f : \mathbb{R}^n \to \mathbb{R}$ unter $m$ Nebenbedingungen minimiert oder maximiert \\
 	\hline
-		Lagrange-Multiplikator &  \\
+		darstellende Matrix & mathematisches Objekt, das durch Matrixmultiplikation eine lineare Abbildung darstellt \\
 	\hline
-		Matrix &  \\
+		Norm & Abbildung, die jedem Vektor eines Vektorraums seine Länge zuordnet \\
 	\hline
-		Norm &  \\
+		Oberflächenintegral & Integral, das eine skalare oder vektorwertige Abbildung entlang einer Fläche integriert \\
 	\hline
 		Parametrisierung & Die zu einer \textit{Kurve} passenden \textit{Wege} \\
 	\hline
-		quellenfrei &  \\
+		Potential & skalare Abbildung, die mit einem \textit{Vektorfeld} $\vec{f} : \mathbb{R}^n \to \mathbb{R}^n$ über den negativen \textit{Gradienten} zusammenhängt und bis auf eine additive Konstante eindeutig ist
+			$$\vec{f}(\vec{x}) = -(\vec{\nabla} v)(\vec{x})$$ \\
 	\hline
-		Rotation &  \\
+		quellenfrei & vektorwertige Abbildung, dessen \textit{Divergenz} überall verschwindet \\
+	\hline
+		Rotation & Die \textit{Rotation} einer vektorwertigen Abbildung $\vec{f}:\Omega \subseteq \mathbb{R}^3 \to \mathbb{R}^3$ am Punkt $\vec{x}_0$ ist ein Vektor, der die lokale Wirbeldichte des Feldes beschreibt. Er zeigt gemäß der Rechte-Hand-Regel entlang der Achse der stärksten Zirkulation und sein Betrag gibt die Wirbelstärke an. 
+			\begin{equation*}
+				\text{rot} \vec{f}(\vec{x}_0) = (\vec{\nabla} \times \vec{f})(\vec{x}_0)
+			\end{equation*} \\
 	\hline
 		Satz von Fubini & Satz, der es erlaubt, ein $n$-dimensionales Integral schrittweise in Teilintegrale aufzuspalten, indem zuerst über $m$ Variablen	 und anschließend über die übrigen $n-m$ Variablen integriert wird. Insbesondere darf dabei die Integrationsreihenfolge der einzelnen Koordinaten beliebig vertauscht werden:
 			\begin{align*}
 				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^{n-m}} \lr{ \int_{\mathbb{R}^m} f(\vec{x}) \, \diff^m x } \diff^{n-m} x
 			\end{align*} \\
-		\hline
-			Satz von Gauß &  \\
-		\hline
-			Satz von Green &  \\
-		\hline
-			Satz von Stokes &  \\
-		\hline
-			Tangentenvektor & totales Differential eines \textit{Weges} \\
-		\hline
-			Taylor-Entwicklung &  \\
-		\hline
-			Vektorfeld & mehrdimensionale vektorwertige Abbildung, bei der Start- und Zielvektorraum dieselbe Dimension besitzen
-				$$\vec{f}:\mathbb{R}^n \to \mathbb{R}^n, \vec{x} \mapsto \vec{f}(\vec{x})$$ \\
-		\hline
-			Vektorraum &  \\
-		\hline
-			Vertauschungssatz & \textcolor{blue}{siehe \textit{Satz von Fubini}} \\
-		\hline
-			Weg & Stetige Abbildung $\vec{\varphi}: I \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto \vec{\varphi}(t)$ \\
-		\hline
-			wirbelfrei &  \\
+	\hline
+		Satz von Gauß & Integralsatz, der ein Volumenintegral in ein Oberflächenintegral über dessen Oberfläche übersetzt:
+			\begin{equation*}
+				\iiint_V (\vec{\nabla} \cdot \vec{f}) \, \diff V = \oiint_{\partial V} \vec{f} \cdot \diff\vec{A}
+			\end{equation*}	\\
+	\hline
+		Satz von Green & Integralsatz, der ein Oberflächenintegral einer Fläche im $\mathbb{R}^3$ in ein Kurvenintegral entlang deren Rand übersetzt:
+			\begin{equation*}
+				\iint_A (\vec{\nabla} \times \vec{f}) \cdot \diff \vec{A} = \oint_{\partial A} \vec{f} \cdot \diff \vec{l}
+			\end{equation*} \\
+	\hline
+		Satz von Stokes & Intgralsatz, der ein Oberflächeinintegral einer Fläche im $\mathbb{R}^2$ in ein Kurvenintegral entlang deren Rand übersetzt:
+			\begin{equation*}
+				\iint_A \lr{ \frac{\partial f_2}{\partial x} - \frac{\partial f_1}{\partial y} } \, \diff x \, \diff y = \oint_{\partial A} (f_1 \, \diff x + f_2 \, \diff y)
+			\end{equation*} \\
+	\hline
+		Tangentenvektor & totales Differential eines \textit{Weges} \\
+	\hline
+		Taylor-Entwicklung & Entwicklung einer skalaren Abbildung $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}$ als unendliche Reihe der Verschiebung $\vec{x} - \vec{x}_0$ \\
+	\hline
+		Vektorfeld & mehrdimensionale vektorwertige Abbildung, bei der Start- und Zielvektorraum dieselbe Dimension besitzen
+			$$\vec{f}:\mathbb{R}^n \to \mathbb{R}^n, \vec{x} \mapsto \vec{f}(\vec{x})$$ \\
+	\hline
+		Vektorraum & Mathematisches Objekt, von dem und in den durch eine mehrdimensionale Abbildung abgebildet wird \\
+	\hline
+		Vertauschungssatz & \textcolor{blue}{siehe \textit{Satz von Fubini}} \\
+	\hline
+		wirbelfrei & vektorwertige Abbildung, dessen \textit{Rotation} überall verschwindet \\
 	\hline\hline
 \end{xltabular}
 \end{document}
