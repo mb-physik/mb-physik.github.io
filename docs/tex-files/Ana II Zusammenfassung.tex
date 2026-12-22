@@ -1968,106 +1968,6 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 \newpage
 
 
-\subsection{Rotationsvolumen}
-\fbox{Definition}
-	\begin{itemize}
-		\item \textbf{Rotationsvolumen}\\
-		Volumen eines Körpers, der durch invariant unter Rotationen um die Drehachse (hier in $x$-Richtung) ist
-			\begin{equation}
-				V = \pi \cdot \int_a^b r^2(x)\,\diff x,
-			\end{equation}
-		
-		wobei $r:[a,b] \subseteq \mathbb{R} \to \mathbb{R}, x \mapsto r(x)$ das Profil des Querschnitts entlang der $x$-$y$- oder $x$-$z$-Ebene beschreibt.
-	
-		
-		{\color{red}
-		\item \textbf{Oberfläche}\\
-		Die Oberfläche eines Rotationskörpers ergibt sich mittels:
-			\begin{equation}
-				A = 2\pi \cdot \int_a^b r(x)\cdot \sqrt{1 + r'(x)^2}\,\diff x
-			\end{equation}
-		}
-	\end{itemize}
-
-\textcolor{red}{ERGÄNZEN Skizze}
-
-
-\newpage
-
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	geg: $r:[0,8] \subset \mathbb{R} \to \mathbb{R}, x \mapsto r(x) = \sqrt[3]{x}$\\
-	ges: Rotationsvolumen \\
-	\\
-	Das Rotationsvolumen ergibt sich mittels:
-		\begin{align*}
-			V &= \pi \cdot \int_a^b r^2(x) \, \diff x
-		\end{align*}
-		
-	Einsetzen der Kontur $r(x)$ sowie der Grenzen $a=0, b=8$ liefert:
-		\begin{align*}
-			V &= \pi \cdot \int_0^8 (\sqrt[3]{x})^2 \, \diff x \\
-			&= \pi \cdot \int_0^8 x^{3/2} \, \diff x \\
-			&= \pi \cdot \frac{3}{5} \cdot \left. x^{\frac{5}{3}} \right|_0^8 \\
-			&= \pi \cdot \frac{3}{5} \cdot 8^{\frac{5}{3}} \\
-			&= \pi \cdot \frac{3}{5} \cdot (2^3)^{\frac{5}{3}} \\
-			&= \pi \cdot \frac{3}{5} \cdot 2^5 \\
-			&= \frac{96\pi}{5}
-		\end{align*}
-		
-	\begin{figure}[H]
-		\centering
-		\fbox{
-			\includegraphics[width=0.6\textwidth]{Grafiken/Ana II Rotationskörper.pdf}
-		}
-		\caption{Darstellung des Rotationsvolumens mit der Kontur $r(x) = \sqrt[3]{x}$ auf dem Intervall $x \in [0,8]$}
-	\end{figure}
-\hrule
-}
-
-
-\newpage
-
-
-%{\color{violet}
-%\hrule
-%	\fbox{Herleitung}\\
-%	zz: $\text{vol}(K) = \pi \int_a^b r(x)^2\,\diff x$
-%	\begin{figure}[H]
-%		\centering
-%		\fbox{
-%			\includegraphics[width=0.8\textwidth]{Grafiken/Ana II Rotationskörper Herleitung.pdf}
-%		}
-%		\caption{Skizzen zur Veranschaulichung der Herleitung zum Rotationsvolumen}
-%	\end{figure}
-%
-%
-%	Mittels des Satzes des Pythagoras für den Kreisradius ergibt sich:
-%		\begin{align*}
-%			r(x)^2 &= y^2 + z^2 \qquad\Leftrightarrow\qquad z_{1,2} = \pm \sqrt{r(x)^2 - y^2}
-%		\end{align*}
-%	
-%	$y$ muss einfach von -$r(x)$ bis $r(x)$ integriert werden. Somit ergibt sich
-%		\begin{align*}
-%			\tilde{A} &= \int_{\tilde{A}} 1\,\diff y\diff z = \int_{-r(x)}^{r(x)} \lr{ \int_{-\sqrt{r(x)^2-y^2}}^{+\sqrt{r(x)^2-y^2}} 1\,\diff z}\diff y = 2\int_{-r(x)}^{r(x)} \sqrt{r(x)^2 - y^2}\,\diff y \\
-%			&= 2\int_{-r(x)}^{r(x)} r \sqrt{1- \lr{ \frac{y}{r} }^2} =
-%		\intertext{Löse dieses Integral mittels der trigonometrischen Substitution $\sin(u) = \frac{y}{r}$, um $\cos(u) = \sqrt{1 - \sin^2(u)}$ verwenden zu können.}
-%			&= 2r \int_{\arcsin\lr{-\frac{r}{r}}}^{\arcsin\lr{\frac{r}{r}}} \underbrace{\sqrt{1 - \sin^2(u)}}_{=\cos u}\,(\diff u\cdot \cos u\cdot r) = 2r^2 \int_{-\pi/2}^{\pi/2} \cos^2u\,\diff u = \\
-%			&= 2r^2 \int_{-\pi/2}^{\pi/2} \frac{1}{2}\lr{ \cos(2u) + 1 }\,\diff u = r^2 \lr{ \cancel{\left.\frac{1}{2}\sin(2u) \right|_{-\pi/2}^{\pi/2}} + \lr{\pi/2 - (-\pi/2} } = \\
-%			&= \pi r(x)^2
-%		\intertext{Es verbleibt alle Querschnitte von $a$ bis $b$ zu integrieren, was die gesuchte Formel ergibt.}
-%			\text{vol}(K) &= \pi \int_a^b r(x)^2\,\diff x \qquad\blacksquare
-%		\end{align*}
-%
-%\hrule
-%}
-
-
-\newpage
-
-
 
 \subsection{Kurvenintegrale}
 Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorwertige Abbildungen entlang von Kurven integrieren.\\
@@ -2482,7 +2382,9 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 	Leite diesen Ansatz partiell nach $y$ ab und setze ihn mit der zweiten Komponente des Vektorfeldes gleich:
 		\begin{align*}
 			\frac{\partial}{\partial y} v(x,y,z) &= \frac{\partial}{\partial y} \lreck{ x^2\cos y - 2x z^3 + g(y,z) } \\
-			&= -x^2 \sin y + \frac{\partial g}{\partial y}(y,z) \stackrel{!}{=} f_2(x,y,z) = 3 + 2y e^z -x^2 \sin y
+			&= -x^2 \sin y + \frac{\partial g}{\partial y}(y,z) \\
+			&\stackrel{!}{=} f_2(x,y,z) \\
+			&= 3 + 2y e^z -x^2 \sin y
 		\end{align*}
 	
 	Umstellen nach $\frac{\partial g}{\partial y}(y,z)$ und Integration liefert $g(y,z)$:
@@ -2491,12 +2393,8 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 			&= \lr{ 3y + y^2 e^z } + h(z),
 		\end{align*}
 	
-	wobei $h(z)$ eine noch zu bestimmende Integrationskonstante ist.
-
-
-\newpage
-
-
+	wobei $h(z)$ eine noch zu bestimmende Integrationskonstante ist.\\
+	\\
 	Leite den Ansatz partiell nach $z$ ab und setze ihn mit der dritten Komponente des Vektorfeldes gleich. Setze dabei den zuvor gefundenen Ausdruck für $g(y,z)$ ein:
 		\begin{align*}
 			\frac{\partial}{\partial z} v(x,y,z) &= \frac{\partial}{\partial z} \lreck{ x^2\cos y - 2xz^3 + 3y + y^2 e^z + h(z) } \\
@@ -2515,6 +2413,16 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 		\begin{align*}
 			v(x,y,z) &= x^2\cos y - 2xz^3 + 3y + y^2 e^z + \konst
 		\end{align*}
+
+
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.5\textwidth]{Grafiken/potential r3.pdf}
+		}
+		\caption{Darstellung des Vektorfeldes $\vec{f}(x,y,z) = (2x\cos y - 2z^3, 3 + 2ye^z - x^2 \sin y, y^2 e^z - 6x z^2)$ und dem zugehörigen Potential $v(x,y,z) = x^2\cos y - 2xz^3 + 3y + y^2 e^z$}
+	\end{figure}
+	
 
 \hrule
 }
@@ -3037,6 +2945,176 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 \newpage
 
 
+\subsection{Rotationsvolumen}
+\fbox{Definition}
+	\begin{itemize}
+		\item \textbf{Rotationsvolumen}\\
+		Volumen eines Körpers, der durch invariant unter Rotationen um die Drehachse (hier in $z$-Richtung) ist
+			\begin{equation}
+				V = \pi \cdot \int_a^b r^2(z) \, \diff z,
+			\end{equation}
+		
+		wobei $r:[a,b] \subseteq \mathbb{R} \to \mathbb{R}, x \mapsto r(z)$ das Profil des Querschnitts entlang der $x$-$z$- oder $y$-$z$-Ebene beschreibt.
+	
+	
+		\item \textbf{Oberfläche}\\
+		Die Oberfläche eines Rotationskörpers ergibt sich mittels:
+			\begin{equation}
+				A = 2\pi \cdot \int_a^b r(z) \cdot \sqrt{1 + r'(z)^2} \, \diff z
+			\end{equation}
+	\end{itemize}
+
+\textcolor{red}{ERGÄNZEN Skizze}
+
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: $r:[0,8] \subset \mathbb{R} \to \mathbb{R}, x \mapsto r(x) = \sqrt[3]{x}$\\
+	ges: Rotationsvolumen \\
+	\\
+	Das Rotationsvolumen ergibt sich mittels:
+		\begin{align*}
+			V &= \pi \cdot \int_a^b r^2(x) \, \diff x
+		\end{align*}
+		
+	Einsetzen der Kontur $r(x)$ sowie der Grenzen $a=0, b=8$ liefert:
+		\begin{align*}
+			V &= \pi \cdot \int_0^8 (\sqrt[3]{x})^2 \, \diff x \\
+			&= \pi \cdot \int_0^8 x^{3/2} \, \diff x \\
+			&= \pi \cdot \frac{3}{5} \cdot \left. x^{\frac{5}{3}} \right|_0^8 \\
+			&= \pi \cdot \frac{3}{5} \cdot 8^{\frac{5}{3}} \\
+			&= \pi \cdot \frac{3}{5} \cdot (2^3)^{\frac{5}{3}} \\
+			&= \pi \cdot \frac{3}{5} \cdot 2^5 \\
+			&= \frac{96\pi}{5}
+		\end{align*}
+		
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{Grafiken/Ana II Rotationskörper.pdf}
+		}
+		\caption{Darstellung des Rotationsvolumens mit der Kontur $r(x) = \sqrt[3]{x}$ auf dem Intervall $x \in [0,8]$}
+	\end{figure}
+\hrule
+}
+
+
+\newpage
+
+
+{\color{violet}
+\hrule
+	\fbox{Herleitung}\\
+	zz: Volumen Rotationskörper $V = 2\pi \cdot \int_a^b r^2(z) \, \diff z$ \\
+	\\
+	Formuliere das mehrdimensionale Riemann-Integral inklusive einer Koordinatentransformation:
+		\begin{align*}
+			\iiint_V f \, \diff V &= \iiint_U f(\vec{\Phi}) \cdot |\det \underline{J}_{\vec{u}}(u_1,u_2,u_3) | \, \diff u_1 \, \diff u_2 \, \diff u_3 \\
+\iiint_V 1 \, \diff V &= \iiint_U |\det \underline{J}_{u}(u_1,u_2,u_3) | \, \diff u_1 \, \diff u_2 \, \diff u_3 
+		\end{align*}
+
+	Da der Körper rotationssymmetrisch entlang der $z$-Achse ist, bietet sich der Übergang zu Zylinderkoordinaten an:
+		\begin{align*}
+			\vec{u} : [0,\text{max} \{ r(z) \} ] \times [0,2\pi) \times [a,b] &\longrightarrow \mathbb{R}^3 \\
+			(r,\varphi,z)
+			&\mapsto
+			\begin{pmatrix}
+				r(z) \cdot \cos\varphi \\
+				r(z) \cdot \sin\varphi \\
+				z
+			\end{pmatrix}
+		\end{align*}
+	
+	Die Determinante der zugehörigen Jacobi-Matrix ist bekannt:
+		\begin{align*}
+			\det \underline{J}_{\vec{u}}(r,\varphi,z) &= r
+		\end{align*}
+
+	 Einsetzen in das Volumenintegral liefert:
+	 	\begin{align*}
+	 		\iiint_V 1 \, \diff V &= \int_a^b \int_0^{2\pi} \int_0^{r(z)} r' \, \diff r' \, \diff \varphi \, \diff z \\
+	 		&= 2\pi \cdot \int_a^b \frac{r^2(z)}{2} \, \diff z \\
+	 		&= \pi \cdot \int_a^b r^2(z) \, \diff z \qquad \blacksquare
+	 	\end{align*}
+\hrule
+}
+
+	 
+\newpage
+
+
+{\color{violet}
+\hrule
+	\fbox{Herleitung}\\
+	zz: Oberfläche Rotationskörper $A = 2\pi \cdot \int_a^b r(z) \cdot \sqrt{ 1 + (r'(z))^2 } \, \diff z$ \\
+	\\
+	Nutze die Definition des Oberflächenintegrals für eine konstante skalare Abbildung $f=1$:
+		\begin{align*}
+			\iint_A f \, \diff A &= \iint_U f(\vec{\Phi}) \cdot \sqrt{ \det \underline{G}_{\vec{\Phi}}(u_1,u_2) } \, \diff u_1 \, \diff u_2 \\
+			\Rightarrow \iint_A 1 \, \diff A &= \iint_U 1 \cdot \sqrt{ \det \underline{G}_{\vec{\Phi}}(u_1,u_2) } \, \diff u_1 \, \diff u_2 
+		\end{align*}
+
+	Da der Körper rotationssymmetrisch entlang der $z$-Achse ist, bietet sich der Übergang zu Zylinderkoordinaten an:
+		\begin{align*}
+			\vec{\Phi} : [a,b] \times [0,2\pi) &\longrightarrow \mathbb{R}^3 \\
+			(z,\varphi)
+			&\mapsto
+			\begin{pmatrix}
+				r(z) \cdot \cos\varphi \\
+				r(z) \cdot \sin\varphi \\
+				z
+			\end{pmatrix}
+		\end{align*}
+	
+	Die Gram-Matrix dieser Flächenparametrisierung lautet:
+		\begin{align*}
+			\bullet \ \frac{\partial\vec{\Phi}}{\partial z} &=
+			\begin{pmatrix}
+				r'(z) \cdot \cos\varphi \\
+				r'(z) \cdot \sin\varphi \\
+				1
+			\end{pmatrix} \\
+			\bullet \ \frac{\partial\vec{\Phi}}{\partial z} &=
+			\begin{pmatrix}
+				-r(z) \cdot \sin\varphi \\
+				r(z) \cdot \cos\varphi \\
+				0
+			\end{pmatrix} \\
+			\Rightarrow
+			\underline{G}_{\vec{\Phi}}(z,\varphi)
+			&=
+			\begin{pmatrix}
+				\braket{ \partial_{u_1}\vec{\Phi}, \partial_{u_1}\vec{\Phi} } & \braket{ \partial_{u_1}\vec{\Phi}, \partial_{u_2}\vec{\Phi} } \\
+				\braket{ \partial_{u_2}\vec{\Phi}, \partial_{u_1}\vec{\Phi} } & \braket{ \partial_{u_2}\vec{\Phi}, \partial_{u_2}\vec{\Phi} }
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				(r'(z))^2 + 1 & 0 \\
+				0 & r^2(z)
+			\end{pmatrix} \\
+			\Rightarrow \det \underline{G}_{\vec{\Phi}}(z,\varphi)
+			&=
+			r(z) \cdot \sqrt{ 1 + (r'(z))^2 }
+		\end{align*}
+
+	 Einsetzen in das Oberflächenintegral liefert:
+	 	\begin{align*}
+	 		\iint_A 1 \, \diff A &= \int_0^{2\pi} \int_a^b r(z) \cdot \sqrt{ 1 + (r'(z))^2 } \, \diff z \, \diff \varphi \\
+	 		&= 2\pi \cdot \int_a^b r(z) \cdot \sqrt{ 1 + (r'(z))^2 } \, \diff z \qquad \blacksquare
+	 	\end{align*}
+
+
+\hrule
+}
+
+
+\newpage
+
+
 \section{Appendix A: Visualisierungen mittels Mathematica}
 	\begin{table}[H]
 		\centering
@@ -3044,6 +3122,8 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 		\begin{tabularx}{\textwidth}{X|X}
 			\hline\hline
 				\texttt{Plot3D[f[x,y], \{x,xmin,xmax\},\{y,ymin,max\}]} & Stellt eine skalare Funktion mit 2 Argumenten dar \\
+			\hline
+				\texttt{ContourPlot3D[f[x,y], \{x,xmin,xmax\},\{y,ymin,max\}]} & Stellt eine skalare Abbildung mit 2 Argumenten in einer 2d Grafik dar. Bereiche desselben Wertes werden durch eine einheitliche Farbe gekennzeichnet und deren Ränder durch sogenannte Konturen abgetrennt. \\
 			\hline
 				\texttt{VectorPlot3D[\{$f_1(x,y,z)$, $f_2(x,y,z)$, $f_3(x,y,z)$\}, \{x,xmin,xmax\}, \{y,ymin,max\}, \{z,zmin,zmax\}]} & Stellt eine vektorwertige Funktion mit bis zu 3 Argumenten $\vec{f}(x,y,z)$ dar \\
 			\hline
