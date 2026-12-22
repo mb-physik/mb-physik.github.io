@@ -2307,14 +2307,105 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 	\end{itemize}
 
 
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Integrabilitätsbedingung} (notwendiges Kritium)\\
+		Die \textit{Integrabilitätsbedingung} für das Vektorfeld $\vec{f} : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^n, (x_1, ..., x_n) \mapsto \vec{f}(x_1, ..., x_n)$ fordert, dass
+			\begin{equation}
+				\frac{\partial f_i}{\partial x_j} \stackrel{!}{=} \frac{\partial f_j}{\partial x_i} \qquad \forall i,j \in \{1, ..., n\} \wedge i \neq j
+			\end{equation}
+		
+		
+		\item \textbf{hinreichendes Kriterium}\\
+		Das Vektorfeld $\vec{f} : \Omega \subseteq  \mathbb{R}^n \to \mathbb{R}$ besitzt ein Potential, wenn die Integrabilitätsbedingung erfüllt ist \underline{und} ...
+	\end{itemize}
+
+
 \fbox{Algorithmen}
 	\begin{itemize}
-		\item \textbf{Potential im $\mathbb{R}^2$}\\
-		...
+		\item \textbf{Potential im $\mathbb{R}^2$}
+			\begin{enumerate}
+				\item \textbf{Ansatz für $v(x,y)$}\\
+				Integriere die erste Komponente des Vektorfeldes nach $x$ bei konstantem $y$. Dann gilt für $v(x,y)$ der folgende Ausdruck
+					\begin{equation}
+						v(x,y) = \int f_1(x,y) \, \diff x + g(y),
+					\end{equation}
+				
+				wobei $g(y)$ eine noch zu bestimmende Abbildung ist.
+				
+				
+				\item \textbf{Ableiten nach $y$ und Gleichsetzen mit $f_2(x,y)$}
+					\begin{equation}
+						\frac{\partial v}{\partial y} = \frac{\partial}{\partial y} \lr{ \int f_1(x,y) \, \diff x } + g'(y) \stackrel{!}{=} f_2(x,y)
+					\end{equation}
+				
+				
+				\item \textbf{Bestimmen von g(y)}\\
+				Stelle den zuvor gefundenen Zusammenhang nach $g'(y)$ um und integriere:
+					\begin{equation}
+						g(y) = \int \lreck{ f_2(x,y) - \frac{\partial}{\partial y} \lr{ \int f_1(x,y) \, \diff x } } + \konst,
+					\end{equation}
+				
+				wobei $C$ eine Konstante ist.
+				
+				
+				\item \textbf{Einsetzen von $g(y)$ in den Ansatz für $v(x,y)$}
+					\begin{equation}
+						v(x,y) = \int f_1(x,y) + g(y) + \konst
+					\end{equation}
+			\end{enumerate}
 	
-	
-		\item \textbf{Potential im $\mathbb{R}^3$}\\
-		...
+
+\newpage
+
+
+		\item \textbf{Potential im $\mathbb{R}^3$}
+			\begin{enumerate}
+				\item \textbf{Ansatz für $v(x,y,z)$}\\
+				Integriere die erste Komponente des Vektorfeldes nach $x$ bei konstanten $y$ und $z$. Dann gilt für $v(x,y,z)$ der folgende Ausdruck
+					\begin{equation}
+						v(x,y,z) = \int f_1(x,y,z) \, \diff x + g(y,z),
+					\end{equation}
+				
+				wobei $g(y,z)$ eine noch zu bestimmende Abbildung ist.
+				
+				
+				\item \textbf{Ableiten nach $y$ und Gleichsetzen mit $f_2(x,y,z)$}
+					\begin{equation}
+						\frac{\partial v}{\partial y} = \frac{\partial}{\partial y} \lr{ \int f_1(x,y,z) \, \diff x } + \frac{\partial g}{\partial y}(y,z) \stackrel{!}{=} f_2(x,y,z)
+					\end{equation}
+				
+				
+				\item \textbf{Bestimmen von $g(y,z)$}\\
+				Stelle den zuvor gefundenen Zusammenhang nach $\frac{\partial g}{\partial y}(y,z)$ um und integriere nach $y$ bei konstantem $z$:
+					\begin{equation}
+						g(y,z) = \underbrace{ \int \lreck{ f_2(x,y,z) - \frac{\partial}{\partial y} \lr{ \int f_1(x,y,z) \, \diff x } } \diff y }_{\equiv g_0(y,z)} + h(z),
+					\end{equation}
+				
+				wobei $h(z)$ eine noch zu bestimmende Abbildung ist.
+				
+				
+				\item \textbf{Ableiten nach $z$ und Gleichsetzen mit $f_3(x,y,z)$}\\
+				Setze $g(y,z)$ in den Ansatz ein, leite nach $z$ ab und setze das Ergebnis mit $f_3(x,y,z)$ gleich:
+					\begin{equation}
+						\frac{\partial v}{\partial z} = \frac{\partial}{\partial z} \lr{ \int f_1(x,y,z) \, \diff x + g_0(y,z) } + h'(z) \stackrel{!}{=} f_3(x,y,z),
+					\end{equation}
+				
+				
+				\item \textbf{Bestimmen von $h(z)$}\\
+				Stelle den zuvor gefundenen Zusammenhang nach $h'(z)$ um und integriere nach $z$:
+					\begin{equation}
+						h(z) = \int \lreck{ f_3(x,y,z) - \frac{\partial}{\partial z} \lr{ \int f_1(x,y,z) \, \diff x + g_0(y,z) } } \diff z + \konst,
+					\end{equation}
+				
+				wobei $C$ eine Konstante ist.
+				
+				
+				\item \textbf{Einsetzen von $g(y,z)$ und $h(z)$ in den Ansatz für $v(x,y,z)$}
+					\begin{equation}
+						v(x,y,z) = \int f_1(x,y,z) \, \diff x + g_0(y,z) + h(z) + \konst
+					\end{equation}
+			\end{enumerate}
 	\end{itemize}
 
 
@@ -2324,11 +2415,107 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: ... \\
-	ges: ...
+	geg: $\vec{f} : \Omega \subseteq \mathbb{R}^2 \to \mathbb{R}^2, (x,y) \mapsto (2x\cos y, -x^2 \sin y)$ \\
+	ges: Potential $v(x,y)$ \\
+	\\
+	Überprüfe zunächst die Integrabilitätsbedingung:
+		\begin{align*}
+			\frac{\partial f_1}{\partial y} &\stackrel{!}{=} \frac{\partial f_2}{\partial x} \\
+			\Leftrightarrow \frac{\partial}{\partial y}(2x\cos y) &\stackrel{!}{=} \frac{\partial}{\partial x} (-x^2 \sin y) \\
+			\Leftrightarrow 2x \cdot (-\sin y) &\stackrel{!}{=} -2x \sin y \qquad \checkmark
+		\end{align*}
+	
+	Mach den folgenden Ansatz für $v(x,y)$, der aus der Integration der ersten Komponente des Vektorfeldes über $x$ bei konstantem $y$ resultiert:
+		\begin{align*}
+			v(x,y) &= \int f_1(x,y) \, \diff x + g(y) \\
+			&= x^2 \cos y + g(y)
+		\end{align*}
+	
+	Leite diesen Ansatz partiell nach $y$ ab und setze ihn mit der zweiten Komponente des Vektorfeldes gleich:
+		\begin{align*}
+			\frac{\partial}{\partial y} v(x,y) &= \frac{\partial}{\partial y} \lr{ x^2 \cos y + g(y) } \\
+			&= -x^2\sin y + g'(y) \stackrel{!}{=} -x^2\sin y
+		\end{align*}
+
+	Umstellen dieser Bedingung und Integration liefert $g(y)$:
+		\begin{align*}
+			g(y) &= \int 0 \, \diff y = \konst
+		\end{align*}
+	
+	Somit lautet das zum Vektorfeld $\vec{f}$ gehörige Potential
+		\begin{align*}
+			v(x,y) = x^2\cos y + \konst
+		\end{align*}
+\hrule
+}
 
 
-\vfill
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: $\vec{f} : \Omega \subseteq \mathbb{R}^3 \to \mathbb{R}^3, (x,y,z) \mapsto (2x\cos y - 2z^3, 3 + 2ye^z - x^2 \sin y, y^2 e^z - 6x z^2)$ \\
+	ges: Potential $v(x,y,z)$ \\
+	\\
+	Überprüfe zunächst die Integrabilitätsbedingung.\\
+	Bestimme dafür alle Ableitungen $\partial_i f_j$ mit $i,j \in \{x,y,z\}$ und $i \neq j$:
+		\begin{align*}
+			\bullet \ \frac{\partial f_1}{\partial y} &= -2x\sin y \\
+			\bullet \ \frac{\partial f_1}{\partial z} &= -6z^2 \\
+			\bullet \ \frac{\partial f_2}{\partial x} &= -2x\sin y \\
+			\bullet \ \frac{\partial f_2}{\partial z} &=  2y e^z \\
+			\bullet \ \frac{\partial f_3}{\partial x} &=  -6z^2 \\
+			\bullet \ \frac{\partial f_3}{\partial y} &=  2y e^z \\
+		\end{align*}
+	
+	Die Integrabilitätsbedingung $\partial_i f_j \stackrel{!}{=} \partial_j f_i$ ist für alle Paare erfüllt. $\qquad \checkmark$ \\
+	\\
+	Mach den folgenden Ansatz für das Potential, der aus der Integration der ersten Komponente des Vektorfeldes bei konstantem $y$ und $z$ herrührt:
+		\begin{align*}
+			v(x,y,z) &= \int f_1(x,y,z) \, \diff x + g(y,z) \\
+			&= \int \lr{ 2x\cos y -2z^3 } \, \diff x + g(y,z) \\
+			&= x^2\cos y - 2x z^3 + g(y,z)
+		\end{align*}
+	
+	Leite diesen Ansatz partiell nach $y$ ab und setze ihn mit der zweiten Komponente des Vektorfeldes gleich:
+		\begin{align*}
+			\frac{\partial}{\partial y} v(x,y,z) &= \frac{\partial}{\partial y} \lreck{ x^2\cos y - 2x z^3 + g(y,z) } \\
+			&= -x^2 \sin y + \frac{\partial g}{\partial y}(y,z) \stackrel{!}{=} f_2(x,y,z) = 3 + 2y e^z -x^2 \sin y
+		\end{align*}
+	
+	Umstellen nach $\frac{\partial g}{\partial y}(y,z)$ und Integration liefert $g(y,z)$:
+		\begin{align*}
+			g(y,z) &= \int \lr{ 3 + 2y e^z } \, \diff y + h(z) \\
+			&= \lr{ 3y + y^2 e^z } + h(z),
+		\end{align*}
+	
+	wobei $h(z)$ eine noch zu bestimmende Integrationskonstante ist.
+
+
+\newpage
+
+
+	Leite den Ansatz partiell nach $z$ ab und setze ihn mit der dritten Komponente des Vektorfeldes gleich. Setze dabei den zuvor gefundenen Ausdruck für $g(y,z)$ ein:
+		\begin{align*}
+			\frac{\partial}{\partial z} v(x,y,z) &= \frac{\partial}{\partial z} \lreck{ x^2\cos y - 2xz^3 + 3y + y^2 e^z + h(z) } \\
+			&= -6xz^2 + y^2 e^z + h'(z) \\
+			&\stackrel{!}{=} f_3(x,y,z) \\
+			&= y^2 e^z - 6x z^2
+		\end{align*}
+	
+	Umstellen nach $h'(z)$ und Integration über $z$ liefert:
+		\begin{align*}
+			\Leftrightarrow h'(z) &= 0 \\
+			\Rightarrow h(z) &= \konst
+		\end{align*}
+	
+	Somit lautet das zum Vektorfeld $\vec{f}$ gehörige Potential:
+		\begin{align*}
+			v(x,y,z) &= x^2\cos y - 2xz^3 + 3y + y^2 e^z + \konst
+		\end{align*}
+
 \hrule
 }
 
@@ -2629,7 +2816,8 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 	\end{itemize}
 
 
-\fbox{Anwendungsbeispiele}
+{\color{blue}
+\fbox{Beispiele}
 	\begin{itemize}
 		\item \textbf{Gaußsches Gesetz der Elektrodynamik}\\
 		Der Satz von Gauß überführt die 1. Maxwell-Gleichung in ein Oberflächenintegral, was z.B. die Berechnung der Sprungbedingung an Grenzflächen oder des E-Felds von Zylinder- und Kugelkondensatoren ermöglicht:
@@ -2646,6 +2834,7 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 			\end{equation*}
 %		mit dem magnetischen Fluss $\Phi_m(t) := \iint_A \vec{B} \cdot \diff \vec{A}$.
 	\end{itemize}
+}
 
 
 \newpage
