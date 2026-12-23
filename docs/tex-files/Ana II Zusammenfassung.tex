@@ -59,7 +59,7 @@
 
 \section*{Abstrakt}
 Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konvergenzverhalten von mehrdimensionalen Folgen, Reihen und reellen Funktionen sowie der Integral- und Differentialrechnung beschäftigt. Mehrdimensionale Abbildungen können dabei entweder skalar oder vektorwertig sein, d.h. auf eine Zahl oder einen Spaltenvektor abbilden.\\
-
+Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Taylor-Entwicklung und die Extremalisierung von Abbildungen unter Nebenbedingungen.
 
 
 \newpage
@@ -309,6 +309,9 @@ Die mehrdimensionale Analysis ist diejenige Disziplin, die sich mit dem Konverge
 		\item \textbf{Konvergenz}\\
 		Die prakitsche Bestimmung der Konvergenz einer Abbildung ergolt gemäß der folgenden Schritte:
 			\begin{enumerate}
+				\item ...
+				
+				
 				\item ...
 				
 				
@@ -2196,7 +2199,7 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 \newpage
 
 
-\subsection{Potential} % ÜB10A4
+\subsection{Potentiale}
 \fbox{Definition}
 	\begin{itemize}
 		\item \textbf{Potential}\\
@@ -2320,9 +2323,7 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 	\\
 	Überprüfe zunächst die Integrabilitätsbedingung:
 		\begin{align*}
-			\frac{\partial f_1}{\partial y} &\stackrel{!}{=} \frac{\partial f_2}{\partial x} \\
-			\Leftrightarrow \frac{\partial}{\partial y}(2x\cos y) &\stackrel{!}{=} \frac{\partial}{\partial x} (-x^2 \sin y) \\
-			\Leftrightarrow 2x \cdot (-\sin y) &\stackrel{!}{=} -2x \sin y \qquad \checkmark
+			\frac{\partial f_1}{\partial y} = 2x \cdot (-\sin y) \stackrel{!}{=} \frac{\partial f_2}{\partial x} = -2x \sin y \qquad \checkmark
 		\end{align*}
 	
 	Mach den folgenden Ansatz für $v(x,y)$, der aus der Integration der ersten Komponente des Vektorfeldes über $x$ bei konstantem $y$ resultiert:
@@ -2346,6 +2347,15 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 		\begin{align*}
 			v(x,y) = x^2\cos y + \konst
 		\end{align*}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.45\textwidth]{Grafiken/potential r2.pdf}
+		}
+		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y) = (2x \cos y, -x^2 \sin y)$ und dem zugehörigen Potential $v(x,y) = x^2 \cos y$}
+	\end{figure}
 \hrule
 }
 
