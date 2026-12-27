@@ -404,6 +404,22 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 \newpage
 
 
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: 
+
+
+\vfill
+
+
+\hrule
+}
+
+
+\newpage
+
+
 \section{Differentiation}
 \subsection{Definition}
 \fbox{Definitionen}
@@ -1588,15 +1604,6 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 		
 		\item \textbf{Gleichungssystem nach $\vec{x}^\star$ lösen}\\
 		Zweckmäßig: Eleminiere alle Lagrange-Multiplikatoren $\lambda_i$ und finde die kritischen Punkte $\vec{x}_j^\star$. Bestimme anschließend für jeden kritischen Punkt $\vec{x}_i^\star$ separat die dazugehörigen Lagrange-Multiplikatoren $\lambda_i^{(j)}$
-		
-		
-		{\color{red}
-		\item \textbf{Vektor senkrecht zu Nebenbedingung-Gradienten bestimmen}
-		
-		
-		\item \textbf{Hesse-Matrix an $\vec{x}^\star$}\\
-		Bestimme schließlich mittels Hesse-Matrix, ob es sich bei den $\vec{x}^\star$ um Minima oder Maxima der Funktion $f$ handelt.
-		}
 	\end{enumerate}
 
 
@@ -1606,7 +1613,8 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $f(x,y) = xy + 14$, $g_1(x,y) = x^2 + y^2 - 18$\\
+	geg: $f(x,y) = xy + 14$, $g_1(x,y) = x^2 + y^2 - 18$ \\
+	ges: Extremalisierung von $f(x,y)$ unter der Nebenbedingung $g(x,y)$ \\
 	\\
 	Stelle zunächst die Lagrange-Funktion auf:
 		$$\mathcal{L}(x,y,\lambda) = xy + 14 - \lambda(x^2 + y^2 - 18)$$
@@ -1670,56 +1678,8 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 			\lambda_1^\star = \frac{1}{2}, \qquad \lambda_2^\star = -\frac{1}{2}, \qquad \lambda_3^\star= -\frac{1}{2}, \qquad \lambda_4^\star = \frac{1}{2}
 		\end{align*}
 
-	Bestimme nun die Hesse-Matrix der Abbildung $f$ an einem kritischen Punkt:
-		\begin{align*}
-			\underline{H}_f(\vec{x}^\star,\lambda^\star) &=
-			\left.
-			\begin{pmatrix}
-				\frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial x^2} & \frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial y \partial x} \\
-				\frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial x \partial y}  & \frac{\partial^2 \mathcal{L}(x,y,\lambda)}{\partial y^2}
-			\end{pmatrix}
-			\right|_{\vec{x}^\star,\lambda^\star}
-			=
-			\begin{pmatrix}
-				-2\lambda^\star & 1 \\
-				1 & -2\lambda^\star
-			\end{pmatrix}
-		\end{align*}
-
 
 \newpage
-
-
-\textcolor{red}{ERGÄNZEN Vektor senkrecht zum Gradienten}
-\\
-%	Da die Hesse-Matrix lediglich von den Lagrange-Multiplikatoren abhängt und diese für $\vec{x}_1^\star$ und $\vec{x}_4^\star$ bzw. $\vec{x}_2^\star$ und $\vec{x}_3^\star$ identisch sind, genügt es jeweils einen kritischen Punkt des jeweiligen Paars zu untersuchen:
-%		\begin{align*}
-%			\bullet \ \underline{H}_f(\vec{x}_1^\star, \lambda_1^\star)
-%			&=
-%			\begin{pmatrix}
-%				-2 \cdot \frac{1}{2} & 1 \\
-%				1 & -2 \cdot \frac{1}{2}
-%			\end{pmatrix}
-%			=
-%			\begin{pmatrix}
-%				-1 & 1 \\
-%				1 & -1
-%			\end{pmatrix} \\
-%			\Rightarrow \det( \underline{H}_f(\vec{x}_1^\star, \lambda_1^\star) ) - \tilde{\lambda} \cdot \mathbb{1}_{2 \times 2} )
-%			&=
-%			\begin{vmatrix}
-%				-1 - \tilde{\lambda} & 1 \\
-%				1 & -1 - \tilde{\lambda}
-%			\end{vmatrix}
-%			=
-%			(-1 - \tilde{\lambda})^2 - 1
-%			= \tilde{\lambda}^2 - 2 \tilde{\lambda} + 1 - 1 \\
-%			&= \tilde{\lambda}(\tilde{\lambda} - 2) \\
-%			\Rightarrow \tilde{\lambda}_{1,2} &= 0, 2 \\
-%			\bullet \ \underline{H}_f(\vec{x}_2^\star, \lambda_2^\star) &= ...
-%		\end{align*}
-
-	Somit sind $\vec{x}_1^\star = (3,3), \vec{x}_4^\star = (-3,-3)$ lokale Maxima und $\vec{x}_2^\star = (-3,3), \vec{x}_3^\star = (3,-3)$ lokale Minima.
 	
 
 	\begin{figure}[H]
@@ -1732,6 +1692,79 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 \hrule
 }
 
+
+
+\newpage
+
+
+\subsection{Implizite Funktionen}
+Oft sind Zusammenhänge zwischen Variablen nicht explizit als Funktion $y = f(x)$, sondern nur durch eine Gleichung $F(x, y) = 0$ gegeben (z.\,B. ein Kreis). Ziel ist es herauszufinden, wann sich eine solche Gleichung lokal eindeutig nach einer Variablen auflösen lässt – selbst wenn dies algebraisch gar nicht möglich ist. Dabei zeigt sich, dass wir nicht nur die Existenz einer solchen Auflösungsfunktion garantieren, sondern auch ihre Ableitung direkt berechnen können.\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Diffeomorphismus}\\
+		Abbildung $f: U \subseteq \mathbb{R}^n \to V \subseteq \mathbb{R}^n$, die bijektiv ist und sowohl $f$ als auch ihre Umkehrabbildung $f^{-1}$ total differenzierbar sind.
+		
+		
+		\item \textbf{$\mathcal{C}^k$-Diffeomorphismus}\\
+		Diffeomorphismus $f$, der, ebenso wie dessen Umkehrabbildung $f^{-1}$, $k$-mal stetig differenzierbar ist
+	\end{itemize}
+
+
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Satz der Umkehrabbildung}\\
+		Sei $f: U \subseteq \mathbb{R}^n \to \mathbb{R}^n$ eine $\mathcal{C}^k$-Abbildung ($k \ge 1$).\\
+		Ist die Jacobi-Matrix $\underline{J}_f(\vec{x}_0)$ in einem Punkt $\vec{x}_0 \in U$ invertierbar, d.h.
+			\begin{equation}
+				\det \underline{J}_f(\vec{x}_0) \neq 0,
+			\end{equation}
+		
+		so existiert eine offene Umgebung $U_0 \subset U$ von $\vec{x}_0$, sodass $f\vert_{U_0}: U_0 \to f(U_0)$ ein $\mathcal{C}^k$-Diffeomorphismus ist.\\
+		
+		
+		\item \textbf{Jacobi-Matrix der Umkehrabbildung}\\
+		Ist $f$ ein Diffeomorphismus, dann gilt für die Jacobi-Matrix der Umkehrabbildung $f^{-1}$:
+			\begin{equation}
+				\underline{J}_{f^{-1}}(f(\vec{x})) = \lr{ \underline{J}_f(\vec{x}) }^{-1}
+			\end{equation}
+
+
+		\item \textbf{Satz der impliziten Funktion}\\
+		Sei $f: U \subseteq \mathbb{R}^n \times V \subseteq \mathbb{R}^m \to \mathbb{R}^m$ eine $\mathcal{C}^k$-Abbildung ($k \ge 1$).\\
+		Für $f(x_0, x_1, ..., y_0, y_1, ...) = 0$ und eine bezüglich $\vec{y} = (y_0, y_1, ...)$, also $\frac{\partial F}{\partial y}(x_0, y_0) \in \mathbb{R}^{m \times m}$, invertierbar, so existieren offene Umgebungen $U_0 \subset U$ von $x_0$ und $V_0 \subset V$ von $y_0$ sowie eine eindeutige $\mathcal{C}^k$-Funktion $g: U_0 \to V_0$ mit $g(x_0) = y_0$ und $F(x, g(x)) = 0$ für alle $x \in U_0$. Ihre Jacobi-Matrix lautet:
+		\[
+		J_g(x) = -\left(\frac{\partial F}{\partial y}(x, g(x))\right)^{-1} \cdot \frac{\partial F}{\partial x}(x, g(x))
+		\]
+	\end{itemize}
+
+\newpage
+
+
+{\color{blue}
+\hrule
+	\fbox{Beispiel}\\
+	geg: Kreisgleichung $F(x, y) = x^2 + y^2 - 1 = 0$ und der Punkt $(x_0, y_0) = (0, 1)$. \\
+	ges: Lässt sich die Gleichung lokal um $(0, 1)$ nach $y = g(x)$ auflösen und wie lautet die Steigung $g'(0)$? \\
+	\\
+	\textbf{Herleitungsskizze (Standard-Algorithmus):}\\
+	1) Prüfen, ob $F \in \mathcal{C}^1$ und $F(x_0, y_0) = 0$ erfüllt sind.\\
+	2) Partielle Ableitungsmatrix $\frac{\partial F}{\partial y}(x_0, y_0)$ berechnen und Invertierbarkeit ($\det \neq 0$) prüfen.\\
+	3) Nach dem Satz existiert lokal eine eindeutige $\mathcal{C}^1$-Auflösung $y = g(x)$ mit $g(x_0) = y_0$.\\
+	4) Ableitung über die Formel $J_g(x_0) = -\left(\frac{\partial F}{\partial y}(x_0, y_0)\right)^{-1} \frac{\partial F}{\partial x}(x_0, y_0)$ bestimmen.\\
+	\\
+	\textbf{Lösung:}\\
+	1) $F$ ist ein Polynom, also $\mathcal{C}^\infty$, und $F(0, 1) = 0^2 + 1^2 - 1 = 0$.\\
+	2) $\frac{\partial F}{\partial y}(x, y) = 2y \implies \frac{\partial F}{\partial y}(0, 1) = 2 \neq 0$ (invertierbar).\\
+	3) Es existiert lokal um $(0, 1)$ eine eindeutige $\mathcal{C}^\infty$-Funktion $y = g(x)$ mit $g(0) = 1$ (hier der obere Halbkreis $g(x) = \sqrt{1-x^2}$).\\
+	4) Mit $\frac{\partial F}{\partial x}(x, y) = 2x \implies \frac{\partial F}{\partial x}(0, 1) = 0$ folgt für die Steigung im Nordpol:
+	\[
+	g'(0) = -\left(\frac{\partial F}{\partial y}(0, 1)\right)^{-1} \cdot \frac{\partial F}{\partial x}(0, 1) = -\frac{1}{2} \cdot 0 = 0.
+	\]
+	(Die Tangente am höchsten Punkt des Kreises ist also waagerecht.)
+\vfill
+\hrule
+}
 
 
 \newpage
@@ -1751,21 +1784,21 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 		\item \textbf{Volumen}\\
 		$n$-dimensionaler Inhalt eines Quaders $Q$, gegeben als Produkt seiner Kantenlängen:
 			\begin{equation}
-				\text{Vol}(Q) = \prod_{i=1}^n (b_i-a_i)
+				\Delta V(Q) = \prod_{i=1}^n (b_i-a_i)
 			\end{equation}
 		
 		
-		\item \textbf{Treppenfunktion}\\
-		Eine \textit{Treppenfunktion} $f$ ist eine auf einem Teilintervall $(t_i,t_{i+1}) \in [a,b]$ stückweise konstante Funktion:
-			\begin{equation}
-				f:[a;b] \to \mathbb{R}, \qquad x \mapsto f(x) = c_i \quad \forall x \in (t_i,t_{i+1})
-			\end{equation}
+%		\item \textbf{Treppenfunktion}\\
+%		Eine \textit{Treppenfunktion} $f$ ist eine auf einem Teilintervall $(t_i,t_{i+1}) \in [a,b]$ stückweise konstante Funktion:
+%			\begin{equation}
+%				f:[a;b] \to \mathbb{R}, \qquad x \mapsto f(x) = c_i \quad \forall x \in (t_i,t_{i+1})
+%			\end{equation}
 		
 		
 		\item \textbf{Riemann-Integral}\\
-		Für eine Treppenfunktion $f$, die auf paarweise disjunkten Quadern $Q_j \subseteq \mathbb{R}^n$ jeweils den konstanten Wert $c_j \in \mathbb{R}$ annimmt, ist das Integral als Summe der gewichteten Quadervolumen definiert (darauf aufbauend wird das allgemeine Riemann-Integral über Ober- und Untersummen erklärt):
+		...
 			\begin{equation}
-				\int_{\mathbb{R^n}} f(x) \, \diff^n x = \sum_{i=1}^N c_i \cdot \text{Vol}(Q_i),
+				\int_{\mathbb{R^n}} f(x) \, \diff^n x := \lim_{N \to \infty} \sum_{i=1}^N f(\vec{x}_i^{(N)}) \cdot \Delta V^{(N)}
 			\end{equation}
 		
 		wobei $N$ die Anzahl der Quader im Integrationsgebiet ist.
@@ -1796,29 +1829,134 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 
 \fbox{Resultate}
 	\begin{itemize}
-		\item \textbf{Jacobi-Determinanten}
+		\item \textbf{Wichtige Koordinatentransformationen}
 			\begin{itemize}
-				\item \textbf{Polarkoordinaten}\\
-				$\vec{\Phi}:\mathbb{R}^2 \to \mathbb{R}^2, (r, \varphi) \mapsto (r\cos\varphi, r\sin\varphi)$
-					\begin{equation}
+				\item \textbf{Polarkoordinaten}
+					\begin{align}
+						\begin{cases}
+							\vec{\Phi} : \mathbb{R}^2 &\to \mathbb{R}^2 \\
+						\begin{pmatrix}
+							r \\
+							\varphi
+						\end{pmatrix}
+						&\mapsto
+						\begin{pmatrix}
+							r\cos\varphi \\
+							r\sin\varphi
+						\end{pmatrix}
+						\end{cases} \\
 						|\det \underline{J}_{\vec{\Phi}}(r,\varphi)| = r
-					\end{equation}
+					\end{align}
 			
 			
-				\item \textbf{Zylinderkoordinaten}\\
-				$\vec{\Phi}:\mathbb{R}^3 \to \mathbb{R}^3, (r,\varphi,z) \mapsto (r\cos\varphi, r\sin\varphi, z)$
-					\begin{equation}
+				\item \textbf{Zylinderkoordinaten}
+					\begin{align}
+						\begin{cases}
+							\vec{\Phi} : \mathbb{R}^3 &\to \mathbb{R}^3 \\
+							\begin{pmatrix}
+								r \\
+								\varphi \\
+								z
+							\end{pmatrix}
+							&\mapsto
+							\begin{pmatrix}
+								r\cos\varphi \\
+								r\sin\varphi \\
+								z
+							\end{pmatrix} \\
+						\end{cases} \\
 						|\det \underline{J}_{\vec{\Phi}}(r, \varphi, z)| = r 
-					\end{equation}
+					\end{align}
 
 
-				\item \textbf{Kugelkoordinaten}\\
-				$\vec{\Phi}:\mathbb{R}^3 \to \mathbb{R}^3, (r,\theta,\varphi) \mapsto (r\sin\theta\cos\varphi, r\sin\theta\sin\varphi,r\cos\theta)$
-					\begin{equation}
+				\item \textbf{Kugelkoordinaten}
+					\begin{align}
+						\begin{cases}
+							\vec{\Phi} : \mathbb{R}^3 &\to \mathbb{R}^3 \\
+							\begin{pmatrix}
+								r \\
+								\theta \\
+								\varphi
+							\end{pmatrix}
+							&\mapsto
+							\begin{pmatrix}
+								r\sin\theta\cos\varphi \\
+								r\sin\theta\sin\varphi \\
+								r\cos\theta
+							\end{pmatrix}
+						\end{cases} \\
 						|\det \underline{J}_{\vec{\Phi}}(r,\theta\varphi)| = r^2\sin\theta
-					\end{equation}
+					\end{align}
+			\end{itemize}
+
+
+\newpage
+
+
+		\item \textbf{Parametrisierung geometrischer Formen}
+			\begin{itemize}
+				\item \textbf{Kreis}\\
+				Ein Kreis mit Radius $R$ wird durch die folgende Parametrisierung beschrieben:
+					\begin{align}
+						\begin{cases}
+							\vec{\Phi} : [0,R] \times [0,2\pi)
+							&\longrightarrow
+							\mathbb{R}^3, \\
+							\begin{pmatrix}
+								r \\
+								\varphi
+							\end{pmatrix}
+							&\mapsto
+							\begin{pmatrix}
+								r \cdot \cos\varphi \\
+								r \cdot \sin\varphi 
+							\end{pmatrix}
+						\end{cases} \\
+						|\det \underline{J}_{\vec{\Phi}}(r,\varphi)| = r
+					\end{align}
+				
+				
+				\item \textbf{Kugel}\\
+				...
+				
+				
+				\item \textbf{Ellipse}\\
+				Eine Ellipse mit den Halbachse $a$ in $x$-Richtung und $b$ in $y$-Richtung wird durch die folgende Parametrisierung beschrieben:
+					\begin{align}
+						\begin{cases}
+							\vec{\Phi} : [0,1] \times [0,2\pi)
+							&\longrightarrow
+							\mathbb{R}^2, \\
+							\begin{pmatrix}
+								r \\
+								\varphi
+							\end{pmatrix}
+							&\mapsto
+							\begin{pmatrix}
+								a \cdot r \cdot \cos\varphi \\
+								b \cdot r \cdot \sin\varphi
+							\end{pmatrix}
+						\end{cases} \\
+						... 
+					\end{align}
+				
+				
+				\item \textbf{Ellipsoid}\\
+				...
+				
+				
+				\item \textbf{Ebene}\\
+				...
+				
+				
+				\item \textbf{Torus}\\
+				...
 			\end{itemize}
 	\end{itemize}
+
+
+\newpage
+
 
 \textcolor{red}{ERGÄNZEN Geometrische Interpretation Koordinaten}
 
@@ -3159,6 +3297,10 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 	\hline\hline
 		algebraische Struktur & Menge versehen mit Verknüpfungen auf dieser Menge, z.B. der $K$-Vektorraum $(V, \oplus, \odot)$ \\
 	\hline
+		$\mathcal{C}^k$-Diffeomorphismus &  \\
+	\hline
+		Diffeomorphismus &  \\
+	\hline
 		Differentialoperator & Abbildung, die einer Funktion eine Funktion zuordnet, die deren Ableitung(en) involviert \\
 	\hline
 		Divergenz & Die \textit{Divergenz} einer vektorwertigen Abbildung $\vec{f}:\Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$ am Punkt $\vec{x}_0$ ist ein Skalar, der die lokale Quelldichte des Vektorfeldes beschreibt. Ist sie positiv, liegt bei $\vec{x}_0$ eine Quelle vor (Feldlinien laufen auseinander); ist sie negativ, eine Senke (Feldlinien laufen zusammen).
@@ -3217,6 +3359,10 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 			\begin{equation*}
 				\text{rot} \vec{f}(\vec{x}_0) = (\vec{\nabla} \times \vec{f})(\vec{x}_0)
 			\end{equation*} \\
+	\hline
+		Satz der impliziten Funktion &  \\
+	\hline
+		Satz der Umkehrabbildung &  \\
 	\hline
 		Satz von Fubini & Satz, der es erlaubt, ein $n$-dimensionales Integral schrittweise in Teilintegrale aufzuspalten, indem zuerst über $m$ Variablen	 und anschließend über die übrigen $n-m$ Variablen integriert wird. Insbesondere darf dabei die Integrationsreihenfolge der einzelnen Koordinaten beliebig vertauscht werden:
 			\begin{align*}
