@@ -1697,72 +1697,265 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 \newpage
 
 
-\subsection{Implizite Funktionen}
-Oft sind Zusammenhänge zwischen Variablen nicht explizit als Funktion $y = f(x)$, sondern nur durch eine Gleichung $F(x, y) = 0$ gegeben (z.\,B. ein Kreis). Ziel ist es herauszufinden, wann sich eine solche Gleichung lokal eindeutig nach einer Variablen auflösen lässt – selbst wenn dies algebraisch gar nicht möglich ist. Dabei zeigt sich, dass wir nicht nur die Existenz einer solchen Auflösungsfunktion garantieren, sondern auch ihre Ableitung direkt berechnen können.\\
+\subsection{Satz der Umkehrabbildung und impliziten Funktionen}
+Ob eine Gleichung $\vec{f}(\vec{x},\vec{y}) = \vec{0}$ mit
+	\begin{align}
+		\vec{f} : \mathbb{R}^{n-m} \times \mathbb{R}^m &\longrightarrow \mathbb{R}^m \\
+		(\vec{x},\vec{y})  &\mapsto \vec{f}(\vec{x}, \vec{y}) \notag
+	\end{align}
+
+in einer Umgebung um den Punkt $(\vec{x}_0,\vec{y}_0)$ nach einem Satz von Variablen $\vec{y}$ auflösbar ist
+	\begin{equation}
+		\vec{y} = \vec{h}(\vec{x}),
+	\end{equation}
+
+und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebung aussieht, kann mit dem Satz der Umkehrabbildung und impliziten Funktion bestimmt werden.\\
 \\
-\fbox{Definitionen}
-	\begin{itemize}
-		\item \textbf{Diffeomorphismus}\\
-		Abbildung $f: U \subseteq \mathbb{R}^n \to V \subseteq \mathbb{R}^n$, die bijektiv ist und sowohl $f$ als auch ihre Umkehrabbildung $f^{-1}$ total differenzierbar sind.
+%\fbox{Definitionen}
+%	\begin{itemize}
+%		\item \textbf{Diffeomorphismus} / \textbf{$\mathcal{C}^k$-Diffeomorphismus}\\
+%		Ein \textit{Diffeomorphismus} ist eine Abbildung $f: U \subseteq \mathbb{R}^n \to V \subseteq \mathbb{R}^n$, die bijektiv ist und sowohl $f$ als auch ihre Umkehrabbildung $f^{-1}$ total differenzierbar sind.\\
+%		Ein Diffeomorphismus $f$, der, ebenso wie dessen Umkehrabbildung $f^{-1}$, $k$-mal stetig differenzierbar ist, wird als \textit{$\mathcal{C}^k$-Diffeomorphismus} bezeichnet.
+%	\end{itemize}
+%
+%
+%\fbox{Resultate}
+%	\begin{itemize}
+%		\item \textbf{Jacobi-Matrix der Umkehrabbildung}
+%			\begin{equation}
+%				\underline{J}_{f^{-1}}(f(\vec{x},\vec{y})) = \lr{ \underline{J}_f(\vec{x},\vec{y}) }^{-1}
+%			\end{equation}
+%	\end{itemize}
+%
+%
+\fbox{Algorithmus}
+	\begin{enumerate}
+		\item \textbf{Überprüfe, ob $\vec{f}(\vec{x},\vec{y})$ stetig differenzierbar ist}\\
+		Falls ja: weiter;\\
+		Falls nein: Satz der impliziten Funktion nicht anwendbar
 		
 		
-		\item \textbf{$\mathcal{C}^k$-Diffeomorphismus}\\
-		Diffeomorphismus $f$, der, ebenso wie dessen Umkehrabbildung $f^{-1}$, $k$-mal stetig differenzierbar ist
-	\end{itemize}
-
-
-\fbox{Resultate}
-	\begin{itemize}
-		\item \textbf{Satz der Umkehrabbildung}\\
-		Sei $f: U \subseteq \mathbb{R}^n \to \mathbb{R}^n$ eine $\mathcal{C}^k$-Abbildung ($k \ge 1$).\\
-		Ist die Jacobi-Matrix $\underline{J}_f(\vec{x}_0)$ in einem Punkt $\vec{x}_0 \in U$ invertierbar, d.h.
+		\item \textbf{Überprüfe, ob $\vec{f}(\vec{x}_0, \vec{y}_0) = \vec{0}$ erfüllt}\\
+		Falls ja: weiter;\\
+		Falls nein: Satz der impliziten Funktion nicht anwendbar
+		
+		
+		\item \textbf{Überprüfe, ob Determinante der Teil-Jacobi-Matrix $\underline{J}_{\vec{y}}$ am Punkt $(\vec{x}_0,\vec{y}_0)$ ungleich null ist}
 			\begin{equation}
-				\det \underline{J}_f(\vec{x}_0) \neq 0,
+				\det \underline{J}_{\vec{f},\vec{y}}(\vec{x}_0,\vec{y}_0) \neq 0
 			\end{equation}
 		
-		so existiert eine offene Umgebung $U_0 \subset U$ von $\vec{x}_0$, sodass $f\vert_{U_0}: U_0 \to f(U_0)$ ein $\mathcal{C}^k$-Diffeomorphismus ist.\\
+		Falls ja: weiter; \\
+		Falls nein: Satz der impliziten Funktion nicht anwendbar
 		
 		
-		\item \textbf{Jacobi-Matrix der Umkehrabbildung}\\
-		Ist $f$ ein Diffeomorphismus, dann gilt für die Jacobi-Matrix der Umkehrabbildung $f^{-1}$:
-			\begin{equation}
-				\underline{J}_{f^{-1}}(f(\vec{x})) = \lr{ \underline{J}_f(\vec{x}) }^{-1}
-			\end{equation}
-
-
 		\item \textbf{Satz der impliziten Funktion}\\
-		Sei $f: U \subseteq \mathbb{R}^n \times V \subseteq \mathbb{R}^m \to \mathbb{R}^m$ eine $\mathcal{C}^k$-Abbildung ($k \ge 1$).\\
-		Für $f(x_0, x_1, ..., y_0, y_1, ...) = 0$ und eine bezüglich $\vec{y} = (y_0, y_1, ...)$, also $\frac{\partial F}{\partial y}(x_0, y_0) \in \mathbb{R}^{m \times m}$, invertierbar, so existieren offene Umgebungen $U_0 \subset U$ von $x_0$ und $V_0 \subset V$ von $y_0$ sowie eine eindeutige $\mathcal{C}^k$-Funktion $g: U_0 \to V_0$ mit $g(x_0) = y_0$ und $F(x, g(x)) = 0$ für alle $x \in U_0$. Ihre Jacobi-Matrix lautet:
-		\[
-		J_g(x) = -\left(\frac{\partial F}{\partial y}(x, g(x))\right)^{-1} \cdot \frac{\partial F}{\partial x}(x, g(x))
-		\]
+		Gemäß des ''Satzes der impliziten Funktion'' existiert in der Umgebung von $(\vec{x}_0,\vec{y}_0)$ eine Funktion $\vec{h}$ mit $\vec{y}_0 = \vec{h}(\vec{x}_0)$, sodass in dieser Umgebung wie folgt aufgelöst werden kann:
+			\begin{equation}
+				\vec{f}(\vec{x},\vec{y}) = \vec{0} \qquad \Leftrightarrow \qquad \vec{y} = \vec{h}(\vec{x})
+			\end{equation}
+		
+		
+		\item \textbf{Berechnung Jacobi-Matrix der impliziten Funktion $\vec{h}$}\\
+		Die Jacobi-Matrix der impliziten Funktion $\vec{h}$ an einer Stelle $\vec{x}$ berechnet sich über:
+			\begin{equation}
+				\underline{J}_{\vec{h}}(\vec{x}) = - \left( \underline{J}_{\vec{f}, \vec{y}}(\vec{x}, \vec{h}(\vec{x})) \right)^{-1} \cdot \underline{J}_{\vec{f}, \vec{x}}(\vec{x},\vec{h}(\vec{x})),
+			\end{equation}
+	\end{enumerate}
+
+
+\fbox{Rechentechnik}
+	\begin{itemize}
+		\item \textbf{Inverse einer $2\times 2$-Matrix}
+			\begin{equation}
+				\begin{pmatrix}
+					a & b \\
+					c & d
+				\end{pmatrix}^{-1}
+				=
+				\frac{1}{ad -bc}
+				\begin{pmatrix}
+					d & -b \\
+					-c & a
+				\end{pmatrix}
+			\end{equation}
 	\end{itemize}
-
 \newpage
-
+ 
 
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: Kreisgleichung $F(x, y) = x^2 + y^2 - 1 = 0$ und der Punkt $(x_0, y_0) = (0, 1)$. \\
-	ges: Lässt sich die Gleichung lokal um $(0, 1)$ nach $y = g(x)$ auflösen und wie lautet die Steigung $g'(0)$? \\
+	geg: $\vec{f}(x,y_1,y_2) = (\cos(xy_1 + y_2), \sin(4y_1 + xy_2))$ \\
+	zz: $\exists$ Umgebung um $(x, y_1, y_2) = (1,\frac{\pi}{2},\pi)$ s.d. $\vec{f}(x, h_1(x), h_2(x)) = \vec{0}$ \\
+	ges: Jacobi-Matrix bei $x=1$: $\underline{J}_{\vec{h}}(1)$ \\
 	\\
-	\textbf{Herleitungsskizze (Standard-Algorithmus):}\\
-	1) Prüfen, ob $F \in \mathcal{C}^1$ und $F(x_0, y_0) = 0$ erfüllt sind.\\
-	2) Partielle Ableitungsmatrix $\frac{\partial F}{\partial y}(x_0, y_0)$ berechnen und Invertierbarkeit ($\det \neq 0$) prüfen.\\
-	3) Nach dem Satz existiert lokal eine eindeutige $\mathcal{C}^1$-Auflösung $y = g(x)$ mit $g(x_0) = y_0$.\\
-	4) Ableitung über die Formel $J_g(x_0) = -\left(\frac{\partial F}{\partial y}(x_0, y_0)\right)^{-1} \frac{\partial F}{\partial x}(x_0, y_0)$ bestimmen.\\
+	Lösungsalgorithmus:\\
+	1) Überprüfe, ob $\vec{f}(\vec{x},\vec{y})$ stetig differenzierbar ist \\
+	2) Überprüfe, ob $\vec{f}(\vec{x}_0, \vec{y}_0)$ erfüllt ist \\
+	3) Überprüfe, ob $\det \underline{J}_{\vec{f}}(\vec{x}_0,\vec{y}_0) \neq 0$ \\
+	4) Satz der impliziten Funktion \\
+	5) Berechne Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ \\
+\\
+	1) Da $\vec{f}(\vec{x},\vec{y})$ aus Abbildungen besteht, die sich in Potenzreihen entwickeln lassen, ist $\vec{f}$ stetig differenzierbar. $\qquad \checkmark$\\
 	\\
-	\textbf{Lösung:}\\
-	1) $F$ ist ein Polynom, also $\mathcal{C}^\infty$, und $F(0, 1) = 0^2 + 1^2 - 1 = 0$.\\
-	2) $\frac{\partial F}{\partial y}(x, y) = 2y \implies \frac{\partial F}{\partial y}(0, 1) = 2 \neq 0$ (invertierbar).\\
-	3) Es existiert lokal um $(0, 1)$ eine eindeutige $\mathcal{C}^\infty$-Funktion $y = g(x)$ mit $g(0) = 1$ (hier der obere Halbkreis $g(x) = \sqrt{1-x^2}$).\\
-	4) Mit $\frac{\partial F}{\partial x}(x, y) = 2x \implies \frac{\partial F}{\partial x}(0, 1) = 0$ folgt für die Steigung im Nordpol:
-	\[
-	g'(0) = -\left(\frac{\partial F}{\partial y}(0, 1)\right)^{-1} \cdot \frac{\partial F}{\partial x}(0, 1) = -\frac{1}{2} \cdot 0 = 0.
-	\]
-	(Die Tangente am höchsten Punkt des Kreises ist also waagerecht.)
-\vfill
+	2) Überprüfe, ob $\vec{f}$ am Punkt $(1,\frac{\pi}{2},\pi)$ null wird:
+		\begin{align*}
+			\vec{f}\lr{1,\frac{\pi}{2},\pi}
+			=
+			\begin{pmatrix}
+				\cos(1 \cdot \frac{\pi}{2} + \pi) \\
+				\sin(4 \cdot \frac{\pi}{2} + 1 \cdot \pi)
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				\cos(\frac{3\pi}{2}) \\
+				\sin(3\pi)
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				0 \\
+				0
+			\end{pmatrix}
+			\qquad \checkmark
+		\end{align*}
+	
+	3) Berechne die Determinante Teil-Jacobi-Matrix bezüglich der Variablen $\vec{y} = (y_1, y_2)$ am Punkt $(1,\frac{\pi}{2},\pi)$:
+		\begin{align*}
+			\underline{J}_{\vec{f},\vec{y}} \lr{ 1,\frac{\pi}{2},\pi }
+			&=
+			\left.
+			\begin{pmatrix}
+				\frac{\partial f_1}{\partial y_1} & \frac{\partial  f_1}{\partial y_2} \\
+				\frac{\partial f_2}{\partial y_1} & \frac{\partial  f_2}{\partial y_2}
+			\end{pmatrix}
+			\right|_{(1,\frac{\pi}{2},\pi)} \\
+			&=
+			\left.
+			\begin{pmatrix}
+				-\sin(xy_1 + y_2) \cdot x & -\sin(xy_1 + y_2) \\
+				\cos(4y_1 + xy_2) \cdot 4 & \cos(4y_1 + xy_2) \cdot x
+			\end{pmatrix}
+			\right|_{(1,\frac{\pi}{2},\pi)} \\
+			&=
+			\begin{pmatrix}
+				1 & 1 \\
+				-4 & -1
+			\end{pmatrix} \\
+			\Rightarrow 
+			\left.
+			\det \underline{J}_{\vec{f},\vec{y}}
+			(\vec{y})
+			\right|_{(1,\frac{\pi}{2},\pi)}
+			&=
+			3 \neq 0 \qquad \checkmark
+		\end{align*}
+	
+	4) Gemäß des ''Satzes der impliziten Funktion'' existiert in der Umgebung von $(1,\frac{\pi}{2},\pi)$ eine Funktion $\vec{h}$ mit $(\frac{\pi}{2},\pi) = (h_1(1),h_2(1))$, sodass in dieser Umgebung wie folgt aufgelöst werden kann:
+		\begin{align*}
+			\vec{f}(x,y_1,y_2) = \vec{0}
+			\qquad
+			\Leftrightarrow
+			\qquad
+			\begin{pmatrix}
+				y_1(x) \\
+				y_2(x)
+			\end{pmatrix}
+			=
+			\begin{pmatrix}
+				h_1(x) \\
+				h_2(x)
+			\end{pmatrix} \qquad \blacksquare
+		\end{align*}
+	
+	5) Bestimme schließlich die Jacobi-Matrix der impliziten Funktion $\underline{J}_{\vec{g}}(x)$ an der Stelle $x=1$.\\
+	Dafür wird in den Teil-Jacobi-Matrizen $\vec{y}=\vec{h}(x)$ eingesetzt, um diese vollständig von $x$ abhängig zu machen:
+		\begin{align*}
+			\underline{J}_{\vec{h}}(1)
+			&= 
+			-\lr{
+			\underline{J}_{\vec{f}, \vec{y}}(1,\vec{h}(1)) 
+			}^{-1} \cdot \underline{J}_{\vec{f}, x}(1,\vec{h}(1))
+		\end{align*}
+
+
+\newpage
+
+
+	Berechne die Matrizen separat, wobei die erste Teil-Jacobi-Matrix aus Schritt 2) übernommen werden kann:
+		\begin{align*}
+			\bullet \ \lr{ \underline{J}_{\vec{f},\vec{y}}(1,\vec{h}(1)) }^{-1}
+			&=
+			\begin{pmatrix}
+				1 & 1 \\
+				-4 & -1
+			\end{pmatrix}^{-1}
+			=
+			\frac{1}{3}
+			\begin{pmatrix}
+				-1 & -1 \\
+				4 & 1
+			\end{pmatrix} \\
+			\bullet \ \underline{J}_{\vec{f},x}(x)
+			&=
+			\left.
+			\begin{pmatrix}
+				\frac{\partial f_1}{\partial x} \\
+				\frac{\partial f_2}{\partial x}
+			\end{pmatrix}
+			\right|_{x=1} \\
+			&=
+			\left.
+			\begin{pmatrix}
+				-\sin(x \cdot h_1(x) + h_2(x)) \cdot h_1(x) \\
+				\cos(x \cdot h_1(x) + h_2(x)) \cdot h_1(x) \\
+			\end{pmatrix}
+			\right|_{x=1} \\
+			&=
+			\begin{pmatrix}
+				-\sin(h_1(1) + h_2(1)) \cdot h_1(1) \\
+				\cos(h_1(1) + h_2(1)) \cdot h_1(1)
+			\end{pmatrix} \\
+			&=
+			\begin{pmatrix}
+				-\sin\lr{ \frac{3\pi}{2} \cdot \frac{\pi}{2} } \\
+				\cos(3\pi) \cdot \pi
+			\end{pmatrix} \\
+			&=
+			\begin{pmatrix}
+				\frac{\pi}{2} \\
+				-\pi
+			\end{pmatrix}
+		\end{align*}
+		
+	Die Jacobi-Matrix nimmt an der Stelle $x=1$ schließlich die folgende Form an:
+		\begin{align*}
+			\underline{J}_{\vec{h}}(1)
+			&=
+			-
+			\frac{1}{3}
+			\begin{pmatrix}
+				-1 & -1 \\
+				4 & 1
+			\end{pmatrix}
+			\cdot
+			\begin{pmatrix}
+				\frac{\pi}{2} \\
+				-\pi
+			\end{pmatrix} \\
+			&=
+			-\frac{1}{3}
+			\begin{pmatrix}
+				-\frac{\pi}{2} + \pi \\
+				4\frac{\pi}{2} - \pi
+			\end{pmatrix} \\
+			&=
+			-\frac{1}{3}
+			\begin{pmatrix}
+				\frac{\pi}{2} \\
+				\pi
+			\end{pmatrix}
+		\end{align*}
 \hrule
 }
 
@@ -1804,11 +1997,6 @@ Oft sind Zusammenhänge zwischen Variablen nicht explizit als Funktion $y = f(x)
 		wobei $N$ die Anzahl der Quader im Integrationsgebiet ist.
 	\end{itemize}
 
-\textcolor{red}{ERGÄNZEN Skizze}
-
-
-\newpage
-
 
 \fbox{Rechentechniken}
 	\begin{itemize}
@@ -1825,6 +2013,9 @@ Oft sind Zusammenhänge zwischen Variablen nicht explizit als Funktion $y = f(x)
 				\int_{\mathbb{R}^n} f(\vec{x}) \, \diff^n x = \int_{\mathbb{R}^n} f( \vec{\Phi}(\vec{u}) ) \cdot | \det \underline{J}_{\vec{\Phi}}(\vec{u}) | \, \diff^n u
 			\end{equation}
 	\end{itemize}
+
+
+\newpage
 
 
 \fbox{Resultate}
@@ -1888,9 +2079,6 @@ Oft sind Zusammenhänge zwischen Variablen nicht explizit als Funktion $y = f(x)
 						|\det \underline{J}_{\vec{\Phi}}(r,\theta\varphi)| = r^2\sin\theta
 					\end{align}
 			\end{itemize}
-
-
-\newpage
 
 
 		\item \textbf{Parametrisierung geometrischer Formen}
