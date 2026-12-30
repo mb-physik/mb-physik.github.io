@@ -432,14 +432,14 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 	
 		
 		\item \textbf{partielle Ableitung}\\
-		Die \textit{partielle Ableitung} ist ein Spezialfall der Richtungsableitung. Sie bezieht sich ausschließlich auf die Richtungen der kartesischen Einheitsvektoren $\vec{e}_i$ mit $i \in \{ x, y ,z \}$:
+		Die \textit{partielle Ableitung} ist ein Spezialfall der Richtungsableitung. Sie bezieht sich ausschließlich auf die Richtungen der kartesischen Einheitsvektoren $\vec{e}_i$ mit $i \in \{ 1, ..., n \}$:
 			\begin{equation}
-				\frac{\partial f}{\partial x_i}(\vec{x}) := D_{\vec{e}_i} f(\vec{x})
+				\frac{\partial \vec{f}}{\partial x_i}(\vec{x}) := D_{\vec{e}_i} f(\vec{x})
 			\end{equation}
 		
 
-		\item \textbf{totale Differentierbarkeit \& totales Differential}\\
-		Eine Funktion $\vec{f} : \mathbb{R}^n \to \mathbb{R}^m$ ist am Punkt $\vec{x}_0$ \textit{total differenzierbar}, wenn sie dort linearisiert werden kann
+		\item \textbf{totale Differenzierbarkeit \& totales Differential}\\
+		Eine Funktion $\vec{f} : \mathbb{R}^n \to \mathbb{R}^m$ ist am Punkt $\vec{x}_0$ \textit{total differenzierbar}, wenn sie dort linearisiert werden kann:
 			\begin{equation}
 				\vec{f}(\vec{x}) \approx \vec{f}(\vec{x}_0) + \diff \vec{f}(\vec{x}_0) (\vec{x} - \vec{x}_0),
 			\end{equation}
@@ -448,7 +448,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 
 
 		\item \textbf{Jacobi-Matrix}\\
-		Das totale Differential $\diff \vec{f}(\vec{x}_0)$ lässt sich gemäß darstellender Matrix als sogenannte \textit{Jacobi-Matrix} dargestellen:
+		Das totale Differential $\diff \vec{f}(\vec{x}_0)$ lässt sich gemäß darstellender Matrix als sogenannte \textit{Jacobi-Matrix} darstellen:
 			\begin{equation}
 				\underline{J}_{\vec{f}}(\vec{x}_0) :=
 				\begin{pmatrix}
@@ -479,17 +479,19 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			\end{equation}
 
 		\item \textbf{Produktregel (skalare Funktionen)}\\
-		Seien $f,g:\mathbb{R}^n \to \mathbb{R}^m$, dann gilt:
+		Seien $f,g:\mathbb{R}^n \to \mathbb{R}$ skalare Abbildungen, dann gilt:
 			\begin{equation}
 				\diff(f \cdot g)(\vec{x}) = g(\vec{x}) \cdot \diff f(\vec{x}) + f(\vec{x}) \cdot \diff g(\vec{x})
 			\end{equation}
 			
 		
 		\item \textbf{Quotientenregel}\\
-		Seien $f, g: \mathbb{R}^n \to \mathbb{R}$ skalare Funktionen, dann gilt:
+		Seien $f, g: \mathbb{R}^n \to \mathbb{R}$ skalare Abbildungen, dann gilt:
 			\begin{equation}
-				\diff\lr{ \frac{f}{g} }(\vec{x}) = \frac{ g(\vec{x}) \cdot \diff f(\vec{x}) - f(\vec{x})\cdot \diff g(\vec{x})}{g(\vec{x})^2}
+				\diff\lr{ \frac{f}{g} }(\vec{x}) = \frac{ g(\vec{x}) \cdot \diff f(\vec{x}) - f(\vec{x})\cdot \diff g(\vec{x})}{g(\vec{x})^2},
 			\end{equation}
+			
+		wobei $g(x) \neq 0$.
 	\end{itemize}
 
 
@@ -514,7 +516,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			\begin{pmatrix}
 				\frac{\partial f}{\partial x} & \frac{\partial f}{\partial y}
 			\end{pmatrix}
-			\right|_{(1,-1,)}
+			\right|_{(1,-1)}
 			=
 			\left.
 			\begin{pmatrix}
@@ -532,7 +534,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			\end{pmatrix}
 		\end{align*}
 	
-	Einsetzen liefert das totale Differential::
+	Einsetzen liefert das totale Differential:
 		\begin{align*}
 			\diff f(1,-1) 
 			=
@@ -544,7 +546,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 	
 	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (1,-1)^T$:
 		\begin{align*}
-			f(x,y) &\approx f(1,-1) + \diff f(1,-1) \cdot (\vec{x} - (1,-1)^T) \\
+			f(x,y) &\approx f(1,-1) + \diff f(1,-1) \cdot (\vec{x} - (1,-1)) \\
 			&= e^{-(1^2+(-1)^2)}
 			+
 			2e^{-2}
@@ -580,7 +582,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 \hrule
 	\fbox{Beispiel}\\
 	geg: $\vec{f}:\mathbb{R}^2 \to \mathbb{R}^3, (x,y) \mapsto (x^2+y^2, x, y)$\\
-	ges: $\diff \vec{f}(\vec{x}_0)$ mit $\vec{x}_0 = (1,-1)^T$; Linearisierung\\
+	ges: $\diff \vec{f}(\vec{x}_0)$ mit $\vec{x}_0 = (1,-1)$; Linearisierung\\
 	\\
 	Das totale Differential einer vektorwertigen Funktion entspricht ihrer Jacobi-Matrix:
 		\begin{align*}
@@ -626,7 +628,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 	
 	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (1,-1)^T$:
 		\begin{align*}
-			\vec{f}(x,y) &\approx \vec{f}(1,-1) + \diff \vec{f}(1,-1) \cdot (\vec{x} - (1,-1)^T) \\
+			\vec{f}(x,y) &\approx \vec{f}(1,-1) + \diff \vec{f}(1,-1) \cdot (\vec{x} - (1,-1)) \\
 			&= 
 			\begin{pmatrix}
 				1^2 + (-1)^2 \\
@@ -652,7 +654,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			\end{pmatrix}
 			+
 			\begin{pmatrix}
-				\lreck{ 2(x-1) - 2(y+1) } \\
+				2(x-1) - 2(y+1) \\
 				1(x-1) + 0(y+1) \\
 				0(x-1) + 1(y+1)
 			\end{pmatrix} \\
@@ -679,7 +681,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			f:\mathbb{R}^3 &\to \mathbb{R}, \qquad (x,y,z) &&\mapsto x + yz
 		\end{alignat*}
 	
-	ges: $\diff(f \circ \vec{g})(t_0)$ mit $t_0=2$ mittels Kettenregel; Linearisierung\\
+	ges: $\diff(f \circ \vec{g})(t_0)$ mit $t_0=\pi$ mittels Kettenregel; Linearisierung\\
 	\\
 	Gemäß Kettenregel ergibt sich das totale Differential über:
 		\begin{align*}
@@ -696,7 +698,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 				\frac{\partial f}{\partial y} &
 				\frac{\partial f}{\partial z}
 			\end{pmatrix}
-			\right|_{\vec{g}(t_0) = (cos \pi, \sin \pi, \pi)^T = (-1,0,\pi)^T}
+			\right|_{\vec{g}(t_0) = (\cos \pi, \sin \pi, \pi)^T = (-1,0,\pi)^T}
 			=
 			\left.
 			\begin{pmatrix}
@@ -765,7 +767,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 		\fbox{
 			\includegraphics[width=0.6\textwidth]{Grafiken/differentiation kettenregel.pdf}
 		}
-		\caption{Darstellung der verketteten Funktion $f(g(t))$ sowie dessen Linearisierung um den Entwicklungspunkt $t_0=\pi$}
+		\caption{Darstellung der verketteten Funktion $f(\vec{g}(t))$ sowie deren Linearisierung um den Entwicklungspunkt $t_0=\pi$}
 	\end{figure}
 
 
@@ -786,15 +788,15 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			g:\mathbb{R}^2 \to \mathbb{R}, \qquad (x,y) \mapsto 2x - 3y \\
 		\end{align*}
 
-	ges: $\diff (f \cdot g)(\vec{x}_0)$ mit $\vec{x}_0 = (1,2)^T$ mittels Produktregel; Linearisierung\\
+	ges: $\diff (f \cdot g)(\vec{x}_0)$ mit $\vec{x}_0 = (1,2)$ mittels Produktregel; Linearisierung\\
 	\\
 	Gemäß Produktregel bestimmt sich das totale Differential über:
 		\begin{align*}
 			\diff (f \cdot g)(\vec{x}_0) &= g(\vec{x}_0) \cdot \diff f(\vec{x}_0) + f(\vec{x}_0) \cdot \diff g(\vec{x}_0) \\
-			&= g(\vec{x}_0) \cdot \underline{J}_f(\vec{x}_0) + f(\vec{x}_0) \cdot \underline{J}g(\vec{x}_0)
+			&= g(\vec{x}_0) \cdot \underline{J}_f(\vec{x}_0) + f(\vec{x}_0) \cdot \underline{J}_g(\vec{x}_0)
 		\end{align*}
 	
-	Bestimme die Jacobi-Matrizen. Gemäß der Dimensionen des Start- und Zielvektorraums sind diese $(1 \times 2)$-Matrizen:
+	Bestimme die Jacobi-Matrizen. Gemäß den Dimensionen des Start- und Zielvektorraums sind diese $(1 \times 2)$-Matrizen:
 		\begin{align*}
 			\bullet \ \underline{J}_f(\vec{x}_0) &= 
 			\left.
@@ -805,7 +807,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			=
 			\left.
 			\begin{pmatrix}
-				2x_0 & 1
+				2x & 1
 			\end{pmatrix}
 			\right|_{(1,2)}
 			=
@@ -871,9 +873,9 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			\end{pmatrix}
 		\end{align*}
 	
-	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (1,2)^T$:
+	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (1,2)$:
 		\begin{align*}
-			(f \cdot g)(x,y) &\approx (f \cdot g)(1,2) + \diff (f \cdot g)(1,2) \cdot (\vec{x} - (1,2)^T) \\
+			(f \cdot g)(x,y) &\approx (f \cdot g)(1,2) + \diff (f \cdot g)(1,2) \cdot (\vec{x} - (1,2)) \\
 			&= f(1,2) \cdot g(1,2)
 			+
 			\begin{pmatrix}
@@ -882,9 +884,9 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			\cdot
 			\begin{pmatrix}
 				x-1 \\
-				y-1
+				y-2
 			\end{pmatrix} \\
-			&= (-4) \cdot 3 + \lreck{ -2(x-1) -13(y-1) } \\
+			&= 3 \cdot (-4) + \lreck{ -2(x-1) -13(y-2) } \\
 			&= -2x -13y + 16
 		\end{align*}
 		
@@ -915,7 +917,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			g:\mathbb{R}^2 \to \mathbb{R}, \qquad (x,y) \mapsto x - y + 1 \\
 		\end{align*}
 
-	ges: $\diff \lr{\frac{f}{g}}(\vec{x}_0)$ mit $\vec{x}_0 = (2,1)^T$; Linearisierung\\
+	ges: $\diff \lr{\frac{f}{g}}(\vec{x}_0)$ mit $\vec{x}_0 = (2,1)$; Linearisierung\\
 	\\
 	Da $g(\vec{x}_0) = g(2,1) = 2 - 1 + 1 = 2 \neq 0$ gilt, bestimmt sich das totale Differential gemäß Quotientenregel über:
 		\begin{align*}
@@ -1009,9 +1011,9 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 			\end{pmatrix}
 		\end{align*}
 	
-	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (2,1)^T$:
+	Somit ergibt sich für die Linearisierung um $\vec{x}_0 = (2,1)$:
 		\begin{align*}
-			\lr{\frac{f}{g}}(x,y) &\approx \lr{\frac{f}{g}}(2,1) + \diff \lr{\frac{f}{g}}(2,1) \cdot (\vec{x} - (2,1)^T) \\
+			\lr{\frac{f}{g}}(x,y) &\approx \lr{\frac{f}{g}}(2,1) + \diff \lr{\frac{f}{g}}(2,1) \cdot (\vec{x} - (2,1)) \\
 			&= \frac{f(2,1)}{g(2,1)}
 			+
 			\begin{pmatrix}
@@ -1035,7 +1037,7 @@ Wichtige Theoreme, die aus der Diskussion entstehen sind die mehrdimensionale Ta
 		\fbox{
 			\includegraphics[width=0.6\textwidth]{Grafiken/differentiation quotientenregel.pdf}
 		}
-		\caption{Darstellung der Funktion $\lr{\frac{f}{g}}(x,y)$ sowie dessen Linearisierung $\lr{\frac{f}{g}}_\text{lin}(x,y)$ um den Entwicklungspunkt $\vec{x}_0 = (2,1)^T$, der in der Grafik rot eingezeichnet ist}
+		\caption{Darstellung der Funktion $\lr{\frac{f}{g}}(x,y)$ sowie dessen Linearisierung $\lr{\frac{f}{g}}_\text{lin}(x,y)$ um den Entwicklungspunkt $\vec{x}_0 = (2,1)$, der in der Grafik rot eingezeichnet ist}
 	\end{figure}
 \hrule
 }
@@ -1329,7 +1331,7 @@ In diesem Abschnitt werden die \textit{Differentialoperatoren} Gradient, Diverge
 \hrule
 	\fbox{Beispiel}\\
 	geg: $f(x,y) = \exp(x\cdot y)$ \\
-	ges: Taylor-Entwicklung um $\vec{x}_0 = (0,0)^T$ bis inkl. 2. Ordnung\\
+	ges: Taylor-Entwicklung um $\vec{x}_0 = (0,0)$ bis inkl. 2. Ordnung\\
 	\\
 	Das Tayor-Polynom lautet:
 		\begin{align*}
@@ -1396,6 +1398,7 @@ In diesem Abschnitt werden die \textit{Differentialoperatoren} Gradient, Diverge
 			\begin{pmatrix}
 				0 & 0
 			\end{pmatrix}
+			\cdot
 			\begin{pmatrix}
 				x\\ y
 			\end{pmatrix}
@@ -1404,21 +1407,23 @@ In diesem Abschnitt werden die \textit{Differentialoperatoren} Gradient, Diverge
 			\begin{pmatrix}
 				x & y
 			\end{pmatrix}
+			\cdot
 			\begin{pmatrix}
 				0 & 1\\
 				1 & 0
 			\end{pmatrix}
+			\cdot
 			\begin{pmatrix}
 				x\\y
-			\end{pmatrix}
-			= 1 + 0 + \frac{1}{2}
+			\end{pmatrix} \\
+			&= 1 + 0 + \frac{1}{2}
 			\begin{pmatrix}
 				x & y
 			\end{pmatrix}
 			\begin{pmatrix}
 				y\\x
-			\end{pmatrix}
-			=
+			\end{pmatrix} \\
+			&=
 			1 + xy
 		\end{align*}
 
@@ -1437,25 +1442,42 @@ In diesem Abschnitt werden die \textit{Differentialoperatoren} Gradient, Diverge
 
 
 \subsection{Lokale Extrema skalarer Abbildungen}
-Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensionale Funktionen mithilfe der Differential- und Grenzwertrechnung auf Nullpunkte, Extrem- und Wendepunkte sowie deren Verhalten an den Definitionsrändern untersucht werden.\\
+Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensionale Funktionen mithilfe der Differential- und Grenzwertrechnung auf Nullstellen, Extrem- und Sattelpunkte sowie ihr Verhalten an den Definitionsrändern untersucht werden.\\
 \\
 \fbox{Definitionen}
 	\begin{itemize}
 		\item \textbf{kritischer Punkt}\\
-		Ein \textit{kritischer Punkt} $\vec{x}^\star$ ist derjenige Punkt, für den der Gradient bzw. die Divergenz verschwindet:
+		Ein \textit{kritischer Punkt} $\vec{x}^\star$ ist ein Punkt, für den der Gradient verschwindet:
 			\begin{equation}
-				\vec{\nabla} f(\vec{x}) \stackrel{!}{=} \vec{0}
+				\vec{\nabla} f(\vec{x}^\star) \stackrel{!}{=} \vec{0}
 			\end{equation}
 	
 	
+		\item \textbf{Führender Hauptminor}\\
+		Unter einem \textit{führenden Hauptminor} $\Delta_i$ einer $n\times n$-Matrix versteht man die Determinante der linken oberen $i\times i$-Untermatrix, bei der jeweils dieselben Zeilen und Spalten ''gestrichen'' werden.
+	\end{itemize}
+
+
+\fbox{Resultate}
+	\begin{itemize}
 		\item \textbf{lokales Minimum/Maximum/Sattelpunkt}\\
-		Aus den Eigenwerten der Hesse-Matrix lässt sich wie folgt zuordnen, ob es sich bei einem kritischen Punkt $\vec{x}^\star$ um ein lokales Minimum, lokales Maximum oder einen Sattelpunkt handelt:
+		Aus den Eigenwerten $\lambda_i$ bzw. Minoren $\Delta_i$ der Hesse-Matrix lässt sich wie folgt zuordnen, ob es sich bei einem kritischen Punkt $\vec{x}^\star$ um ein lokales Minimum, lokales Maximum oder einen Sattelpunkt handelt:
 			\begin{equation}
 				\begin{cases}
-					\forall \lambda_i: \lambda_i < 0, & \text{lokales Maximum} \\
-					\forall \lambda_i: \lambda_i > 0, & \text{lokales Minimum} \\
+					\forall i: \lambda_i < 0, & \text{lokales Maximum} \\
+					\forall i: \lambda_i > 0, & \text{lokales Minimum} \\
 					\text{min. 1 $\lambda_i > 0$ und 1 $\lambda_j < 0$}, & \text{Sattelpunkt} \\
-					\text{min. 1 $\lambda_i = 0$}, & \text{keine Aussage}
+					\text{sonst min. 1 $\lambda_i = 0$}, & \text{keine Aussage}
+				\end{cases}
+			\end{equation}
+		
+		
+			\begin{equation}
+				\begin{cases}
+					\forall i:\ (-1)^i \Delta_i > 0 \ (\Delta_1 < 0,\ \Delta_2 > 0,\ \dots), & \text{lokales Maximum} \\
+					\forall i:\ \Delta_i > 0, & \text{lokales Minimum} \\
+					\text{keiner der obigen Fälle und } \Delta_n \neq 0, & \text{Sattelpunkt} \\
+					\Delta_n = 0, & \text{i.\,A.\ keine Aussage (Eigenwerte prüfen)}
 				\end{cases}
 			\end{equation}
 	\end{itemize}
@@ -1510,7 +1532,7 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 			\end{cases}
 		\end{align*}
 	
-	Dieses Gleichungssystem hat offensichtlich nur den kritischen Punkt $\vec{x}^\star = (0,0)^T$ als Lösung.\\
+	Dieses Gleichungssystem hat offensichtlich nur den kritischen Punkt $\vec{x}^\star = (0,0)$ als Lösung.\\
 	\\
 	Bestimme die Hesse-Matrix am kritischen Punkt:
 		\begin{align*}
@@ -1552,7 +1574,7 @@ Analog zur Kurvendiskussion der eindimensionalen Analysis können mehrdimensiona
 	
 	Die Eigenwerte sind somit $\lambda_1 = 3, \lambda_2 = 1$.\\
 	\\
-	Da alle Eigenwerte positiv sind, handelt es sich bei $\vec{x}^\star = (0,0)^T$ um ein lokales Minimum.
+	Da alle Eigenwerte positiv sind, handelt es sich bei $\vec{x}^\star = (0,0)$ um ein lokales Minimum.
 	
 	
 	\begin{figure}[H]
@@ -1697,50 +1719,30 @@ Die \textit{Methode der Lagrange-Multiplikatoren} ist eine Methode, die eine ska
 \newpage
 
 
-\subsection{Satz der Umkehrabbildung und impliziten Funktionen}
-Ob eine Gleichung $\vec{f}(\vec{x},\vec{y}) = \vec{0}$ mit
+\subsection{Satz der impliziten Funktionen}
+Der Satz der impliziten Funktionen bestimmt, wann eine Gleichung $\vec{f}(\vec{x},\vec{y}) = \vec{0}$ gemäß $\vec{y} = \vec{h}(\vec{x})$ lokal aufgelöst werden kann.\\
+Des Weiteren liefert er die Möglichkeit, die Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ zu berechnen, ohne die Abbildung $\vec{h}$ jemals explizit zu bestimmen. \\
+\\
+\fbox{Algorithmus}\\
+Betrachte die Abbildung:
 	\begin{align}
-		\vec{f} : \mathbb{R}^{n-m} \times \mathbb{R}^m &\longrightarrow \mathbb{R}^m \\
+		\vec{f} : \mathbb{R}^{n} \times \mathbb{R}^m &\longrightarrow \mathbb{R}^{m} \\
 		(\vec{x},\vec{y})  &\mapsto \vec{f}(\vec{x}, \vec{y}) \notag
 	\end{align}
+	
 
-in einer Umgebung um den Punkt $(\vec{x}_0,\vec{y}_0)$ nach einem Satz von Variablen $\vec{y}$ auflösbar ist
-	\begin{equation}
-		\vec{y} = \vec{h}(\vec{x}),
-	\end{equation}
-
-und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebung aussieht, kann mit dem Satz der Umkehrabbildung und impliziten Funktion bestimmt werden.\\
-\\
-%\fbox{Definitionen}
-%	\begin{itemize}
-%		\item \textbf{Diffeomorphismus} / \textbf{$\mathcal{C}^k$-Diffeomorphismus}\\
-%		Ein \textit{Diffeomorphismus} ist eine Abbildung $f: U \subseteq \mathbb{R}^n \to V \subseteq \mathbb{R}^n$, die bijektiv ist und sowohl $f$ als auch ihre Umkehrabbildung $f^{-1}$ total differenzierbar sind.\\
-%		Ein Diffeomorphismus $f$, der, ebenso wie dessen Umkehrabbildung $f^{-1}$, $k$-mal stetig differenzierbar ist, wird als \textit{$\mathcal{C}^k$-Diffeomorphismus} bezeichnet.
-%	\end{itemize}
-%
-%
-%\fbox{Resultate}
-%	\begin{itemize}
-%		\item \textbf{Jacobi-Matrix der Umkehrabbildung}
-%			\begin{equation}
-%				\underline{J}_{f^{-1}}(f(\vec{x},\vec{y})) = \lr{ \underline{J}_f(\vec{x},\vec{y}) }^{-1}
-%			\end{equation}
-%	\end{itemize}
-%
-%
-\fbox{Algorithmus}
 	\begin{enumerate}
 		\item \textbf{Überprüfe, ob $\vec{f}(\vec{x},\vec{y})$ stetig differenzierbar ist}\\
 		Falls ja: weiter;\\
 		Falls nein: Satz der impliziten Funktion nicht anwendbar
 		
 		
-		\item \textbf{Überprüfe, ob $\vec{f}(\vec{x}_0, \vec{y}_0) = \vec{0}$ erfüllt}\\
+		\item \textbf{Überprüfe, ob $\vec{f}(\vec{x}_0, \vec{y}_0) = \vec{0}$ erfüllt ist}\\
 		Falls ja: weiter;\\
 		Falls nein: Satz der impliziten Funktion nicht anwendbar
 		
 		
-		\item \textbf{Überprüfe, ob Determinante der Teil-Jacobi-Matrix $\underline{J}_{\vec{y}}$ am Punkt $(\vec{x}_0,\vec{y}_0)$ ungleich null ist}
+		\item \textbf{Überprüfe, ob die Determinante der Teil-Jacobi-Matrix $\underline{J}_{\vec{f},\vec{y}}$ am Punkt $(\vec{x}_0,\vec{y}_0)$ ungleich null ist}
 			\begin{equation}
 				\det \underline{J}_{\vec{f},\vec{y}}(\vec{x}_0,\vec{y}_0) \neq 0
 			\end{equation}
@@ -1750,16 +1752,16 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 		
 		
 		\item \textbf{Satz der impliziten Funktion}\\
-		Gemäß des ''Satzes der impliziten Funktion'' existiert in der Umgebung von $(\vec{x}_0,\vec{y}_0)$ eine Funktion $\vec{h}$ mit $\vec{y}_0 = \vec{h}(\vec{x}_0)$, sodass in dieser Umgebung wie folgt aufgelöst werden kann:
+		Gemäß dem ''Satz der impliziten Funktion'' existiert in einer Umgebung $U \subseteq \mathbb{R}^n$ von $\vec{x}_0$ und einer Umgebung $V \subseteq \mathbb{R}^m$ von $\vec{y}_0$ eine stetig differenzierbare Abbildung $\vec{h}:U \to V$ mit $\vec{y}_0 = \vec{h}(\vec{x}_0)$, sodass in dieser Umgebung wie folgt aufgelöst werden kann:
 			\begin{equation}
 				\vec{f}(\vec{x},\vec{y}) = \vec{0} \qquad \Leftrightarrow \qquad \vec{y} = \vec{h}(\vec{x})
 			\end{equation}
 		
 		
 		\item \textbf{Berechnung Jacobi-Matrix der impliziten Funktion $\vec{h}$}\\
-		Die Jacobi-Matrix der impliziten Funktion $\vec{h}$ an einer Stelle $\vec{x}$ berechnet sich über:
+		Die Jacobi-Matrix der impliziten Funktion $\vec{h}$ an einer Stelle $\vec{x}$ (lokal um $\vec{x}_0$) berechnet sich über:
 			\begin{equation}
-				\underline{J}_{\vec{h}}(\vec{x}) = - \left( \underline{J}_{\vec{f}, \vec{y}}(\vec{x}, \vec{h}(\vec{x})) \right)^{-1} \cdot \underline{J}_{\vec{f}, \vec{x}}(\vec{x},\vec{h}(\vec{x})),
+				\underline{J}_{\vec{h}}(\vec{x}) = - \left( \underline{J}_{\vec{f}, \vec{y}}(\vec{x}, \vec{h}(\vec{x})) \right)^{-1} \cdot \underline{J}_{\vec{f}, \vec{x}}(\vec{x},\vec{h}(\vec{x}))
 			\end{equation}
 	\end{enumerate}
 
@@ -1777,8 +1779,10 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 				\begin{pmatrix}
 					d & -b \\
 					-c & a
-				\end{pmatrix}
+				\end{pmatrix},
 			\end{equation}
+		
+		mit $ad-bc \neq 0$.
 	\end{itemize}
 \newpage
  
@@ -1787,17 +1791,19 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 \hrule
 	\fbox{Beispiel}\\
 	geg: $\vec{f}(x,y_1,y_2) = (\cos(xy_1 + y_2), \sin(4y_1 + xy_2))$ \\
-	zz: $\exists$ Umgebung um $(x, y_1, y_2) = (1,\frac{\pi}{2},\pi)$ s.d. $\vec{f}(x, h_1(x), h_2(x)) = \vec{0}$ \\
+	\\
+	zz: Es existiert eine Umgebung $U \subseteq \mathbb{R}$ von $x_0 = 1$, eine Umgebung $V \subseteq \mathbb{R}^2$ von $\vec{y}_0 = (\frac{\pi}{2},\pi)$ und eine Abbildung $\vec{h}=(h_1,h_2):U \to V$, sodass $\vec{f}(x,h_1(x),h_2(x)) = \vec{f}(1,\frac{\pi}{2},\pi) = (0,0)$ für alle $x \in U$ gilt \\
+	\\
 	ges: Jacobi-Matrix bei $x=1$: $\underline{J}_{\vec{h}}(1)$ \\
 	\\
 	Lösungsalgorithmus:\\
 	1) Überprüfe, ob $\vec{f}(\vec{x},\vec{y})$ stetig differenzierbar ist \\
-	2) Überprüfe, ob $\vec{f}(\vec{x}_0, \vec{y}_0)$ erfüllt ist \\
-	3) Überprüfe, ob $\det \underline{J}_{\vec{f}}(\vec{x}_0,\vec{y}_0) \neq 0$ \\
+	2) Überprüfe, ob $\vec{f}(\vec{x}_0, \vec{y}_0) = \vec{0}$ erfüllt ist \\
+	3) Überprüfe, ob $\det \underline{J}_{\vec{f},\vec{y}}(\vec{x}_0,\vec{y}_0) \neq 0$ \\
 	4) Satz der impliziten Funktion \\
 	5) Berechne Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ \\
 \\
-	1) Da $\vec{f}(\vec{x},\vec{y})$ aus Abbildungen besteht, die sich in Potenzreihen entwickeln lassen, ist $\vec{f}$ stetig differenzierbar. $\qquad \checkmark$\\
+	1) Da $\vec{f}(x,y_1,y_2)$ eine Verkettung analytischer Funktionen ist, ist $\vec{f}$ stetig differenzierbar. $\qquad \checkmark$\\
 	\\
 	2) Überprüfe, ob $\vec{f}$ am Punkt $(1,\frac{\pi}{2},\pi)$ null wird:
 		\begin{align*}
@@ -1820,7 +1826,7 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 			\qquad \checkmark
 		\end{align*}
 	
-	3) Berechne die Determinante Teil-Jacobi-Matrix bezüglich der Variablen $\vec{y} = (y_1, y_2)$ am Punkt $(1,\frac{\pi}{2},\pi)$:
+	3) Berechne die Determinante der Teil-Jacobi-Matrix bezüglich der Variablen $\vec{y} = (y_1, y_2)$ am Punkt $(1,\frac{\pi}{2},\pi)$:
 		\begin{align*}
 			\underline{J}_{\vec{f},\vec{y}} \lr{ 1,\frac{\pi}{2},\pi }
 			&=
@@ -1845,30 +1851,28 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 			\Rightarrow 
 			\left.
 			\det \underline{J}_{\vec{f},\vec{y}}
-			(\vec{y})
+			(x,y_1,y_2)
 			\right|_{(1,\frac{\pi}{2},\pi)}
 			&=
 			3 \neq 0 \qquad \checkmark
 		\end{align*}
 	
-	4) Gemäß des ''Satzes der impliziten Funktion'' existiert in der Umgebung von $(1,\frac{\pi}{2},\pi)$ eine Funktion $\vec{h}$ mit $(\frac{\pi}{2},\pi) = (h_1(1),h_2(1))$, sodass in dieser Umgebung wie folgt aufgelöst werden kann:
+	4) Gemäß dem ''Satz der impliziten Funktion'' existiert dann eine Umgebung $U \subseteq \mathbb{R}$ von $x_0 = 1$, eine Umgebung $V \subseteq \mathbb{R}^2$ von $(y_{1,0},y_{2,0}) = (\frac{\pi}{2},\pi)$ und eine stetig differenzierbare Abbildung $\vec{h}:U \to V, x \mapsto \vec{h}(x)$ mit $(\frac{\pi}{2},\pi) = (h_1(1),h_2(1))$, sodass in dieser Umgebung wie folgt aufgelöst werden kann:
 		\begin{align*}
 			\vec{f}(x,y_1,y_2) = \vec{0}
 			\qquad
 			\Leftrightarrow
 			\qquad
-			\begin{pmatrix}
-				y_1(x) \\
-				y_2(x)
-			\end{pmatrix}
+			\vec{y}
 			=
-			\begin{pmatrix}
-				h_1(x) \\
-				h_2(x)
-			\end{pmatrix} \qquad \blacksquare
+			(y_1,y_2)
+			=
+			\vec{h}(x)
+			=
+			(h_1(x), h_2(x)) \qquad \blacksquare
 		\end{align*}
 	
-	5) Bestimme schließlich die Jacobi-Matrix der impliziten Funktion $\underline{J}_{\vec{g}}(x)$ an der Stelle $x=1$.\\
+	5) Bestimme schließlich die Jacobi-Matrix der impliziten Funktion $\underline{J}_{\vec{h}}(x)$ an der Stelle $x=1$.\\
 	Dafür wird in den Teil-Jacobi-Matrizen $\vec{y}=\vec{h}(x)$ eingesetzt, um diese vollständig von $x$ abhängig zu machen:
 		\begin{align*}
 			\underline{J}_{\vec{h}}(1)
@@ -1879,10 +1883,7 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 		\end{align*}
 
 
-\newpage
-
-
-	Berechne die Matrizen separat, wobei die erste Teil-Jacobi-Matrix aus Schritt 2) übernommen werden kann:
+	Berechne die Matrizen separat, wobei die erste Teil-Jacobi-Matrix aus Schritt 3) übernommen werden kann:
 		\begin{align*}
 			\bullet \ \lr{ \underline{J}_{\vec{f},\vec{y}}(1,\vec{h}(1)) }^{-1}
 			&=
@@ -1896,29 +1897,29 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 				-1 & -1 \\
 				4 & 1
 			\end{pmatrix} \\
-			\bullet \ \underline{J}_{\vec{f},x}(x)
+			\bullet \ \underline{J}_{\vec{f},x}(1,\vec{h}(1))
 			&=
 			\left.
 			\begin{pmatrix}
 				\frac{\partial f_1}{\partial x} \\
 				\frac{\partial f_2}{\partial x}
 			\end{pmatrix}
-			\right|_{x=1} \\
+			\right|_{(1,\vec{h}(1))} \\
 			&=
 			\left.
 			\begin{pmatrix}
 				-\sin(x \cdot h_1(x) + h_2(x)) \cdot h_1(x) \\
-				\cos(x \cdot h_1(x) + h_2(x)) \cdot h_1(x) \\
+				\cos(4 \cdot h_1(x) + x \cdot h_2(x)) \cdot h_2(x) \\
 			\end{pmatrix}
 			\right|_{x=1} \\
 			&=
 			\begin{pmatrix}
 				-\sin(h_1(1) + h_2(1)) \cdot h_1(1) \\
-				\cos(h_1(1) + h_2(1)) \cdot h_1(1)
+				\cos(4 \cdot h_1(1) + h_2(1)) \cdot h_2(1)
 			\end{pmatrix} \\
 			&=
 			\begin{pmatrix}
-				-\sin\lr{ \frac{3\pi}{2} \cdot \frac{\pi}{2} } \\
+				-\sin\lr{ \frac{3\pi}{2} }\cdot \frac{\pi}{2} \\
 				\cos(3\pi) \cdot \pi
 			\end{pmatrix} \\
 			&=
@@ -1988,8 +1989,7 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 %			\end{equation}
 		
 		
-		\item \textbf{Riemann-Integral}\\
-		...
+		\item \textbf{Riemann-Integral}
 			\begin{equation}
 				\int_{\mathbb{R^n}} f(x) \, \diff^n x := \lim_{N \to \infty} \sum_{i=1}^N f(\vec{x}_i^{(N)}) \cdot \Delta V^{(N)}
 			\end{equation}
@@ -2025,12 +2025,12 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 				\item \textbf{Polarkoordinaten}
 					\begin{align}
 						\begin{cases}
-							\vec{\Phi} : \mathbb{R}^2 &\to \mathbb{R}^2 \\
+							\vec{\Phi} : (0,\infty) \times (0,2\pi) \to \mathbb{R}^2 \\
 						\begin{pmatrix}
 							r \\
 							\varphi
 						\end{pmatrix}
-						&\mapsto
+						\mapsto
 						\begin{pmatrix}
 							r\cos\varphi \\
 							r\sin\varphi
@@ -2043,13 +2043,13 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 				\item \textbf{Zylinderkoordinaten}
 					\begin{align}
 						\begin{cases}
-							\vec{\Phi} : \mathbb{R}^3 &\to \mathbb{R}^3 \\
+							\vec{\Phi} : (0,\infty) \times (0,2\pi) \times \mathbb{R}^3 \to \mathbb{R}^3 \\
 							\begin{pmatrix}
 								r \\
 								\varphi \\
 								z
 							\end{pmatrix}
-							&\mapsto
+							\mapsto
 							\begin{pmatrix}
 								r\cos\varphi \\
 								r\sin\varphi \\
@@ -2063,38 +2063,38 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 				\item \textbf{Kugelkoordinaten}
 					\begin{align}
 						\begin{cases}
-							\vec{\Phi} : \mathbb{R}^3 &\to \mathbb{R}^3 \\
+							\vec{\Phi} : (0,\infty) \times (0,\pi) \times (0,2\pi) \to \mathbb{R}^3 \\
 							\begin{pmatrix}
 								r \\
 								\theta \\
 								\varphi
 							\end{pmatrix}
-							&\mapsto
+							\mapsto
 							\begin{pmatrix}
 								r\sin\theta\cos\varphi \\
 								r\sin\theta\sin\varphi \\
 								r\cos\theta
 							\end{pmatrix}
 						\end{cases} \\
-						|\det \underline{J}_{\vec{\Phi}}(r,\theta\varphi)| = r^2\sin\theta
+						|\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi)| = r^2\sin\theta
 					\end{align}
 			\end{itemize}
 
 
 		\item \textbf{Parametrisierung geometrischer Formen}
 			\begin{itemize}
-				\item \textbf{Kreis}\\
-				Ein Kreis mit Radius $R$ wird durch die folgende Parametrisierung beschrieben:
+				\item \textbf{Kreisscheibe}\\
+				Eine Kreisscheibe mit Radius $R$ wird durch die folgende Parametrisierung beschrieben:
 					\begin{align}
 						\begin{cases}
 							\vec{\Phi} : [0,R] \times [0,2\pi)
-							&\longrightarrow
-							\mathbb{R}^3, \\
+							\longrightarrow
+							\mathbb{R}^2, \\
 							\begin{pmatrix}
 								r \\
 								\varphi
 							\end{pmatrix}
-							&\mapsto
+							\mapsto
 							\begin{pmatrix}
 								r \cdot \cos\varphi \\
 								r \cdot \sin\varphi 
@@ -2105,48 +2105,79 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 				
 				
 				\item \textbf{Kugel}\\
-				...
+				Eine Kugel mit Radius $R$ wird durch die folgende Parametrisierung beschrieben:
+					\begin{align*}
+						\begin{cases}
+							\vec{\Phi} : [0,R] \times (0,\pi) \times (0,2\pi) \longrightarrow \mathbb{R}^3 \\
+							\begin{pmatrix}
+								r \\
+								\theta \\
+								\varphi
+							\end{pmatrix}
+							\mapsto
+							\begin{pmatrix}
+								r \cdot \sin\theta \cdot \cos\varphi \\
+								r \cdot \sin \theta \cdot \sin\varphi \\
+								r \cdot \cos\theta
+							\end{pmatrix}
+						\end{cases} \\
+						|\det \underline{J}_{\vec{\Phi}}(r,\theta\varphi)| = r^2 \sin\theta
+					\end{align*}
 				
 				
 				\item \textbf{Ellipse}\\
-				Eine Ellipse mit den Halbachse $a$ in $x$-Richtung und $b$ in $y$-Richtung wird durch die folgende Parametrisierung beschrieben:
+				Eine Ellipse mit den Halbachse $a>0$ in $x$-Richtung und $b$ in $y>0$-Richtung wird durch die folgende Parametrisierung beschrieben:
 					\begin{align}
 						\begin{cases}
 							\vec{\Phi} : [0,1] \times [0,2\pi)
-							&\longrightarrow
+							\longrightarrow
 							\mathbb{R}^2, \\
 							\begin{pmatrix}
 								r \\
 								\varphi
 							\end{pmatrix}
-							&\mapsto
+							\mapsto
 							\begin{pmatrix}
 								a \cdot r \cdot \cos\varphi \\
 								b \cdot r \cdot \sin\varphi
 							\end{pmatrix}
 						\end{cases} \\
-						... 
+						|\det \underline{J}_{\vec{\Phi}}(r,\varphi)| = abr
 					\end{align}
 				
 				
 				\item \textbf{Ellipsoid}\\
-				...
+				Ein Ellipsoid mit den Halbachsen $a,b,c>0$ in $x$-, $y$- bzw. $z$-Richtung wird durch die folgende Parametrisierung beschrieben:
+					\begin{align}
+						\begin{cases}
+							\vec{\Phi} : [0,1] \times [0,\pi) \times [0,2\pi) &\longrightarrow \mathbb{R}^3, \\
+							\begin{pmatrix}
+								r \\
+								\theta \\
+								\varphi
+							\end{pmatrix}
+							&\mapsto
+							\begin{pmatrix}
+								a \cdot r \cdot \sin\theta \cdot \cos\varphi \\
+								b \cdot r \cdot \sin \theta \cdot \sin\varphi \\
+								c \cdot r \cdot \cos\theta
+							\end{pmatrix}
+						\end{cases} \\
+						|\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi)| = r^2 \sin\theta
+					\end{align}
 				
 				
-				\item \textbf{Ebene}\\
-				...
-				
-				
-				\item \textbf{Torus}\\
-				...
+%				\item \textbf{Ebene}\\
+%				...
+%				
+%				
+%				\item \textbf{Torus}\\
+%				...
 			\end{itemize}
 	\end{itemize}
 
 
-\newpage
-
-
-\textcolor{red}{ERGÄNZEN Geometrische Interpretation Koordinaten}
+%\textcolor{red}{ERGÄNZEN Skizze zu Koordinatensystemen und Formen}
 
 
 \newpage
@@ -2155,52 +2186,37 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	ges: $I = \int_{\mathbb{R}^2} e^{-\alpha (x^2 + y^2)} \, \diff^2 x$ mittels Koordinatentransformation \\
+	ges: $I = \iint_{\mathbb{R}^2} e^{-\alpha (x^2 + y^2)} \, \diff^2 x, \alpha > 0$ mittels Koordinatentransformation \\
 	\\
-	Transformiere die kartesischen Koordinaten in Polarkoordinaten. Das zugehörige kommutative Diagramm sieht wie folgt aus:
+	Die Formel der Koordinatentransformation für ein zweidimensionales Integral lautet  im Allgemeinen:
 		\begin{align*}
-			\begin{matrix}
-				\mathbb{R}_\mathcal{P}^2 & \stackrel{\vec{\Phi}}{\longrightarrow} & \mathbb{R}_\mathcal{K}^2 &\stackrel{f}{\longrightarrow} & \mathbb{R} \\
-				\begin{pmatrix}
-					r \\
-					\varphi
-				\end{pmatrix}				
-				& \mapsto
-				&
-				\vec{\Phi}(r,\varphi)
-				=
-				\begin{pmatrix}
-					r\cos\varphi \\
-					r\sin\varphi
-				\end{pmatrix}				
-				=
-				\begin{pmatrix}
-					x \\
-					y
-				\end{pmatrix}
-				& \mapsto & f(x,y) = e^{-\alpha(x^2 + y^2)}
-			\end{matrix}
+			\iint_{\mathbb{R}^2} f(x,y) \, \diff^2 x = \iint_U f(\vec{\Phi}(\vec{u})) \cdot | \det \underline{J}_{\vec{\Phi}}(\vec{u})| \, \diff^2 u
 		\end{align*}
-
-	Bestimme die Jacobi-Matrix der Abbildung $\Phi$ sowie dessen Determinante:
+	
+	Transformiere das zu untersuchende Integral gemäß dieer Formel in Polarkoordinaten, d.h. verwende die Parametrisierung
 		\begin{align*}
-			\underline{J}_{\vec{\Phi}}(r,\varphi)
-			&=
+			\begin{cases}
+				\vec{\Phi} : (0,\infty) \times (0,2\pi) \to \mathbb{R}^2 \\
 			\begin{pmatrix}
-				\frac{\partial x}{\partial r} & \frac{\partial x}{\partial \varphi} \\
-				\frac{\partial y}{\partial r} & \frac{\partial y}{\partial \varphi}
+				r \\
+				\varphi
 			\end{pmatrix}
-			=
+			\mapsto
 			\begin{pmatrix}
-				\cos\varphi & -r\sin\varphi \\
-				\sin\varphi & r\cos\varphi
-			\end{pmatrix} \\
-			\Rightarrow \det \underline{J}_{\vec{\Phi}}(r,\varphi) &= r^2\cos^2\varphi + r\sin^2\varphi = r \underbrace{\cos^2\varphi + \sin^2\varphi}_{=1} = r
+				r\cos\varphi \\
+				r\sin\varphi
+			\end{pmatrix}
+			\end{cases}
+		\end{align*}
+	
+	sowie die zugehörige Determinante der Jacobi-Matrix:
+		\begin{align*}
+			|\det \underline{J}_{\vec{\Phi}}(r,\varphi)| = r
 		\end{align*}
 	
 	Einsetzen in die Formel der Koordinatentransformation ergibt:
 		\begin{align*}
-			I = \int_{-\infty}^{+\infty} e^{-\alpha(x^2 + y^2)} \, \diff x \diff y &= \int_{0}^{2\pi} \int_0^{\infty} e^{-\alpha r^2} \cdot |\det \underline{J}_\Phi(r,\varphi)| \, \diff r \diff \varphi \\
+			I &= \int_{0}^{2\pi} \int_0^{\infty} e^{-\alpha r^2} \cdot |\det \underline{J}_\Phi(r,\varphi)| \, \diff r \, \diff \varphi \\
 		&= \int_0^{2\pi} \diff \varphi \cdot \int_0^\infty e^{-\alpha r^2} \cdot r \, \diff r
 		\end{align*}
 	
@@ -2215,86 +2231,86 @@ und wie deren Jacobi-Matrix $\underline{J}_{\vec{h}}(\vec{x})$ in dieser Umgebun
 \newpage
 
 
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	ges: $I = \int_{V} (x^2 + y^2) \, \diff^3 x$ mit $V = \{(x,y,z) \in \mathbb{R}^3 \mid x^2 + y^2 + z^2 \leq R^2 \}$ mittels Koordinatentransformation
-	\medskip
-
-	Drücke die kartesischen Koordinaten durch Kugelkoordinaten aus. Das dazugehörige kommutative Diagramm sieht wie folgt aus:
-		\begin{align*}
-			\begin{matrix}
-				\mathbb{R}_{\mathcal{KK}}^3 & \stackrel{\vec{\Phi}}{\longrightarrow} & \mathbb{R}_{\mathcal{K}}^3 & \stackrel{f}{\longrightarrow} & \mathbb{R} \\
-				\begin{pmatrix}
-					r \\
-					\theta \\
-					\varphi
-				\end{pmatrix}				
-				& \mapsto
-				&
-				\vec{\Phi}(r,\theta,\varphi)
-				=
-				\begin{pmatrix}
-					r \sin\theta \cos\varphi \\
-					r \sin\theta \sin\varphi \\
-					r \cos\theta
-				\end{pmatrix}				
-				=
-				\begin{pmatrix}
-					x \\
-					y \\
-					z
-				\end{pmatrix}
-				& \mapsto & f(x,y,z) = x^2 + y^2
-			\end{matrix}
-		\end{align*}
-	
-	Bestimme die Jacobi-Matrix der Abbildung $\vec{\Phi}$ sowie deren Determinante:
-		\begin{align*}
-			\underline{J}_{\vec{\Phi}}(r,\theta,\varphi) =
-			\begin{pmatrix}
-				\frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} & \frac{\partial x}{\partial \varphi} \\[0.4em]
-				\frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} & \frac{\partial y}{\partial \varphi} \\[0.4em]
-				\frac{\partial z}{\partial r} & \frac{\partial z}{\partial \theta} & \frac{\partial z}{\partial \varphi}
-			\end{pmatrix}
-			=
-			\begin{pmatrix}
-				\sin\theta \cos\varphi & r \cos\theta \cos\varphi & -r \sin\theta \sin\varphi \\
-				\sin\theta \sin\varphi & r \cos\theta \sin\varphi & r \sin\theta \cos\varphi \\
-				\cos\theta & -r \sin\theta & 0
-			\end{pmatrix}
-		\end{align*}
-	Entwickeln nach der dritten Zeile liefert die Jacobi-Determinante:
-		\begin{align*}
-			\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi) 
-			&= \cos\theta \cdot \big(r^2 \cos\theta \sin\theta \cos^2\varphi + r^2 \cos\theta \sin\theta \sin^2\varphi\big) \\
-			&\quad - (-r\sin\theta) \cdot \big(r \sin^2\theta \cos^2\varphi + r \sin^2\theta \sin^2\varphi\big) \\
-			&= r^2 \cos^2\theta \sin\theta \underbrace{(\cos^2\varphi + \sin^2\varphi)}_{=\,1} + r^2 \sin^3\theta \underbrace{(\cos^2\varphi + \sin^2\varphi)}_{=\,1} \\
-			&= r^2 \sin\theta \underbrace{(\cos^2\theta + \sin^2\theta)}_{=\,1} = r^2 \sin\theta
-		\end{align*}
-	
-	Das Integrationsgebiet $V$ entspricht in Kugelkoordinaten (bis auf eine Nullmenge) dem Quader $U = (0, R) \times (0, \pi) \times (0, 2\pi)$. Da auf $U$ sowohl $r > 0$ als auch $\sin\theta > 0$ gilt, folgt $\left|\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi)\right| = r^2 \sin\theta$. Einsetzen in die Formel der Koordinatentransformation und Anwenden des Satzes von Fubini ergibt:
-		\begin{align*}
-			I = \int_V (x^2 + y^2) \, \diff^3x 
-			&= \int_U (r^2\sin^2\theta\cos^2\varphi + r^2\sin^2\theta\sin^2\varphi) \cdot r^2\sin\theta \, \diff r \, \diff \theta \, \diff \varphi \\
-			&= \int_0^{2\pi} \int_0^\pi \int_0^R r^4 \sin^3\theta \, \diff r \, \diff \theta \, \diff \varphi \\
-			&= \left(\int_0^{2\pi} 1 \, \diff \varphi\right) \cdot \left(\int_0^\pi \sin^3\theta \, \diff \theta\right) \cdot \left(\int_0^R r^4 \, \diff r\right)
-		\end{align*}
-
-	Das $\theta$-Integral löst sich wie folgt:
-		\begin{align*}
-			\int_0^\pi \sin^3\theta \, \diff \theta &= \int_0^\pi (1 - \cos^2\theta)\sin\theta \, \diff \theta = \left[-\cos\theta + \frac{1}{3}\cos^3\theta\right]_0^\pi = \left(1 - \frac{1}{3}\right) - \left(-1 + \frac{1}{3}\right) = \frac{4}{3}
-		\end{align*}
-
-	Somit ist das Integral:
-		\begin{align*}
-			I = 2\pi \cdot \frac{4}{3} \cdot \frac{1}{5}R^5 = \frac{8\pi}{15}R^5
-		\end{align*}
-\hrule
-}
-
-
-\newpage
+%{\color{blue}
+%\hrule
+%	\fbox{Beispiel}\\
+%	ges: $I = \int_{V} (x^2 + y^2) \, \diff^3 x$ mit $V = \{(x,y,z) \in \mathbb{R}^3 \mid x^2 + y^2 + z^2 \leq R^2 \}$ mittels Koordinatentransformation
+%	\medskip
+%
+%	Drücke die kartesischen Koordinaten durch Kugelkoordinaten aus. Das dazugehörige kommutative Diagramm sieht wie folgt aus:
+%		\begin{align*}
+%			\begin{matrix}
+%				\mathbb{R}_{\mathcal{KK}}^3 & \stackrel{\vec{\Phi}}{\longrightarrow} & \mathbb{R}_{\mathcal{K}}^3 & \stackrel{f}{\longrightarrow} & \mathbb{R} \\
+%				\begin{pmatrix}
+%					r \\
+%					\theta \\
+%					\varphi
+%				\end{pmatrix}				
+%				& \mapsto
+%				&
+%				\vec{\Phi}(r,\theta,\varphi)
+%				=
+%				\begin{pmatrix}
+%					r \sin\theta \cos\varphi \\
+%					r \sin\theta \sin\varphi \\
+%					r \cos\theta
+%				\end{pmatrix}				
+%				=
+%				\begin{pmatrix}
+%					x \\
+%					y \\
+%					z
+%				\end{pmatrix}
+%				& \mapsto & f(x,y,z) = x^2 + y^2
+%			\end{matrix}
+%		\end{align*}
+%	
+%	Bestimme die Jacobi-Matrix der Abbildung $\vec{\Phi}$ sowie deren Determinante:
+%		\begin{align*}
+%			\underline{J}_{\vec{\Phi}}(r,\theta,\varphi) =
+%			\begin{pmatrix}
+%				\frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} & \frac{\partial x}{\partial \varphi} \\[0.4em]
+%				\frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} & \frac{\partial y}{\partial \varphi} \\[0.4em]
+%				\frac{\partial z}{\partial r} & \frac{\partial z}{\partial \theta} & \frac{\partial z}{\partial \varphi}
+%			\end{pmatrix}
+%			=
+%			\begin{pmatrix}
+%				\sin\theta \cos\varphi & r \cos\theta \cos\varphi & -r \sin\theta \sin\varphi \\
+%				\sin\theta \sin\varphi & r \cos\theta \sin\varphi & r \sin\theta \cos\varphi \\
+%				\cos\theta & -r \sin\theta & 0
+%			\end{pmatrix}
+%		\end{align*}
+%	Entwickeln nach der dritten Zeile liefert die Jacobi-Determinante:
+%		\begin{align*}
+%			\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi) 
+%			&= \cos\theta \cdot \big(r^2 \cos\theta \sin\theta \cos^2\varphi + r^2 \cos\theta \sin\theta \sin^2\varphi\big) \\
+%			&\quad - (-r\sin\theta) \cdot \big(r \sin^2\theta \cos^2\varphi + r \sin^2\theta \sin^2\varphi\big) \\
+%			&= r^2 \cos^2\theta \sin\theta \underbrace{(\cos^2\varphi + \sin^2\varphi)}_{=\,1} + r^2 \sin^3\theta \underbrace{(\cos^2\varphi + \sin^2\varphi)}_{=\,1} \\
+%			&= r^2 \sin\theta \underbrace{(\cos^2\theta + \sin^2\theta)}_{=\,1} = r^2 \sin\theta
+%		\end{align*}
+%	
+%	Das Integrationsgebiet $V$ entspricht in Kugelkoordinaten (bis auf eine Nullmenge) dem Quader $U = (0, R) \times (0, \pi) \times (0, 2\pi)$. Da auf $U$ sowohl $r > 0$ als auch $\sin\theta > 0$ gilt, folgt $\left|\det \underline{J}_{\vec{\Phi}}(r,\theta,\varphi)\right| = r^2 \sin\theta$. Einsetzen in die Formel der Koordinatentransformation und Anwenden des Satzes von Fubini ergibt:
+%		\begin{align*}
+%			I = \int_V (x^2 + y^2) \, \diff^3x 
+%			&= \int_U (r^2\sin^2\theta\cos^2\varphi + r^2\sin^2\theta\sin^2\varphi) \cdot r^2\sin\theta \, \diff r \, \diff \theta \, \diff \varphi \\
+%			&= \int_0^{2\pi} \int_0^\pi \int_0^R r^4 \sin^3\theta \, \diff r \, \diff \theta \, \diff \varphi \\
+%			&= \left(\int_0^{2\pi} 1 \, \diff \varphi\right) \cdot \left(\int_0^\pi \sin^3\theta \, \diff \theta\right) \cdot \left(\int_0^R r^4 \, \diff r\right)
+%		\end{align*}
+%
+%	Das $\theta$-Integral löst sich wie folgt:
+%		\begin{align*}
+%			\int_0^\pi \sin^3\theta \, \diff \theta &= \int_0^\pi (1 - \cos^2\theta)\sin\theta \, \diff \theta = \left[-\cos\theta + \frac{1}{3}\cos^3\theta\right]_0^\pi = \left(1 - \frac{1}{3}\right) - \left(-1 + \frac{1}{3}\right) = \frac{4}{3}
+%		\end{align*}
+%
+%	Somit ist das Integral:
+%		\begin{align*}
+%			I = 2\pi \cdot \frac{4}{3} \cdot \frac{1}{5}R^5 = \frac{8\pi}{15}R^5
+%		\end{align*}
+%\hrule
+%}
+%
+%
+%\newpage
 
 
 
@@ -2314,14 +2330,14 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 		\item \textbf{Kurvenintegral (skalare Funktion)}\\
 		Integral, das eine skalare Abbildung $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}$ entlang einer Kurve summiert:
 			\begin{equation}
-				\int_C f\,\diff l = \int_a^b f(\vec{\alpha}(t))\cdot \| \dot{\vec{\alpha}}(t) \| \, \diff t
+				\int_C f\,\diff l := \int_a^b f(\vec{\alpha}(t))\cdot \| \dot{\vec{\alpha}}(t) \| \, \diff t,
 			\end{equation}
 		
-		mit dem sogenannten skalaren Bogenelement $\diff s$.
+		mit dem sogenannten skalaren Bogenelement $\diff l$.
 		
 	
 		\item \textbf{Kurvenintegral (vektorwertige Abbildung)}	\\
-		Integral, das die Tangentialkomponente einer vektorwertigen Abbildung $\vec{f} : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$ entlang einer orientierten Kurve summiert:
+		Integral, das die Tangentialkomponente einer vektorwertigen Abbildung $\vec{f} : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^n$ entlang einer orientierten Kurve summiert:
 			\begin{equation}
 				\int_C \vec{f} \cdot \diff \vec{l} := \int_a^b \braket{ \vec{f}(\vec{\alpha}(t)),\dot{\vec{\alpha}}(t)} \, \diff t
 			\end{equation}
@@ -2331,13 +2347,13 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 \fbox{Resultate}
 	\begin{itemize}
 		\item \textbf{Länge einer Kurve}\\
-		Die Länge einer Kurve $C$ lässt sich über eine zugehörige Parametrisierung $\alpha:[a,b]\to\mathbb{R}^n,t\mapsto \alpha(t)$ mittels der folgenden Formel berechnen:
+		Die Länge einer Kurve $C$ lässt sich über eine zugehörige Parametrisierung $\vec{\alpha}:[a,b]\to\mathbb{R}^n,t\mapsto \vec{\alpha}(t)$ mittels der folgenden Formel berechnen:
 			\begin{equation}
-				L(C) = \int_a^b \|\dot{\alpha}(t)\|\,\diff t
+				L(C) = \int_a^b \|\dot{\vec{\alpha}}(t)\|\,\diff t
 			\end{equation}
 	\end{itemize}
 
-	\textcolor{red}{ERGÄNZEN Skizze}
+%	\textcolor{red}{ERGÄNZEN Skizze}
 
 
 \newpage
@@ -2348,24 +2364,24 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 	\fbox{Beispiel}\\
 	geg: Parametrisierung
 		\begin{align*}
-			\vec{\alpha}:\mathbb{R} &\longrightarrow \mathbb{R}^3, \qquad t \mapsto (2t, t^2, \ln t)
+			\vec{\alpha} : (0,\infty) &\longrightarrow \mathbb{R}^3, \qquad t \mapsto (2t, t^2, \ln t)
 		\end{align*}
 	
 	ges: Länge der Kurve zwischen $(2,1,0)$ und $(4,4,\ln 2)$ \\
 	\\
-	Die Länge des Kurvenintegrals:
+	Die Länge des Kurvenintegrals ergibt sich im Allgemeinen über:
 		\begin{align*}
-			L(C) = \int_C \| \dot{\vec{\alpha}} \| \, \diff t
+			L(C) = \int_a^b \| \dot{\vec{\alpha}}(t) \| \, \diff t
 		\end{align*}
 		
-	Bestimme den Tangentenvektor:
+	Bestimme zunächst den Tangentenvektor:
 		\begin{align*}
 			\dot{\vec{\alpha}}(t)
 			&=
 			\begin{pmatrix}
-				\frac{\partial (2t)}{\partial t} \\
-				\frac{\partial t^2}{\partial t} \\
-				\frac{\partial \ln t}{\partial t}
+				\frac{\diff (2t)}{\diff t} \\
+				\frac{\diff t^2}{\diff t} \\
+				\frac{\diff \ln t}{\diff t}
 			\end{pmatrix}
 			=
 			\begin{pmatrix}
@@ -2375,10 +2391,10 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 			\end{pmatrix}
 		\end{align*}
 	
-	Die angegebenen Punkte im $\mathbb{R}^3$ entsprechen offenkundig den Werten $t=1$ und $t=2$ im Startvektorraum $\textbf{R}$ der Parametrisierung.\\
+	Die angegebenen Punkte im $\mathbb{R}^3$ entsprechen offenkundig den Werten $t=1$ und $t=2$ im Definitionsbereich der Parametrisierung.\\
 	Einsetzen in die Formel der Kurvenlänge ergibt schließlich:
 		\begin{align*}
-			L(C) &= \int_0^1
+			L(C) &= \int_1^2
 			\left|\left|
 			\begin{pmatrix}
 				2 \\
@@ -2388,15 +2404,15 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 			\right|\right|
 			\, \diff t
 			=
-			\int_1^2 \sqrt{ 4 + 4t^4 + \frac{1}{t^2}} \, \diff t
+			\int_1^2 \sqrt{ 4 + 4t^2 + \frac{1}{t^2}} \, \diff t
 			=
-			\int_1^2 \frac{1}{t} \underbrace{ \sqrt{  4t^2 + 4t^4 + 1 } }_{ = \sqrt{ (2t + 1)^2 } = |2t^2 + 1| } \, \diff t
+			\int_1^2 \frac{1}{t} \underbrace{ \sqrt{  4t^2 + 4t^4 + 1 } }_{ = \sqrt{ (2t^2 + 1)^2 } = 2t^2 + 1 } \, \diff t
 		\end{align*}
 	
 	Substituiere $u = t^2$, $\frac{\diff u}{\diff t} = 2t$:
 		\begin{align*}
-			\int_1^4 \frac{1}{t} \cdot |2u + 1| \cdot \lr{ \frac{1}{2t} \, \diff t } &= \frac{1}{2} \int_1^4 |2u + 1| \frac{1}{u} \, \diff u = \frac{1}{2} \int_1^4 \lr{ 2 + \frac{1}{u} } \, \diff u = \frac{1}{2} \lr{ 2 \cdot 3 + \ln 4 } \\
-			&= \frac{1}{2} \lr{ 2 \cdot 3 + 2 \ln 2 } = 3 + \ln 2 \approx 3,7
+			\int_1^4 \frac{1}{t} \cdot \lr{ 2u + 1 } \cdot \lr{ \frac{1}{2t} \, \diff u } &= \frac{1}{2} \int_1^4 \lr{ 2u + 1 } \frac{1}{u} \, \diff u = \frac{1}{2} \int_1^4 \lr{ 2 + \frac{1}{u} } \, \diff u = \frac{1}{2} \lr{ 2 \cdot 3 + \ln 4 } \\
+			&= \frac{1}{2} \lr{ 2 \cdot 3 + 2 \ln 2 } = 3 + \ln 2 \approx 3{,}7
 		\end{align*}
 
 
@@ -2418,7 +2434,7 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $f:\mathbb{R}^2 \to \mathbb{R}, \ (x,y) \mapsto f(x,y) = 1 + \frac{y}{3}$, Parametrisierung $\vec{\alpha}:\left[0,\frac{\pi}{2}\right] \to \mathbb{R}^2, \ t \mapsto (-3\cos^3(t), 3\sin^3(t)) $\\
+	geg: $f:\mathbb{R}^2 \to \mathbb{R}, (x,y) \mapsto 1 + \frac{y}{3}$, Parametrisierung $\vec{\alpha}:\left[0,\frac{\pi}{2}\right] \to \mathbb{R}^2, \ t \mapsto (-3\cos^3(t), 3\sin^3(t)) $\\
 	ges: skalares Kurvenintegral\\
 	\\
 	Die Formel des skalaren Kurvenintegrals lautet:
@@ -2438,7 +2454,7 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 	
 	Einsetzen in das Kurvenintegral (mit $\sin(t), \cos(t) \ge 0$ auf $\left[0, \frac{\pi}{2}\right]$):
 		\begin{align*}
-			\int_C f\,\diff s &= \int_0^{\frac{\pi}{2}} \lr{ 1 + \frac{3\sin^3(t)}{3} } \cdot
+			\int_C f\,\diff l &= \int_0^{\frac{\pi}{2}} \lr{ 1 + \frac{3\sin^3(t)}{3} } \cdot
 			\left\|
 			\begin{pmatrix}
 				9\cos^2(t)\sin(t) \\
@@ -2452,7 +2468,7 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 	
 	Substituiere $u = \sin(t)$:
 		\begin{align*}
-			\Rightarrow \int_C f \, \diff s &= 9 \int_0^1 (u + u^4) \, \diff u = 9 \left. \lr{ \frac{u^2}{2} + \frac{u^5}{5} }\right|_0^1 = \frac{63}{10}
+			\int_C f \, \diff l &= 9 \int_0^1 (u + u^4) \, \diff u = 9 \left. \lr{ \frac{u^2}{2} + \frac{u^5}{5} }\right|_0^1 = \frac{63}{10}
 		\end{align*}
 	
 	\begin{figure}[H]
@@ -2472,17 +2488,17 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: $\vec{f}:\mathbb{R}^3 \to \mathbb{R}^3, \vec{x} \mapsto \vec{f}(\vec{x}) = \frac{1}{x^2 + y^2}(-y,x,0)$, Parametrisierung $\vec{\alpha}:[0,2\pi] \subset \mathbb{R} \to \mathbb{R}^n, t \mapsto (\sin t, \cos t, 0)$ \\
+	geg: $\vec{f}:\mathbb{R}^3 \setminus \{(0,0,z) \ | \ z \in \mathbb{R} \} \to \mathbb{R}^3, (x,y,z) \mapsto \frac{1}{x^2 + y^2}(-y,x,0)$, Parametrisierung $\vec{\alpha}:[0,2\pi] \subset \mathbb{R} \to \mathbb{R}^3, t \mapsto (\sin t, \cos t, 0)$ \\
 	ges: vektorielles Kurvenintegral \\
 	\\
 	Die Formel des vektoriellen Kurvenintegrals lautet:
 		\begin{align*}
-			\int_C \vec{f} \cdot \diff \vec{l} = \int_I \braket{ \vec{f}(\dot{\vec{\alpha}}(t)), \dot{\vec{\alpha}}(t) } \, \diff t
+			\int_C \vec{f} \cdot \diff \vec{l} = \int_a^b \braket{ \vec{f}(\vec{\alpha}(t)), \dot{\vec{\alpha}}(t) } \, \diff t
 		\end{align*}
 	
 	Bestimme den Tangentialvektor:
 		\begin{align*}
-			\dot{\vec{\alpha}}
+			\dot{\vec{\alpha}}(t)
 			=
 			\begin{pmatrix}
 				\cos(t) \\
@@ -2493,7 +2509,7 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 	
 	Einsetzen in das Kurvenintegral:
 		\begin{align*}
-			\int_C \vec{f} \cdot \diff \vec{s} &= \int_0^{2\pi} \frac{1}{\cos^2(t) + \sin^2(t)}
+			\int_C \vec{f} \cdot \diff \vec{l} &= \int_0^{2\pi} \frac{1}{\cos^2(t) + \sin^2(t)}
 			\begin{pmatrix}
 				-\cos(t) \\
 				\sin(t) \\
@@ -2516,8 +2532,6 @@ Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorw
 		}
 		\caption{Darstellung der vektorwertigen Abbildung $\vec{f}(x,y,z) = \frac{1}{x^2 + y^2}(-y,x,0)$ sowie der Parametrisierung $\vec{\alpha}(t) = (\sin(t),\cos(t),0)$}
 	\end{figure}
-	
-	
 \hrule
 }
 
@@ -3587,3 +3601,24 @@ Die folgenden Integralsätze, die hier für den $\mathbb{R}^3$ bzw.\ $\mathbb{R}
 	\hline\hline
 \end{xltabular}
 \end{document}
+
+
+
+\\
+%\fbox{Definitionen}
+%	\begin{itemize}
+%		\item \textbf{Diffeomorphismus} / \textbf{$\mathcal{C}^k$-Diffeomorphismus}\\
+%		Ein \textit{Diffeomorphismus} ist eine Abbildung $f: U \subseteq \mathbb{R}^n \to V \subseteq \mathbb{R}^n$, die bijektiv ist und sowohl $f$ als auch ihre Umkehrabbildung $f^{-1}$ total differenzierbar sind.\\
+%		Ein Diffeomorphismus $f$, der, ebenso wie dessen Umkehrabbildung $f^{-1}$, $k$-mal stetig differenzierbar ist, wird als \textit{$\mathcal{C}^k$-Diffeomorphismus} bezeichnet.
+%	\end{itemize}
+%
+%
+%\fbox{Resultate}
+%	\begin{itemize}
+%		\item \textbf{Jacobi-Matrix der Umkehrabbildung}
+%			\begin{equation}
+%				\underline{J}_{f^{-1}}(f(\vec{x},\vec{y})) = \lr{ \underline{J}_f(\vec{x},\vec{y}) }^{-1}
+%			\end{equation}
+%	\end{itemize}
+%
+%
