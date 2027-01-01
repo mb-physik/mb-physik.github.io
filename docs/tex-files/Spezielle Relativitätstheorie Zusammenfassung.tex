@@ -53,6 +53,7 @@
 
 
 \section*{Abstrakt}
+...
 
 
 \newpage
@@ -60,6 +61,79 @@
 
 \section{Mathematische Grundlagen}
 \subsection{Tensoren}
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Tensor 0. Stufe / Vierer-Skalar}
+		
+		
+		\item \textbf{Tensor 1. Stufe / Vierer-Vektor}
+			\begin{itemize}
+				\item \textbf{kontravarianter Vierer-Vektor}\\
+				...		
+				
+				
+				\item \textbf{kovarianter Vierer-Vektor}\\
+				...
+			\end{itemize}
+
+	
+		\item \textbf{Tensor 2. Stufe}
+			\begin{itemize}
+				\item \textbf{kontravarianter Tensor}\\
+				...		
+				
+				
+				\item \textbf{kovarianter Tensor}\\
+				...
+				
+				
+				\item \textbf{gemischter Tensor}\\
+				...
+			\end{itemize}
+	\end{itemize}
+
+
+\fbox{Rechenregeln}
+	\begin{itemize}
+		\item \textbf{Herauf- und Herunterziehen von Indizes}
+			\begin{align}
+				D_{...}^{... \alpha ...} &= \mu^{\alpha\beta} D_{... \beta ...}^{...} \\
+				D_{... \alpha ...}^{...} &= \mu_{\alpha\beta} D_{...}^{... \beta ...}
+			\end{align}
+	
+		\item \textbf{•}
+	\end{itemize}
+
+
+\newpage
+
+
+\subsection{Differentialoperator}
+\fbox{Definition}
+	\begin{itemize}
+		\item \textbf{Gradient}\\
+		...
+			\begin{align}
+				\partial_\mu \equiv \frac{\partial}{\partial x^\mu} &:= \lr{ \frac{1}{c} \frac{\partial}{\partial t}, \vec{\nabla} } \\
+				\partial^\mu \equiv \frac{\partial}{\partial x_\mu} &:= \lr{ \frac{1}{c} \frac{\partial}{\partial t}, -\vec{\nabla} }
+			\end{align}
+		
+	
+		\item \textbf{Divergenz}\\
+		...
+			\begin{align}
+				\partial_\mu a^\mu = \partial^\mu a_\mu &:= \frac{1}{c} \frac{\partial}{\partial t} a^0 + \vec{\nabla} \cdot \vec{a}
+			\end{align}
+		
+		
+		\item \textbf{D'Alembert-Operator}\\
+		...
+			\begin{align*}
+				-\square \equiv \partial_\mu\partial^\mu := \frac{1}{c^2} \frac{\partial^2}{\partial t^2} - \Delta
+			\end{align*}
+	\end{itemize}
+
+
 
 
 \newpage
@@ -101,8 +175,8 @@ konstanten Wert c und ist insbesondere von der Bewegung der Quelle unabhängig
 \newpage
 
 
-\section{Lorentz-Transformation}
 \subsection{Lorentz-Transformation}
+\subsubsection{Lorentz-Transformation}
 \fbox{Annahmen}
 	\begin{itemize}
 		\item \textbf{Boost in $z$-Richtung}
@@ -129,8 +203,8 @@ konstanten Wert c und ist insbesondere von der Bewegung der Quelle unabhängig
 			\begin{align}
 				x' &= x \\
 				y' &= y \\
-				z' &= \gamma( z - \beta c t ) = \frac{ z - vt }{\sqrt{1 - \lr{ \frac{v}{c} }^2}} \\
-				t' &= \gamma (t - \frac{\beta}{c} z) = \frac{ t - \lr{ \frac{v}{c^2} } z }{ \sqrt{ 1 - \lr{ \frac{v}{c} }^2 } }
+				z' &= \gamma( z - \beta c t ) = \frac{ z - vt }{\sqrt{ 1 - \lr{ \frac{v}{c} }^2 }} \\
+				t' &= \gamma \lr{ t - \frac{\beta}{c} z } = \frac{ t - \lr{ \frac{v}{c^2} } z }{ \sqrt{ 1 - \lr{ \frac{v}{c} }^2 } }
 			\end{align}
 		
 		
@@ -176,7 +250,7 @@ konstanten Wert c und ist insbesondere von der Bewegung der Quelle unabhängig
 			\end{align*}
 		
 	Herleitungsskizze:\\
-	1) $x' = \underline{L} x$ aufstellen \\
+	1) $x' = \underline{L} \cdot x$ aufstellen \\
 	2) Invarianzbedingung formulieren\\
 	3) Koeffizientenvergleich \\
 	4) Lösung durch Hyperbelfunktionen $(\star)$ \\
@@ -265,7 +339,7 @@ konstanten Wert c und ist insbesondere von der Bewegung der Quelle unabhängig
 \newpage
 
 
-\subsection{Zeitdilatation}
+\subsubsection{Zeitdilatation}
 Unter \textit{Zeitdilatation} versteht man das Phänomen, dass bewegte Uhren langsamer gehen als unbewegte.\\
 \\
 \fbox{Annahmen}
@@ -296,7 +370,11 @@ Unter \textit{Zeitdilatation} versteht man das Phänomen, dass bewegte Uhren lan
 
 	\end{itemize}
 
-\subsection{Längenkontraktion}
+
+\newpage
+
+
+\subsubsection{Längenkontraktion}
 Unter der \textit{Längenkontraktion} versteht man das Phänomen, dass Längen aus bewegten Inertialsystemen verkürzt erscheinen\\
 \\
 \fbox{Annahmen}
@@ -320,9 +398,13 @@ Unter der \textit{Längenkontraktion} versteht man das Phänomen, dass Längen a
 \newpage
 
 
-\section{Kovariante Formulierung der Physik}
-\subsection{Klassische Mechanik}
-\subsection{Elektrodynamik}
+\section{Kovariante Formulierung: Klassische Mechanik}
+
+
+\newpage
+
+
+\section{Kovariante Formulierung: Elektrodynamik}
 
 
 \newpage
@@ -345,11 +427,17 @@ Unter der \textit{Längenkontraktion} versteht man das Phänomen, dass Längen a
 		Längenquadrat & Invariante eines \textit{Vierer-Vektors} $a$ unter Lorentz-Transformation 
 			$$(a^0)^2 - \sum_{\mu=1}^3 a^\mu$$ \\
 	\hline
-		Vierervektor & Vektor $a$, der sich gemäß Lorentz-Transformation transformiert
+		Minkowski-Raum &  \\
+	\hline
+		Vierer-Vektor & Vektor $a$, der sich gemäß Lorentz-Transformation transformiert
 			$$a^\mu =
 			\begin{pmatrix}
 				a^0\\a^1\\a^2\\a^3
 			\end{pmatrix}$$ \\
+	\hline
+		Vierer-Skalar &  \\
+	\hline
+		Weltlinie & Bahn eines Teilchens im \textit{Minkowsky-Raum} \\
 	\hline
 		Zeitdilatation & Phänomen, dass bewegte Uhren langsamer gehen als unbewegte \\
 	\hline\hline

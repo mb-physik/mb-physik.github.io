@@ -45,7 +45,7 @@
 \begin{document}
 
 \begin{center}
-	\Large{\textbf{Theoretische Physik I: Analytische Mechanik}}\\
+	\Large{\textbf{Analytische Mechanik}}\\
 	\small{613348}\\
 	\small{\today}
 \end{center}
@@ -56,7 +56,7 @@
 \newpage
 
 
-\section*{Übersicht}
+\section*{Abstrakt}
 Die analytische Mechanik führt neben dem Newton'schen Formulismus neue Formalismen, die zur Beschreibung klassischer mechanischer Systeme dienen, sowie das Prinzip der kleinsten Wirkung ein.\\
 Diese Konzepte sind in anderen Bereichen der Physik ebenso von großer Bedeutung.\\
 \\
@@ -70,136 +70,187 @@ Zuletzt werden das Zweikörperproblem sowie die Mechanik des starren Körpers mi
 
 \section{Mathematische Grundlagen}
 \subsection{Transformationen}
-Die Rotationen um die $x-,y-,z-$Achse um den Winkel $\varphi$, sowie dessen Verbindungen mit den Erzeugenden $T_{x,y,z}$ lauten
-	\begin{alignat}{2}
-		\underline{A}_{x,\varphi} &=
-		\begin{pmatrix}
-			1 & 0 & 0 \\
-			0 & \cos\varphi & \sin\varphi \\
-			0 & -\sin\varphi & \cos\varphi
-		\end{pmatrix}
-		&& = \exp\lr{\varphi\underline{T}_x} = \exp\lreck{\varphi 
-		\begin{pmatrix}
-			0 & 0 & 0 \\
-			0 & 0 & 1 \\
-			0 & -1 & 0
-		\end{pmatrix}} \\
-		\underline{A}_{y,\varphi} &=
-		\begin{pmatrix}
-			\cos\varphi  & 0 & -\sin\varphi \\
-			0 & 1 & 0 \\
-			\sin\varphi & 0 & \cos\varphi
-		\end{pmatrix}
-		&& = \exp\lr{\varphi\underline{T}_y} = \exp\lreck{\varphi 
-		\begin{pmatrix}
-			0 & 0 & -1 \\
-			0 & 0 & 0 \\
-			1 & 0 & 0
-		\end{pmatrix}} \\
-		\underline{A}_{z,\varphi} &=
-		\begin{pmatrix}
-			\cos\varphi & \sin\varphi & 0 \\
-			-\sin\varphi & \cos\varphi & 0 \\
-			0 & 0 & 1
-		\end{pmatrix}
-		&& = \exp\lr{\varphi\underline{T}_z} = \exp\lreck{\varphi 
-		\begin{pmatrix}
-			0 & 1 & 0 \\
-			-1 & 0 & 0 \\
-			0 & 0 & 0
-		\end{pmatrix}}
-	\end{alignat}
-
-Spiegelung
-	\begin{equation}
-		\underline{S} =
-		\begin{pmatrix}
-			1 & 0 & 0 \\
-			0 & 1 & 0 \\
-			0 & 0 & -1
-		\end{pmatrix}
-	\end{equation}
-
-
-\subsection{Bogenlänge und Zerlegung der Beschleunigung}
-Die Bogenlänge ist der Betrag des infinitesimalen Wegelements
-	\begin{equation}
-		\diff s := \sqrt{\diff\vec{x} \cdot \diff\vec{x}} = |\vec{v}| \cdot \diff t
-	\end{equation}
-
-Tangenten-, Normalen- und Binomialvektor sind
-	\begin{align*}
-		\vec{e}_T &= \frac{\diff\vec{x}}{|\diff\vec{x}|} \equiv \frac{\diff\vec{x}}{\diff s} \\
-		\vec{e}_N &= \frac{\diff \vec{e}_T}{\diff s} \frac{1}{|\frac{\diff \vec{e}_T}{\diff s}|} \\
-		\vec{e}_B &= \vec{e}_T \times \vec{e}_N
-	\end{align*}
-
-Betrachtet man die Bahnkurve auf infinitesimaler Ebene bereits als gekrümmte Bahn, lässt sich die Beschleunigung in Tangential- und Normalbeschleunigung wie folgt zerlegen
-	\begin{equation}
-		\ddot{\vec{a}} = \dot{x} \cdot \vec{e}_T + \frac{\dot{x}^2}{R} \cdot \vec{e}_N
-	\end{equation}
+...\\
+\\
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Rotation}
+			\begin{itemize}
+				\item \textbf{$x$-Achse}
+					\begin{equation}
+						\underline{A}_{x}(\varphi) =
+						\begin{pmatrix}
+							1 & 0 & 0 \\
+							0 & \cos\varphi & \sin\varphi \\
+							0 & -\sin\varphi & \cos\varphi
+						\end{pmatrix}
+						=
+						\exp\lr{\varphi\underline{T}_x} = \exp\lreck{\varphi
+						\begin{pmatrix}
+							0 & 0 & 0 \\
+							0 & 0 & 1 \\
+							0 & -1 & 0
+						\end{pmatrix}}
+					\end{equation}
+				
+				\item \textbf{$y$-Achse}
+					\begin{equation}
+						\underline{A}_{y,\varphi} =
+						\begin{pmatrix}
+							\cos\varphi  & 0 & -\sin\varphi \\
+							0 & 1 & 0 \\
+							\sin\varphi & 0 & \cos\varphi
+						\end{pmatrix}
+						=
+						\exp\lr{\varphi\underline{T}_y} = \exp\lreck{\varphi 
+						\begin{pmatrix}
+							0 & 0 & -1 \\
+							0 & 0 & 0 \\
+							1 & 0 & 0
+						\end{pmatrix}}
+					\end{equation}
+					
+				\item \textbf{$z$-Achse}
+					\begin{equation}
+						\underline{A}_{z,\varphi} =
+						\begin{pmatrix}
+							\cos\varphi & \sin\varphi & 0 \\
+							-\sin\varphi & \cos\varphi & 0 \\
+							0 & 0 & 1
+						\end{pmatrix}
+						=
+						\exp\lr{\varphi\underline{T}_z} = \exp\lreck{\varphi 
+						\begin{pmatrix}
+							0 & 1 & 0 \\
+							-1 & 0 & 0 \\
+							0 & 0 & 0
+						\end{pmatrix}}
+					\end{equation}
+			\end{itemize}
 	
-mit dem Radius des Schmiegekreises $R$.
+	
+		\item \textbf{Spiegelung}\\
+		...
+			\begin{equation}
+				\underline{S} =
+				\begin{pmatrix}
+					1 & 0 & 0 \\
+					0 & 1 & 0 \\
+					0 & 0 & -1
+				\end{pmatrix}
+			\end{equation}
+		
+	\end{itemize}
 
 
 \newpage
 
 
-\subsection{Wegintegrale}
-Um Wegintegrale zu berechnen, geht man wie folgt vor
-\begin{enumerate}
-	\item Parametrisierung der Raumkurve
-		$$\vec{x} = \vec{x}(\tau),\qquad \tau\in [\tau_0,\tau_1]$$
-	s.d. $\vec{x}(\tau_0) = P_0$ und $\vec{x}(\tau_1) = P_1$.
-	
-	\item Formuliere das Differential
-		$$\diff\vec{x} = \frac{\diff \vec{x}}{\diff \tau} \diff\tau = \lr{ \frac{\diff x_1}{\diff \tau}\vec{e}_1 + \frac{\diff x_2}{\diff \tau}\vec{e}_2 + \frac{\diff x_3}{\diff \tau}\vec{e}_3 } \diff\tau$$
-		
-	\item Formuliere die Kraft
-		$$\vec{K}(\vec{x}) = \vec{K}(\vec{x}(\tau))$$
-	
-	\item Einsetzen in das Integral
-		$$A = \int_c \vec{K} \diff\vec{x} = \int_{\tau_0}^{\tau_1} \diff\tau \lr{ K_1(\tau)\cdot \frac{\diff x_1}{\diff \tau}\vec{e}_1 + K_2(\tau)\cdot \frac{\diff x_2}{\diff \tau}\vec{e}_2 + K_3(\tau)\cdot \frac{\diff x_3}{\diff \tau}\vec{e}_3 }$$
-\end{enumerate}
+%\subsection{Bogenlänge und Zerlegung der Beschleunigung}
+%Die Bogenlänge ist der Betrag des infinitesimalen Wegelements
+%	\begin{equation}
+%		\diff s := \sqrt{\diff\vec{x} \cdot \diff\vec{x}} = |\vec{v}| \cdot \diff t
+%	\end{equation}
+%
+%Tangenten-, Normalen- und Binomialvektor sind
+%	\begin{align*}
+%		\vec{e}_T &= \frac{\diff\vec{x}}{|\diff\vec{x}|} \equiv \frac{\diff\vec{x}}{\diff s} \\
+%		\vec{e}_N &= \frac{\diff \vec{e}_T}{\diff s} \frac{1}{|\frac{\diff \vec{e}_T}{\diff s}|} \\
+%		\vec{e}_B &= \vec{e}_T \times \vec{e}_N
+%	\end{align*}
+%
+%Betrachtet man die Bahnkurve auf infinitesimaler Ebene bereits als gekrümmte Bahn, lässt sich die Beschleunigung in Tangential- und Normalbeschleunigung wie folgt zerlegen
+%	\begin{equation}
+%		\ddot{\vec{a}} = \dot{x} \cdot \vec{e}_T + \frac{\dot{x}^2}{R} \cdot \vec{e}_N
+%	\end{equation}
+%	
+%mit dem Radius des Schmiegekreises $R$.
 
-\vspace{0.5cm}
+
+\newpage
+
+
+\subsection{Kurvenintegrale}
+Unter \textit{Kurvenintegralen} versteht man Integrale, die skalare oder vektorwertige Abbildungen entlang von Kurven integrieren.\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Kurvenparametrisierung}\\
+		Abbildung mit einem eindimensionalen Definitionsbereich, deren Bildmenge eine Kurve im Raum beschreibt:
+			\begin{align}
+				\vec{\alpha} : I \subseteq \mathbb{R} &\longrightarrow \mathbb{R}^n \notag \\
+				t &\mapsto \vec{\alpha}(t)
+			\end{align}
+
+		
+		\item \textbf{Kurvenintegral (skalare Funktion)}\\
+		Integral, das eine skalare Abbildung $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}$ entlang einer Kurve summiert:
+			\begin{equation}
+				\int_C f\,\diff l := \int_a^b f(\vec{\alpha}(t))\cdot \| \dot{\vec{\alpha}}(t) \| \, \diff t,
+			\end{equation}
+		
+		mit dem sogenannten skalaren Bogenelement $\diff l$.
+		
+	
+		\item \textbf{Kurvenintegral (vektorwertige Abbildung)}	\\
+		Integral, das die Tangentialkomponente einer vektorwertigen Abbildung $\vec{f} : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^n$ entlang einer orientierten Kurve summiert:
+			\begin{equation}
+				\int_C \vec{f} \cdot \diff \vec{l} := \int_a^b \braket{ \vec{f}(\vec{\alpha}(t)),\dot{\vec{\alpha}}(t)} \, \diff t
+			\end{equation}
+	\end{itemize}
+
+
+\newpage
+
 
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	ges: Wegintegral im Kraftfeld $\vec{K} = (axy^3, bx^2y^2, cz^3)^T$ von $P_0 = (1,0,0)$ nach $P_1 = (0,1,1)$ auf einem schraubenförmigen Weg\\
+	geg: $f:\mathbb{R}^2 \to \mathbb{R}, (x,y) \mapsto 1 + \frac{y}{3}$, Parametrisierung $\vec{\alpha}:\left[0,\frac{\pi}{2}\right] \to \mathbb{R}^2, \ t \mapsto (-3\cos^3(t), 3\sin^3(t)) $\\
+	ges: skalares Kurvenintegral\\
 	\\
-	1) Parametrisierung der Raumkurve
-		$$\vec{x}(\tau) = 
-		\begin{pmatrix}
-			\cos\tau \\ \sin\tau \\ \tau \frac{2}{\pi}
-		\end{pmatrix},\qquad \tau\in [0,\frac{\pi}{2}]$$
-	
-	2) Formuliere das Differential
-		$$\diff\vec{x} =
-		\begin{pmatrix}
-			-\sin\tau \\ \cos\tau \\ \frac{2}{\pi}
-		\end{pmatrix} \diff\tau$$
-	
-	3) Formuliere die Kraft
-		$$\vec{K} = 
-		\begin{pmatrix}
-			a\cos\tau\sin^3\tau \\
-			b\cos^2\tau\sin^2\tau \\
-			c \lr{\frac{2\tau}{\pi}}^3
-		\end{pmatrix}$$
-	
-	4) Einsetzen in das Integral
+	Die Formel des skalaren Kurvenintegrals lautet:
 		\begin{align*}
-			A &= \int_0^{\pi/2} \diff\tau \begin{pmatrix}
-			a\cos\tau\sin^3\tau \\
-			b\cos^2\tau\sin^2\tau \\
-			c \lr{\frac{2\tau}{\pi}}^3
-		\end{pmatrix} \begin{pmatrix}
-			-\sin\tau \\ \cos\tau \\ \frac{2}{\pi}
-		\end{pmatrix} = \\
-			 &= \int_0^{\pi/2} \diff\tau \lreck{ -a \frac{\diff}{\diff \tau} \frac{\sin^5\tau}{5}  + b \frac{\diff}{\diff\tau} \lr{ \frac{\sin^3\tau}{3} - \frac{\sin^5\tau}{5} } + c \lr{\frac{2}{\pi}}^4 \tau^3 } = -\frac{a}{5} + \frac{2b}{15} + \frac{c}{4}
+			\int_C f \, \diff l &= \int_a^b f(\vec{\alpha}(t)) \cdot \|\dot{\vec{\alpha}}(t)\| \, \diff t
 		\end{align*}
+	
+	Bestimme zunächst den Tangentialvektor $\dot{\vec{\alpha}}(t)$:
+		\begin{align*}
+			\dot{\vec{\alpha}}(t)
+			=
+			\begin{pmatrix}
+				9 \cos^2(t) \sin(t) \\
+				9 \sin^2(t) \cos(t)
+			\end{pmatrix}
+		\end{align*}
+	
+	Einsetzen in das Kurvenintegral (mit $\sin(t), \cos(t) \ge 0$ auf $\left[0, \frac{\pi}{2}\right]$):
+		\begin{align*}
+			\int_C f\,\diff l &= \int_0^{\frac{\pi}{2}} \lr{ 1 + \frac{3\sin^3(t)}{3} } \cdot
+			\left\|
+			\begin{pmatrix}
+				9\cos^2(t)\sin(t) \\
+				9\sin^2(t)\cos(t)
+			\end{pmatrix}
+			\right\|
+			\, \diff t \\
+			&= \int_0^{\frac{\pi}{2}} \lr{ 1 + \sin^3(t) } \cdot 9\sin(t) \cos(t) \, \diff t \\
+			&= 9 \int_0^{\frac{\pi}{2}} \lr{ \sin(t) + \sin^4(t) } \cdot \cos(t) \, \diff t
+		\end{align*}
+	
+	Substituiere $u = \sin(t)$:
+		\begin{align*}
+			\int_C f \, \diff l &= 9 \int_0^1 (u + u^4) \, \diff u = 9 \left. \lr{ \frac{u^2}{2} + \frac{u^5}{5} }\right|_0^1 = \frac{63}{10}
+		\end{align*}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{
+			\includegraphics[width=0.45\textwidth]{Grafiken/skalares Kurvenintegral.pdf}
+		}
+		\caption{Darstellung der skalaren Funktion $f(x,y) = 1 + \frac{y}{3}$ sowie der Kurve $C$ mit der Parametrisierung $\vec{\alpha}(t) = (-3\cos^3(t),3\sin^3(t))$}
+	\end{figure}
 \hrule
 }
 
@@ -219,13 +270,19 @@ Für mehrdimensionale Funktionen gibt es die Möglichkeit eine oder mehrere Vari
 		g(p_1, ..., p_n) &= f(x_1,...,x_n) - \sum_{i} \lr{ \frac{\partial f}{\partial x_i} }_{x_j,\ j\neq i} \cdot x_i
 	\end{align*}
 
-\textbf{Algorithmus}
-\begin{enumerate}
-	\item Notiere die alte Funktion $f$ und die neue Funktion $g$ auf
-	\item Notiere die zu tauschende Variable $x_i$
-	\item Berechne und notiere die neue Variable $p_i = \lr{ \frac{\partial f}{\partial x_i} }_{x_j}$
-	\item Setze in die entsprechende Formel ein
-\end{enumerate}
+\fbox{Algorithmus}
+	\begin{enumerate}
+		\item Notiere die alte Funktion $f$ und die neue Funktion $g$ auf
+		
+		
+		\item Notiere die zu tauschende Variable $x_i$
+		
+		
+		\item Berechne und notiere die neue Variable $p_i = \lr{ \frac{\partial f}{\partial x_i} }_{x_j}$
+		
+		
+		\item Setze in die entsprechende Formel ein
+	\end{enumerate}
 
 \vspace{0.5cm}
 
@@ -240,36 +297,48 @@ Für mehrdimensionale Funktionen gibt es die Möglichkeit eine oder mehrere Vari
 \newpage
 
 
-\section{Formalismen der Analytischen Mechanik}
-\subsection{Lagrange-Gleichungen 1. Art}
-	\begin{align}
-		m\ddot{\vec{x}} &= \vec{K} + \vec{Z} \equiv \vec{K} + \lambda \cdot \vec{\nabla}\varphi \\
-		\varphi(\vec{x},t) &= \text{konst}.
-	\end{align}
+\section{Formalismen der analytischen Mechanik}
+\subsection{Lagrange-Formalismus 1. Art}
+...\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Zwangsbedingung}\\
+		...
+		
+		
+		\item \textbf{Bewegungsgleichung}\\
+		...
+			\begin{align}
+				m\ddot{\vec{x}} &= \vec{K} + \vec{Z} \equiv \vec{K} + \lambda \cdot \vec{\nabla}\varphi \\
+				\varphi(\vec{x},t) &= \text{konst}.
+			\end{align}
+	\end{itemize}
 
-\textbf{Lösungsstrategie für kartesische Koordinaten}
+
+\fbox{Algorithmus}
 	\begin{enumerate}
-		\item Umstellen nach einer Koordinate
+		\item \textbf{Umstellen nach einer Koordinate}
 			\begin{align*}
 				\varphi(x,y,z,t) &= \text{konst} \\
 				\Leftrightarrow z &= f(x,y,t)
 			\end{align*}
 			
-		\item Lagrange-Multiplikator mit eliminierter Koordinate\\
+		\item \textbf{Lagrange-Multiplikator mit eliminierter Koordinate} \\
 		Betrachte die Bewegungsgl. der zu eliminierenden Koordinate (hier $z$), setze $z$ und dessen Ableitungen ein und stelle nach $\lambda$ um.
 			\begin{align*}
 				m\ddot{z} &= K_z + \lambda(x,y,z,t) \\
 				\Leftrightarrow \lambda(x,y,\dot{x},\dot{y},\ddot{x},\ddot{y},t) &= ...			
 			\end{align*}
 			
-		\item Setze $z,\lambda$ in die Bewegungsgln. für $x,y$ ein\\
+		\item \textbf{Setze $z,\lambda$ in die Bewegungsgln. für $x,y$ ein} \\
 		Dann verbleiben
 			\begin{align*}
 				m\ddot{x} &= K_x(x,y,\dot{x},\dot{y},t) + \lambda(x,y,\dot{x},\dot{y},\ddot{x},\ddot{y},t) \cdot \frac{\partial\varphi}{\partial x}(x,y,z,t)\\
 				m\ddot{y} &= K_y(x,y,\dot{x},\dot{y},t) + \lambda(x,y,\dot{x},\dot{y},\ddot{x},\ddot{y},t) \cdot \frac{\partial\varphi}{\partial y}(x,y,z,t)		
 			\end{align*}
 		
-		\item Integration liefert $x(t),y(t)$ und somit $z(t),\lambda(t)$
+		\item \textbf{Integration liefert $x(t),y(t)$ und somit $z(t),\lambda(t)$}
 	\end{enumerate}
 
 
@@ -327,7 +396,9 @@ Für mehrdimensionale Funktionen gibt es die Möglichkeit eine oder mehrere Vari
 
 	\begin{figure}[h]
 		\centering
-		\includegraphics[width=0.6\textwidth]{lagrange 2 art schiefe ebene.pdf}
+		\fbox{
+			\includegraphics[width=0.6\textwidth]{lagrange 2 art schiefe ebene.pdf}
+		}
 		\caption{Bewegung eines Massenpunkts entlang einer schiefen Ebene unter dem Winkel $\alpha=20^\circ$, Anfangsgeschwindigkeit $v_0 = 15\,\,\text{m/s}$ und Anfangsposition $x_0 = 15\,\text{m}$}
 	\end{figure}
 
@@ -351,24 +422,41 @@ Für mehrdimensionale Funktionen gibt es die Möglichkeit eine oder mehrere Vari
 \newpage
 
 
-\subsection{Lagrange-Gleichungen 2. Art}
+\subsection{Lagrange-Formalismus 2. Art}
 \subsubsection{Einteilchensystem}
+...\\
+\\
+{\color{red}
+\fbox{Annahmen}\\
 Bei $r$ holonomen Zwangsbedingungen
 	$$\varphi_\nu = \text{konst},\qquad \nu = 1,..,r$$
 
 besitzt der Massenpunkt
 	$$f = 3-r$$
 
-Freiheitsgrade. Dann werden nur $f$ geeignet gewählte Koordinaten $q_1,...,q_f$ benötigt, um die Bewegung des Körpers zu beschreiben. \textcolor{gruen}{Die restlichen Koordinaten werden mit den Zwangsbedingungen gleichgesetzt $q_{f+1}=\varphi_1,q_{f+2}=\varphi_2,...$}\\
+Freiheitsgrade. Dann werden nur $f$ geeignet gewählte Koordinaten $q_1,...,q_f$ benötigt, um die Bewegung des Körpers zu beschreiben. \textcolor{gruen}{Die restlichen Koordinaten werden mit den Zwangsbedingungen gleichgesetzt $q_{f+1}=\varphi_1,q_{f+2}=\varphi_2,...$}
+}
 \\
-Stelle dann die Lagrange-Funktion $L = T - V$ auf (die nur von den geeignet gewählten Koordinaten $q_k$ abhängt)
-	\begin{align}
-		T &= \frac{m}{2}(\dot{x}_1^2 + \dot{x}_2^2 + \dot{x}_3^2) \\
-		V &= -\int \vec{F}\,\diff \vec{x}
-	\end{align}
+\\
+\fbox{Definition}
+	\begin{itemize}
+		\item \textbf{Freiheitsgrad}\\
+		...
 		
-und bestimme die Bewegungsgln. mittels
-	$$\frac{\diff}{\diff t} \frac{\partial L}{\partial\dot{q}_k} - \frac{\partial L}{\partial q_k} = 0,\qquad k=1,...,f$$
+		
+		\item \textbf{Lagrange-Funktion}
+			\begin{equation}
+				\mathcal{L}(...) := T(...) - V(...)
+			\end{equation}
+		
+		
+		\item \textbf{Lagrange'sche Bewegungsgleichungen}
+			\begin{equation}
+				\frac{\diff}{\diff t} \frac{\partial \mathcal{L}}{\partial\dot{q}_k} - \frac{\partial \mathcal{L}}{\partial q_k} = 0,
+			\end{equation}
+		
+		mit $k \in \{1, ..., f\}$ und ... $q_k$.
+	\end{itemize}		
 
 
 \newpage
@@ -377,12 +465,13 @@ und bestimme die Bewegungsgln. mittels
 {\color{blue}
 \hrule
 	\fbox{Beispiel}\\
-	geg: Schiefe Ebene mit konstantem Neigungswinkel $\alpha$\\
+	geg: Schiefe Ebene mit konstantem Neigungswinkel $\alpha$ \\
+	ges: ... \\
 	\\
-	Es gilt die Zwangsbedingung 
+	Es gilt die Zwangsbedingung: 
 		$$\varphi(x,y,z,t) = \frac{z}{x} = \tan\alpha = \text{konst.}$$
 
-	Somit ist der Freiheitsgrad $f = 3-1 = 2$. Es genügen also zwei Koordinaten, um das Problem zu beschreiben. Wähle die Polarkoordinaten, d.h. $q_1 = d, q_2 = y$ und
+	Somit ist der Freiheitsgrad $f = 3-1 = 2$. Es genügen also zwei Koordinaten, um das Problem zu beschreiben. Wähle die Polarkoordinaten, d.h. $q_1 = d, q_2 = y$ und:
 		\begin{align*}
 			x &= d\cdot \cos\alpha \\
 			z &= d\cdot \sin\alpha
@@ -394,10 +483,10 @@ und bestimme die Bewegungsgln. mittels
 			T &= \frac{m}{2}(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) = \frac{m}{2} \lr{ \dot{d}^2\cos^2\alpha + \dot{y}^2 + \dot{d}^2\sin\alpha} = \frac{m}{2} \lr{ \dot{d}^2 + \dot{y}^2 } \\
 			F &= -mg \\
 			\Rightarrow V &= mgz \stackrel{\comment{z}}{=} mg\cdot d\sin\alpha \\
-			\Rightarrow L &= T - V = \frac{m}{2} \lr{ \dot{d}^2 + \dot{y}^2 } - mg\cdot d\sin\alpha
+			\Rightarrow \mathcal{L} &= T - V = \frac{m}{2} \lr{ \dot{d}^2 + \dot{y}^2 } - mg\cdot d\sin\alpha
 		\end{align*}
 
-	Die Bewegungsgln. sind somit
+	Die Bewegungsgleichungen sind somit:
 		\begin{align*}
 			\frac{\diff}{\diff t} \frac{\partial L}{\partial\dot{q}_k} - \frac{\partial L}{\partial q_k} &= 0 \\
 		\intertext{\fbox{$d$}}
@@ -432,13 +521,30 @@ und bestimme die Bewegungsgln. mittels
 
 
 \subsubsection{Mehrteilchensystem}
-Für Systeme mit mehreren Teilchen gilt dieselbe Lagrange-Gleichung, jedoch werden kinetische Energie und Potential wie folgt formuliert:
-	\begin{align}
-		T &= \sum_{j=1}^N \sum_{i=1}^3 \frac{m_i}{2} \lr{ \dot{x}_i^{(j)} }^2 \\
-		 V &= \sum_{j=1}^N V^{(j)},
-	\end{align}
+...\\
+\\
+\fbox{Definitionen}
+	\begin{itemize}
+		\item \textbf{Lagrange-Funktion}\\
+		...
+			\begin{align}
+				\mathcal{L}(...) &= T(...) - V(...) \\
+				&= \sum_{j=1}^N \sum_{i=1}^3 \frac{m_i}{2} \lr{ \dot{x}_i^{(j)} }^2 - \sum_{j=1}^N V^{(j)},
+			\end{align}
+		
+		wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
+		
+	
+		\item \textbf{•}
+	\end{itemize}
 
-wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
+
+\fbox{Algorithmus}
+	\begin{itemize}
+		\item \textbf{•}
+	
+		\item \textbf{•}
+	\end{itemize}
 
 
 \newpage
@@ -449,7 +555,7 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 	\fbox{Beispiel}\\
 	geg: Doppelpendel in der x-y-Ebene, die Gravitationskraft zeige in y-Richtung\\
 	\\
-	Es gelten die Zwangsbedingungen
+	Es gelten die Zwangsbedingungen:
 		\begin{align*}
 			z^{(1)} &= 0 \\
 			l_1 &= |\vec{x}^{(1)}| = \sqrt{ (x^{(1)})^2 + y^{(1)})^2 } \\
@@ -457,10 +563,9 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 			l_2 &= |\vec{x}^{(2)} - \vec{x}^{(1)}|
 		\end{align*}
 	
-	Somit gibt es
+	Somit gibt es folgende Freiheitsgrade:
 		$$f = 3N - 4 = 3\cdot 2 - 4 = 2$$
 
-	Freiheitsgrade.\\
 	Wähle die Winkel $q_1 = \varphi_1, q_2 = \varphi_2$ als Koordinaten, die die Bewegung beschreiben.\\
 	Bestimme die Lagrange-Funktion.
 		\begin{align*}
@@ -487,8 +592,12 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 			\frac{\diff}{\diff t} \frac{\partial L}{\partial\dot{\varphi}_2} - \frac{\partial L}{\partial\varphi_2} &= 0 \\
 			\Leftrightarrow ...
 		\end{align*}
-	
-	Numerisches Lösen ergibt
+
+
+\newpage
+
+
+	Numerisches Lösen ergibt:
 	\begin{figure}[h]
 		\centering
 		\includegraphics[width=0.6\textwidth]{Grafiken/doppelpendel.pdf}
@@ -502,19 +611,24 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 
 
 \subsection{Hamilton-Formalismus}
+...\\
+\\
+\fbox{Algorithmus}
 	\begin{enumerate}
-		\item Stelle die Lagrange-Funktion auf:
-			$$L(q_1, ..., q_f, \dot{q}_1, ..., \dot{q}_f, t)$$
+		\item \textbf{Lagrange-Funktion aufstellen}
+			\begin{align*}
+				\mathcal{L}(q_1, ..., q_f, \dot{q}_1, ..., \dot{q}_f, t)
+			\end{align*}
 		
-		\item Bilde die kanonisch konjugierten Impulse zu den $q_a$:
+		\item \textbf{kanonisch konjugierten Impulse zu $q_a$ bilden}
 			$$p_a = \frac{\partial L}{\partial \dot{q}_a}$$
 
-		\item Stelle die Hamilton-Funktion auf:
+		\item \textbf{Hamilton-Funktion aufstellen}
 			\begin{equation}
 				H(q_1, ..., q_f, p_1, ..., p_f, t) = \sum_{b = 1}^f p_b \cdot \dot{q}_b - L(q_1, ..., q_f, \dot{q}_1, ..., \dot{q}_f, t)
 			\end{equation}
 		
-		\item Berechne die Hamilton'schen Bewegungsgleichungen
+		\item \textbf{Hamilton'schen Bewegungsgleichungen berechnen}
 			\begin{align}
 				\frac{\partial H}{\partial p_a} &= \dot{q}_a \\
 				\frac{\partial H}{\partial q_a} &= -\dot{p}_a,
@@ -523,7 +637,9 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 		mit $a = 1, ..., f$.
 	\end{enumerate}
 
-\vspace{0.5cm}
+
+\newpage
+
 
 {\color{blue}
 \hrule
@@ -532,7 +648,7 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 
 
 
-
+\vfill
 \hrule
 }
 
@@ -545,6 +661,7 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 	\fbox{Herleitung}\\
 	\textcolor{red}{ERGÄNZEN}
 
+\vfill
 \hrule
 }
 
@@ -553,124 +670,94 @@ wobei der hochgestellte Index $(j)$ das $j$-te Teilchen kennzeichnet.
 
 
 \subsection{Routh'sche Funktion}
+...
 
 
 \newpage
 
 
 \subsection{Hamilton-Jacobi-Theorie}
+...
 
 
 \newpage
 
 
-\section{Prinzip der kleinsten Wirkung}
+\section{Theoreme der analytischen Mechanik}
+\subsection{Prinzip der kleinsten Wirkung}
+...
 
 
 \newpage
 
 
-\section{Noether-Theorem}
+\subsection{Noether-Theorem}
+...
 
 
 \newpage
 
 
-\section{Zweikörperproblem}
-\subsection{Finite und infinite Bewegung am Diagramm}
-Aus der Energieerhaltung und der Tatsache, dass die Bewegung in der Ebene statt findet ($x$-$y$-Ebene) folgt
-	\begin{equation}
-		E - \frac{l^2}{2mr^2} - V(r) \equiv E - V_\text{eff}(r) \geq 0
-	\end{equation}
-
-\begin{table}[h]
-	\centering
-	\begin{tabular}{l|l|l}
-		\hline\hline
-			$E < E_0$ & finite Bewegung & $r\in [ r_\text{min}, r_\text{max} ]$ \\
-		\hline
-			$E > E_0$ & infinite Bewegung & $r\in [ r_\text{min}, \infty)$ \\
-		\hline\hline
-	\end{tabular}
-\end{table}
-
-
-\subsection{Bahnkurve durch Integration}
-Die Bahnkurve $r(\varphi)$ oder $\varphi(r)$ lässt sich mittels Integration bestimmen
-	\begin{equation}
-		\varphi - \varphi_0 = l \int_{r_0}^r \frac{1}{r^2} \frac{\diff r'}{\sqrt{ 2m(E - V(r')) - \frac{l^2}{r^2} }}
-	\end{equation}
-
-
-
-
-
-
-
-\subsection{Wirkungsquerschnitt}
+\section{Appendix A: Starrer Körper}
+...\\
+\\
+\fbox{Definition}
+	\begin{itemize}
+		\item \textbf{Trägheitstensor}\\
+		...
+			\begin{align}
+				\underline{T} &=
+				\begin{pmatrix}
+					\sum m (y^2 + z^2) & - \sum m x y & -\sum m x z \\
+					- \sum m x y & \sum m (x^2 + z^2) & -\sum m y z \\
+					-\sum m z x & -\sum m y z & \sum m (x^2 + y^2)
+				\end{pmatrix} \\
+				&= 
+				\begin{pmatrix}
+					\int \diff V\, \rho (y^2 + z^2) & - \int \diff V\, \rho x y & -\int \diff V\, \rho x z \\
+					- \int \diff V\, \rho x y & \int \diff V\, \rho (x^2 + z^2) & -\int \diff V\, \rho y z \\
+					-\int \diff V\, \rho z x & -\int \diff V\, \rho y z & \int \diff V\, \rho (x^2 + y^2)
+				\end{pmatrix}
+			\end{align}
+			
+		bzw. für körperfeste Systeme:
+			\begin{align}
+				\underline{T} &=
+				\begin{pmatrix}
+					I_1 & 0 & 0 \\
+					0 & I_2 & 0 \\
+					0 & 0 & I_3
+				\end{pmatrix} \\
+				&=
+				\begin{pmatrix}
+					\sum m (y^2 + z^2) & 0 & 0 \\
+					0 & \sum m (x^2 + z^2) & 0 \\
+					0 & 0 & \sum m (x^2 + y^2)
+				\end{pmatrix} \\
+				&= 
+				\begin{pmatrix}
+					\int \diff V\, \rho (y^2 + z^2) & 0 & 0 \\
+					0 & \int \diff V\, \rho (x^2 + z^2) & 0 \\
+					0 & 0 & \int \diff V\, \rho (x^2 + y^2)
+				\end{pmatrix}
+			\end{align}
+		
+		
+		\item \textbf{Drehmoment}\\
+		...
+		
+		
+		\item \textbf{Lagrange-Funktion}\\
+		Für einen starren Körper gilt die Lagrange-Funktion
+			\begin{align}
+				\mathcal{L} &= T - V \\
+				&= T_\text{Trans} + T_\text{Rot} - V \\
+				&= \frac{M}{2} \cdot \vec{V}^2 + \frac{1}{2} \cdot \vec{\omega}^T \cdot \underline{T} \cdot \vec{\omega} - V(X, Y, Z, \varphi, \theta, \psi)
+			\end{align}
+	\end{itemize}
 
 
 \newpage
-
-
-\section{Starrer Körper}
-Für einen starren Körper gilt die Lagrange-Funktion
-	\begin{align}
-		L &= T - V = T_\text{Trans} + T_\text{Rot} - V = \frac{M}{2}\vec{V}^2 + \frac{1}{2} \vec{\omega}^T \underline{T} \vec{\omega} - V(X, Y, Z, \varphi, \theta, \psi)
-	\end{align}
-
-
-\subsection{Trägheitstensor $\underline{T}$}
-Der Trägheitstensor taucht im Rotationsanteil der kinetischen Energie eines starren Körpers auf und lautet für den diskreten bzw. kontinuierlichen Fall
-	\begin{align}
-		\underline{T} &=
-		\begin{pmatrix}
-			\sum m (y^2 + z^2) & - \sum m x y & -\sum m x z \\
-			- \sum m x y & \sum m (x^2 + z^2) & -\sum m y z \\
-			-\sum m z x & -\sum m y z & \sum m (x^2 + y^2)
-		\end{pmatrix} = \\
-		&= 
-		\begin{pmatrix}
-			\int \diff V\, \rho (y^2 + z^2) & - \int \diff V\, \rho x y & -\int \diff V\, \rho x z \\
-			- \int \diff V\, \rho x y & \int \diff V\, \rho (x^2 + z^2) & -\int \diff V\, \rho y z \\
-			-\int \diff V\, \rho z x & -\int \diff V\, \rho y z & \int \diff V\, \rho (x^2 + y^2)
-		\end{pmatrix}
-	\end{align}
-
-Für ein ausgewähltes körperfestes Koordinatensystem werden die Nebendiagonalelemente null und der Trägheitstensor somit diagonal
-	\begin{align}
-		\underline{T} &=
-		\begin{pmatrix}
-			I_1 & 0 & 0 \\
-			0 & I_2 & 0 \\
-			0 & 0 & I_3
-		\end{pmatrix} =
-		\begin{pmatrix}
-			\sum m (y^2 + z^2) & 0 & 0 \\
-			0 & \sum m (x^2 + z^2) & 0 \\
-			0 & 0 & \sum m (x^2 + y^2)
-		\end{pmatrix} = \\
-		&= 
-		\begin{pmatrix}
-			\int \diff V\, \rho (y^2 + z^2) & 0 & 0 \\
-			0 & \int \diff V\, \rho (x^2 + z^2) & 0 \\
-			0 & 0 & \int \diff V\, \rho (x^2 + y^2)
-		\end{pmatrix}
-	\end{align}
-
-\fbox{
-\parbox{\textwidth}{
-	Für hochsymmetrische Körper (z. B. Würfel, Kugel, Zylinder) liegen die Hauptachsen oft entlang der Symmetrieachsen.
-}
-}
-
-Dann ist der rotationsanteil der kinetischen Energie
-	\begin{equation}
-		T_\text{Rot} = \frac{1}{2} \lr{ I_1\omega_1^2 + I_2\omega_2^2 + I_3\omega_3^2 }
-	\end{equation}
-
-
-\vspace{0.5cm}
 
 
 {\color{blue}
@@ -688,102 +775,37 @@ Dann ist der rotationsanteil der kinetischen Energie
 }
 
 
-\subsection{Intrinsischer Drehimpuls $\vec{M}$}
-
-
-\subsection{Drehmoment $\vec{D}$}
-
-
-\subsection{Euler'sche Gleichungen}
-
-
 \newpage
 
 
-\section*{Appendix A: Rotierendes Bezugssystem um einen festen Punkt}
-Sei $\Sigma$ das ruhende System. Ein Teilchen, das sich im rotierenden System $\Sigma'$ bewegt, folgt der Bewegungsgl.
-	\begin{equation}
-		m \frac{\diff'^2\vec{x}'}{\diff t} = \underbrace{\frac{\diff^2\vec{x}}{\diff t^2}}_{\color{gruen}=\vec{F}_{\text{ext}}} - 2m\vec{\omega} \times \frac{\diff'\vec{x}}{\diff t} - m\vec{\omega}\times(\vec{\omega}\times\vec{x}') - m\dot{\vec{\omega}}\times\vec{x}'
-	\end{equation}
-
-mit der neu definierten Ableitung $\frac{\diff'\vec{x}}{\diff t} = \sum_{i=1}^3 \dot{x}_i(t) \cdot \vec{e}_i(t)$ \textcolor{gruen}{(d.h. die Geschwindigkeit/Beschleunigung aus Sicht des rotierenden Systems)}, der Drehachse $\vec{\omega}$ und der Kreisfrequenz, mit der Sich das System dreht $\omega$.\\
+\section{Appendix B: Zweikörperproblem}
+...\\
 \\
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-
-
-
-
-\hrule
-}
-
-
-\newpage
-
-
-\section*{Appendix B: Umrechnung der Newton'schen Gleichungen}
-Betrachte die Koordinatentransformation $\{x_1,x_2,x_3\} \to \{q_1,q_2,q_3\}$ durch die Funktionen
-	$$x_i = f_i(q_1,q_2,q_3,t)$$
-
-Die Newton'schen Bewegungsgleichungen im Satz der neuen Variablen $\{q_1,q_2,q_3\}$ ergeben sich über
-	\begin{equation}
-		Q_k \equiv \sum_{j=1}^3 \frac{\partial f_j}{\partial q_k} K_j = \frac{\diff}{\diff t} \frac{\partial}{\partial \dot{q}_k} T(q,\dot{q},t) - \frac{\partial}{\partial q_k} T(q,\dot{q},t)
-	\end{equation}
-
-mit der verallgemeinterten kinetischen Energie 
-	$$T(q,\dot{q},t) = \frac{m}{2}\sum_{j=1}^3 \lr{ \sum_{i=1}^3 \frac{\partial f_j(q,t)}{\partial q_i} \dot{q}_i + \frac{\partial f_j(q,t)}{\partial t}  }^2 = \frac{m}{2} \sum_{i=1}^3 \dot{x}_i^2$$
-
-\vspace{0.5cm}
-
-{\color{blue}
-\hrule
-	\fbox{Beispiel}\\
-	Newton'sche Bewegungsgln. in Zylinderkoordinaten
-		\begin{alignat*}{2}
-			x_1 &= f_1(q,t) =  q_1 \cos q_2 &&\equiv \rho \cos\varphi \\
-			x_2 &= f_2(q,t) = q_1 \sin q_2 &&\equiv \rho \sin\varphi \\
-			x_3 &= f_3(q,t) = q_3 &&\equiv z
-		\end{alignat*}
-	
-	Die kinetische Energie ergibt sich aus
-		\begin{align*}
-			T &= \frac{m}{2}(\dot{x}_1^2 + \dot{x}_2^2 + \dot{x}_3^2) = \frac{m}{2} \lreck{ (\dot{\rho}\cos\varphi -\rho\dot{\varphi}\sin\varphi)^2 + (\dot{\rho}\sin\varphi + \rho\dot{\varphi}\cos\varphi)^2 + (\dot{z})^2 } = \\
-			&= \frac{m}{2} (\dot{\rho}^2 + \rho^2\dot{\varphi}^2 + \dot{z}^2)
-		\end{align*}
-
-	Verwende nun die Gleichung für die generalisierten Kräfte\\
-	1) $Q_1 \equiv Q_{\rho}$
-		\begin{align*}
-			& \frac{\partial}{\partial \rho} (\rho\cos\varphi) K_1 + \frac{\partial}{\partial \rho} (\rho\sin\varphi) K_2 + \frac{\partial}{\partial \rho} (z) K_3 =
-			\begin{pmatrix}
-				K_1\\K_2\\K_3
-			\end{pmatrix}
-			\begin{pmatrix}
-				\cos\varphi\\ \sin\varphi\\ 0
-			\end{pmatrix}
-			= \vec{K} \vec{e}_r = K_r = \\
-			=& \frac{\diff}{\diff t} \frac{\partial}{\partial \rho} \lr{ \frac{m}{2} (\dot{\rho}^2 + \rho^2\dot{\varphi}^2 + \dot{z}^2) } - \frac{\partial}{\partial \rho} \lr{ \frac{m}{2} (\dot{\rho}^2 + \rho^2\dot{\varphi}^2 + \dot{z}^2) } = m \ddot{\rho} - m\rho\dot{\varphi}^2 \\
-			\Leftrightarrow & K_r =  m (\ddot{\rho} - \rho\dot{\varphi}^2)
-		\end{align*}
-	
-	2) $Q_2 \equiv Q_{\varphi}$
-		$$...\Rightarrow K_{\varphi} = m(\rho\ddot{\varphi} + 2\dot{\rho}\dot{\varphi})$$
-		
-	3) $Q_3 \equiv Q_z$
-		$$...\Rightarrow K_z = m\ddot{z}$$
-\hrule
-}
+\fbox{Resultate}
+	\begin{itemize}
+		\item \textbf{Bahnkurve}\\
+			Die Bahnkurve $r(\varphi)$ oder $\varphi(r)$ lässt sich mittels Integration bestimmen:
+			\begin{equation}
+				\varphi(r) - \varphi_0 = l \int_{r_0}^r \frac{1}{r^2} \frac{\diff r'}{\sqrt{ 2m(E - V(r')) - \frac{l^2}{r^2} }}
+			\end{equation}
+	\end{itemize}
 
 
 \newpage
 
 
-\section{Stichwortverzeichnis}
+\section{Appendix C: Wirkungsquerschnitt}
+...
+
+
+\newpage
+
+
+\section{Glossar}
 \begin{xltabular}{\linewidth}{p{6cm}|X}
 	\hline\hline
 		Begriff & Erklärung \\
-	\hline
+	\hline\hline
 		Bogenlänge &  \\
 	\hline
 		Drehmoment &  \\
@@ -921,5 +943,82 @@ mit der verallgemeinterten kinetischen Energie
 %
 %
 %
+%\hrule
+%}
+%
+%
+%
+%\section*{Appendix A: Rotierendes Bezugssystem um einen festen Punkt}
+%Sei $\Sigma$ das ruhende System. Ein Teilchen, das sich im rotierenden System $\Sigma'$ bewegt, folgt der Bewegungsgl.
+%	\begin{equation}
+%		m \frac{\diff'^2\vec{x}'}{\diff t} = \underbrace{\frac{\diff^2\vec{x}}{\diff t^2}}_{\color{gruen}=\vec{F}_{\text{ext}}} - 2m\vec{\omega} \times \frac{\diff'\vec{x}}{\diff t} - m\vec{\omega}\times(\vec{\omega}\times\vec{x}') - m\dot{\vec{\omega}}\times\vec{x}'
+%	\end{equation}
+%
+%mit der neu definierten Ableitung $\frac{\diff'\vec{x}}{\diff t} = \sum_{i=1}^3 \dot{x}_i(t) \cdot \vec{e}_i(t)$ \textcolor{gruen}{(d.h. die Geschwindigkeit/Beschleunigung aus Sicht des rotierenden Systems)}, der Drehachse $\vec{\omega}$ und der Kreisfrequenz, mit der Sich das System dreht $\omega$.\\
+%\\
+%{\color{blue}
+%\hrule
+%	\fbox{Beispiel}\\
+%
+%
+%
+%
+%\hrule
+%}
+%
+%
+%\newpage
+%
+%
+%\section*{Appendix B: Umrechnung der Newton'schen Gleichungen}
+%Betrachte die Koordinatentransformation $\{x_1,x_2,x_3\} \to \{q_1,q_2,q_3\}$ durch die Funktionen
+%	$$x_i = f_i(q_1,q_2,q_3,t)$$
+%
+%Die Newton'schen Bewegungsgleichungen im Satz der neuen Variablen $\{q_1,q_2,q_3\}$ ergeben sich über
+%	\begin{equation}
+%		Q_k \equiv \sum_{j=1}^3 \frac{\partial f_j}{\partial q_k} K_j = \frac{\diff}{\diff t} \frac{\partial}{\partial \dot{q}_k} T(q,\dot{q},t) - \frac{\partial}{\partial q_k} T(q,\dot{q},t)
+%	\end{equation}
+%
+%mit der verallgemeinterten kinetischen Energie 
+%	$$T(q,\dot{q},t) = \frac{m}{2}\sum_{j=1}^3 \lr{ \sum_{i=1}^3 \frac{\partial f_j(q,t)}{\partial q_i} \dot{q}_i + \frac{\partial f_j(q,t)}{\partial t}  }^2 = \frac{m}{2} \sum_{i=1}^3 \dot{x}_i^2$$
+%
+%\vspace{0.5cm}
+%
+%{\color{blue}
+%\hrule
+%	\fbox{Beispiel}\\
+%	Newton'sche Bewegungsgln. in Zylinderkoordinaten
+%		\begin{alignat*}{2}
+%			x_1 &= f_1(q,t) =  q_1 \cos q_2 &&\equiv \rho \cos\varphi \\
+%			x_2 &= f_2(q,t) = q_1 \sin q_2 &&\equiv \rho \sin\varphi \\
+%			x_3 &= f_3(q,t) = q_3 &&\equiv z
+%		\end{alignat*}
+%	
+%	Die kinetische Energie ergibt sich aus
+%		\begin{align*}
+%			T &= \frac{m}{2}(\dot{x}_1^2 + \dot{x}_2^2 + \dot{x}_3^2) = \frac{m}{2} \lreck{ (\dot{\rho}\cos\varphi -\rho\dot{\varphi}\sin\varphi)^2 + (\dot{\rho}\sin\varphi + \rho\dot{\varphi}\cos\varphi)^2 + (\dot{z})^2 } = \\
+%			&= \frac{m}{2} (\dot{\rho}^2 + \rho^2\dot{\varphi}^2 + \dot{z}^2)
+%		\end{align*}
+%
+%	Verwende nun die Gleichung für die generalisierten Kräfte\\
+%	1) $Q_1 \equiv Q_{\rho}$
+%		\begin{align*}
+%			& \frac{\partial}{\partial \rho} (\rho\cos\varphi) K_1 + \frac{\partial}{\partial \rho} (\rho\sin\varphi) K_2 + \frac{\partial}{\partial \rho} (z) K_3 =
+%			\begin{pmatrix}
+%				K_1\\K_2\\K_3
+%			\end{pmatrix}
+%			\begin{pmatrix}
+%				\cos\varphi\\ \sin\varphi\\ 0
+%			\end{pmatrix}
+%			= \vec{K} \vec{e}_r = K_r = \\
+%			=& \frac{\diff}{\diff t} \frac{\partial}{\partial \rho} \lr{ \frac{m}{2} (\dot{\rho}^2 + \rho^2\dot{\varphi}^2 + \dot{z}^2) } - \frac{\partial}{\partial \rho} \lr{ \frac{m}{2} (\dot{\rho}^2 + \rho^2\dot{\varphi}^2 + \dot{z}^2) } = m \ddot{\rho} - m\rho\dot{\varphi}^2 \\
+%			\Leftrightarrow & K_r =  m (\ddot{\rho} - \rho\dot{\varphi}^2)
+%		\end{align*}
+%	
+%	2) $Q_2 \equiv Q_{\varphi}$
+%		$$...\Rightarrow K_{\varphi} = m(\rho\ddot{\varphi} + 2\dot{\rho}\dot{\varphi})$$
+%		
+%	3) $Q_3 \equiv Q_z$
+%		$$...\Rightarrow K_z = m\ddot{z}$$
 %\hrule
 %}
